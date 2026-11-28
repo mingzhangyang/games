@@ -13,6 +13,8 @@ const expected = {
     'shadow-loom': ['leaderboard'],
     'loop-jail': ['leaderboard'],
     'sudoku-mist': ['leaderboard'],
+    // 跳棋手机顶栏：重开 + 统计留在行内（统计是移动端唯一的战绩入口），排行榜收进 More
+    'chinese-checkers': ['leaderboard'],
 };
 const games = registry.withCap('topbar');
 assert.deepEqual(games.filter(g => planMobileTopbar(g).overflow.length).map(g => g.id).sort(),

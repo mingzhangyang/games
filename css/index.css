@@ -63,6 +63,8 @@
     --ix-card-icon--flame-verse-text: #ffb35c;
     --ix-card-icon--ripple-duet-bg: rgb(111, 216, 255, 0.16);
     --ix-card-icon--ripple-duet-text: #6fd8ff;
+    --ix-card-icon--chinese-checkers-bg: rgb(255, 122, 99, 0.16);
+    --ix-card-icon--chinese-checkers-text: #ff9a80;
     --ix-card-badge--new-text: #fcd34d;
     --ix-card-badge--new-bg: rgb(252, 211, 77, 0.13);
     --ix-card-badge--new-border: 1px solid rgb(252, 211, 77, 0.45);
@@ -147,6 +149,8 @@
     --ix-card-icon--flame-verse-text: #bd6c0f;
     --ix-card-icon--ripple-duet-bg: rgb(111, 216, 255, 0.16);
     --ix-card-icon--ripple-duet-text: #0f8ebd;
+    --ix-card-icon--chinese-checkers-bg: rgb(255, 122, 99, 0.16);
+    --ix-card-icon--chinese-checkers-text: #b4462a;
     --ix-card-badge--new-text: #bd940f;
     --ix-card-badge--new-bg: rgb(252, 211, 77, 0.13);
     --ix-card-badge--new-border: 1px solid rgb(252, 211, 77, 0.45);
@@ -328,6 +332,7 @@
 .card-icon--carrot-pull { background: var(--ix-card-icon--carrot-pull-bg); color: var(--ix-card-icon--carrot-pull-text); }
 .card-icon--firefly-signal { background: var(--ix-card-icon--firefly-signal-bg); color: var(--ix-card-icon--firefly-signal-text); }
 .card-icon--shadow-loom { background: var(--ix-card-icon--shadow-loom-bg); color: var(--ix-card-icon--shadow-loom-text); }
+.card-icon--chinese-checkers { background: var(--ix-card-icon--chinese-checkers-bg); color: var(--ix-card-icon--chinese-checkers-text); }
 
         .card-title {
             min-width: 0;

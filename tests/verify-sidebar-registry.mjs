@@ -48,6 +48,7 @@ const CONTENT = {
     'ripple-duet': { panels: ['side-howto', 'side-science', 'side-records'], desktop: ['side-legend', 'SideMore'] },
     'carrot-pull': { panels: ['side-howto', 'progress-dots', 'side-score', 'side-best'], desktop: ['side-tip', 'SideMore'] },
     'shadow-loom': { panels: ['side-howto', 'side-records'], desktop: ['side-keys', 'SideMore'] },
+    'chinese-checkers': { panels: ['side-howto', 'side-records'], desktop: ['SideMore'] },
 };
 const idFor = (prefix, suffix) => prefix + (suffix === 'SideMore' ? '' : '-') + suffix;
 registry.assertCovered({ cap: 'drawer', covered: Object.keys(CONTENT), exempt: ['tetris'], label: 'sidebar content' });

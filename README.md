@@ -13,6 +13,7 @@
 - Hoop Shot（街机投篮）
 - Minesweeper（扫雷）
 - Reversi（黑白棋）
+- Chinese Checkers（中国跳棋）
 - Neon TD（霓虹塔防）
 - Gravity Slingshot（引力弹弓）
 - Pinpoint Clash（针尖对麦芒）

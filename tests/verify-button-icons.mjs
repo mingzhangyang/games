@@ -45,6 +45,7 @@ const TARGETS = {
         'mg-result-undo', 'mg-again', 'mg-result-menu', 'mg-help-close'],
     'tetris': ['restartBtn'],
     'minesweeper': ['ms-btn-again', 'ms-btn-copy', 'ms-btn-close'],
+    'chinese-checkers': ['ck-again', 'ck-copy', 'ck-menu', 'ck-play'],
     'sudoku-mist': ['sm-btn-resume', 'sm-btn-restart', 'sm-btn-pause-menu', 'sm-btn-next', 'sm-btn-again', 'sm-btn-replay', 'sm-btn-menu', 'sm-btn-stop-replay'],
 };
 

@@ -1,0 +1,547 @@
+/* ─────────────────────────────────────────────
+   中国跳棋 Chinese Checkers — 六角星棋盘
+   深色：墨蓝桌面 + 红玉 / 青玉 两色玻璃弹珠
+   浅色：米色木盘 + 同色弹珠（加深描边）
+   ───────────────────────────────────────────── */
+
+:root {
+    --ck-body-bg: radial-gradient(ellipse 80% 46% at 50% -10%, rgb(255, 156, 102, 0.14), transparent),
+        radial-gradient(ellipse 60% 40% at 88% 108%, rgb(78, 176, 214, 0.12), transparent),
+        linear-gradient(168deg, #0b1220 0%, #0a0f1c 58%, #0e1728 100%);
+    --ck-plate: linear-gradient(158deg, #2b3854 0%, #1e2940 46%, #172133 100%);
+    --ck-plate-edge: rgb(255, 210, 168, 0.34);
+    --ck-plate-glow: rgb(255, 179, 122, 0.12);
+    --ck-hole-bg: radial-gradient(circle at 50% 42%, #0a0f18 0%, #0c1320 62%, #101a2a 100%);
+    --ck-hole-edge: rgb(255, 255, 255, 0.07);
+    --ck-hole-inner: inset 0 2px 5px rgb(0, 0, 0, 0.65), inset 0 -1px rgb(255, 255, 255, 0.05);
+    --ck-mark: #ffcf5c;
+    --ck-mark-soft: rgb(255, 207, 92, 0.18);
+    --ck-last: rgb(126, 226, 255);
+    --ck-red-face: radial-gradient(circle at 33% 27%, #ffd9cc 0%, #ff7a63 38%, #d13a33 72%, #8c1f22 100%);
+    --ck-red-rim: #ffb09c;
+    --ck-blue-face: radial-gradient(circle at 33% 27%, #d9f6ff 0%, #63c4e8 38%, #2a7fb8 72%, #144a75 100%);
+    --ck-blue-rim: #9fdcf5;
+    --ck-text-strong: #f3f6ff;
+    --ck-text-dim: #a7b3ce;
+    --ck-turn-bg: rgb(255, 255, 255, 0.05);
+    --ck-turn-border: rgb(255, 255, 255, 0.09);
+    --ck-card-bg: rgb(18, 25, 39, 0.95);
+    --ck-card-border: rgb(255, 255, 255, 0.13);
+    --ck-card-shadow: 0 26px 60px rgb(0, 0, 0, 0.58);
+    --ck-chip-bg: rgb(255, 255, 255, 0.06);
+    --ck-chip-border: rgb(255, 255, 255, 0.12);
+    --ck-chip-active-bg: linear-gradient(120deg, rgb(255, 122, 99, 0.26), rgb(255, 207, 92, 0.22));
+    --ck-chip-active-border: rgb(255, 179, 122, 0.62);
+    --ck-chip-active-text: #ffe4d2;
+    --ck-mode-text: var(--ck-text-dim);
+    --ck-play-shadow: 0 12px 30px rgb(255, 122, 99, 0.28);
+    --ck-dot-red: #ff7a63;
+    --ck-dot-blue: #63c4e8;
+    --ck-focus: #a5b8ff;
+}
+
+:root[data-theme="light"] {
+    --ck-body-bg: radial-gradient(ellipse 80% 46% at 50% -10%, rgb(214, 138, 92, 0.16), transparent),
+        radial-gradient(ellipse 60% 40% at 88% 108%, rgb(78, 176, 214, 0.12), transparent),
+        linear-gradient(168deg, #f6f2e8 0%, #f1ece0 58%, #ece6d8 100%);
+    --ck-plate: linear-gradient(158deg, #fbf1dc 0%, #f0e2c4 48%, #e2cea6 100%);
+    --ck-plate-edge: rgb(123, 97, 58, 0.34);
+    --ck-plate-glow: rgb(255, 255, 255, 0.6);
+    --ck-hole-bg: radial-gradient(circle at 50% 42%, #b8a482 0%, #c4b190 62%, #cdbc9d 100%);
+    --ck-hole-edge: rgb(96, 76, 44, 0.24);
+    --ck-hole-inner: inset 0 2px 4px rgb(96, 76, 44, 0.35), inset 0 -1px rgb(255, 255, 255, 0.5);
+    --ck-mark: #b4791a;
+    --ck-mark-soft: rgb(180, 121, 26, 0.16);
+    --ck-last: rgb(24, 116, 152);
+    --ck-text-strong: #2a2114;
+    --ck-text-dim: #6d6252;
+    --ck-turn-bg: rgb(255, 255, 255, 0.7);
+    --ck-turn-border: rgb(96, 76, 44, 0.16);
+    --ck-card-bg: rgb(252, 249, 242, 0.97);
+    --ck-card-border: rgb(96, 76, 44, 0.18);
+    --ck-card-shadow: 0 22px 50px rgb(96, 76, 44, 0.22);
+    --ck-chip-bg: rgb(255, 255, 255, 0.7);
+    --ck-chip-border: rgb(96, 76, 44, 0.18);
+    --ck-chip-active-bg: linear-gradient(120deg, rgb(255, 122, 99, 0.2), rgb(255, 207, 92, 0.22));
+    --ck-chip-active-border: rgb(206, 110, 78, 0.55);
+    --ck-chip-active-text: #8a3b23;
+    --ck-mode-text: #6d6252;
+    --ck-play-shadow: 0 12px 26px rgb(206, 110, 78, 0.24);
+    --ck-focus: #3949ab;
+}
+
+body {
+    min-height: 100dvh;
+    margin: 0;
+    background: var(--ck-body-bg);
+    background-attachment: fixed;
+    color: var(--ck-text-strong);
+}
+
+.ck-shell {
+    gap: 6px;
+}
+
+/* ── 舞台 ── */
+
+.ck-stage {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 4px;
+}
+
+.ck-stage-status {
+    gap: 14px;
+    justify-content: center;
+    color: var(--ck-text-dim);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+}
+
+.ck-side-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--ck-dot-red);
+    box-shadow: 0 0 10px var(--ck-dot-red);
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ck-side-dot.is-blue {
+    background: var(--ck-dot-blue);
+    box-shadow: 0 0 10px var(--ck-dot-blue);
+}
+
+.ck-stat {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+}
+
+.ck-stat-label {
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    opacity: 0.72;
+}
+
+.ck-stat-value {
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ck-text-strong);
+}
+
+.ck-board-wrap {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.ck-board {
+    position: relative;
+    width: 100%;
+    max-width: 452px;
+    aspect-ratio: 13 / 14.856;
+    margin: 0 auto;
+    touch-action: manipulation;
+}
+
+.ck-star {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.ck-star-plate {
+    fill: var(--ck-plate);
+    stroke: var(--ck-plate-edge);
+    stroke-width: 0.9;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 18px 30px rgb(0, 0, 0, 0.5));
+}
+
+:root[data-theme="light"] .ck-star-plate {
+    filter: drop-shadow(0 12px 22px rgb(96, 76, 44, 0.18));
+}
+
+.ck-star-line {
+    fill: none;
+    stroke: var(--ck-plate-edge);
+    stroke-width: 0.05;
+    stroke-linejoin: round;
+    opacity: 0.8;
+}
+
+.ck-holes,
+.ck-pieces {
+    position: absolute;
+    inset: 0;
+}
+
+.ck-holes { z-index: 2; }
+
+.ck-pieces {
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* ── 孔位 ── */
+
+.ck-hole {
+    position: absolute;
+    width: calc(100% / 13 * 0.84);
+    aspect-ratio: 1;
+    padding: 0;
+    border: 1px solid var(--ck-hole-edge);
+    border-radius: 50%;
+    background: var(--ck-hole-bg);
+    box-shadow: var(--ck-hole-inner);
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.ck-hole:hover { filter: brightness(1.18); }
+
+.ck-hole:focus-visible {
+    outline: 2px solid var(--ck-focus);
+    outline-offset: 2px;
+    z-index: 4;
+}
+
+/* 可选落点：单步是小圆点，连跳是圆环 —— 一眼能分开 */
+.ck-hole::after {
+    content: "";
+    position: absolute;
+    inset: 34%;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.16s ease;
+    pointer-events: none;
+}
+
+.ck-hole.is-step::after {
+    inset: 36%;
+    background: var(--ck-mark);
+    opacity: 0.85;
+    box-shadow: 0 0 10px var(--ck-mark-soft);
+}
+
+.ck-hole.is-jump::after {
+    inset: 4%;
+    border: 2px solid var(--ck-mark);
+    opacity: 0.9;
+}
+
+.ck-hole.is-selected::before,
+.ck-hole.is-own::before {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.ck-hole.is-own::before {
+    inset: -3%;
+    border: 1px solid var(--ck-plate-edge);
+}
+
+.ck-hole.is-selected::before {
+    inset: -10%;
+    border: 2px solid var(--ck-mark);
+    box-shadow: 0 0 14px var(--ck-mark-soft);
+}
+
+.ck-hole.is-last::after {
+    inset: -4%;
+    border: 2px solid var(--ck-last);
+    opacity: 0.75;
+}
+
+/* ── 弹珠 ── */
+
+.ck-piece {
+    position: absolute;
+    width: calc(100% / 13 * 0.7);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: left 0.16s cubic-bezier(0.3, 0.7, 0.35, 1), top 0.16s cubic-bezier(0.3, 0.7, 0.35, 1);
+    will-change: left, top;
+}
+
+.ck-piece::after {
+    content: "";
+    position: absolute;
+    inset: 14% 18% 52% 16%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, rgb(255, 255, 255, 0.72), rgb(255, 255, 255, 0) 70%);
+    opacity: 0.75;
+}
+
+.ck-piece--red {
+    background: var(--ck-red-face);
+    box-shadow: 0 3px 7px rgb(0, 0, 0, 0.42), inset 0 -2px 4px rgb(120, 22, 22, 0.55), 0 0 0 1px rgb(255, 176, 156, 0.32);
+}
+
+.ck-piece--blue {
+    background: var(--ck-blue-face);
+    box-shadow: 0 3px 7px rgb(0, 0, 0, 0.42), inset 0 -2px 4px rgb(12, 52, 82, 0.55), 0 0 0 1px rgb(159, 220, 245, 0.32);
+}
+
+:root[data-theme="light"] .ck-piece--red {
+    box-shadow: 0 2px 5px rgb(96, 60, 44, 0.4), inset 0 -2px 4px rgb(120, 22, 22, 0.5), 0 0 0 1px rgb(138, 59, 35, 0.35);
+}
+
+:root[data-theme="light"] .ck-piece--blue {
+    box-shadow: 0 2px 5px rgb(40, 70, 96, 0.4), inset 0 -2px 4px rgb(12, 52, 82, 0.5), 0 0 0 1px rgb(20, 74, 117, 0.35);
+}
+
+/* ── 回合提示 / 操作 ── */
+
+.ck-turn {
+    min-height: 22px;
+    margin: 0;
+    padding: 4px 14px;
+    border: 1px solid var(--ck-turn-border);
+    border-radius: 99px;
+    background: var(--ck-turn-bg);
+    color: var(--ck-text-dim);
+    font-size: 13px;
+    text-align: center;
+}
+
+.ck-turn.is-thinking { animation: ck-pulse 1.4s ease-in-out infinite; }
+
+@keyframes ck-pulse {
+    0%, 100% { opacity: 0.62; }
+    50% { opacity: 1; }
+}
+
+.ck-actions {
+    justify-content: center;
+    gap: 8px;
+}
+
+.ck-action {
+    min-height: 38px;
+    padding: 0 16px;
+    font-size: 13px;
+}
+
+.ck-toast {
+    top: 52px;
+    padding: 7px 16px;
+    background: var(--ck-mark);
+    color: #241a06;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 8px 22px rgb(0, 0, 0, 0.3);
+}
+
+/* ── 开始菜单 ──
+   棋盘留在背后当背景，菜单本身是一张浮起来的卡：
+   深色下卡片半透明 + 模糊，浅色下是米白纸卡。 */
+
+.ck-overlay {
+    padding: 18px;
+    background: radial-gradient(ellipse 70% 60% at 50% 45%, rgb(4, 8, 16, 0.42), rgb(4, 8, 16, 0.74));
+    backdrop-filter: blur(1.5px);
+}
+
+:root[data-theme="light"] .ck-overlay {
+    background: radial-gradient(ellipse 70% 60% at 50% 45%, rgb(246, 241, 231, 0.5), rgb(246, 241, 231, 0.8));
+}
+
+.ck-menu,
+.ck-result-card {
+    display: flex;
+    width: 100%;
+    max-width: 336px;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 26px 22px 22px;
+    border: 1px solid var(--ck-card-border);
+    border-radius: 20px;
+    background: var(--ck-card-bg);
+    box-shadow: var(--ck-card-shadow);
+}
+
+.ck-result-card {
+    max-width: 320px;
+    padding: 24px 20px 20px;
+}
+
+.ck-menu-title {
+    margin: 0;
+    background: linear-gradient(115deg, #ffb38a, #ff7a63 45%, #63c4e8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: clamp(26px, 7vw, 34px);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-align: center;
+}
+
+:root[data-theme="light"] .ck-menu-title {
+    background: linear-gradient(115deg, #b4462a, #a34a1f 45%, #17718f);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.ck-menu-sub {
+    margin: 0;
+    color: var(--ck-text-dim);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.ck-menu-howto {
+    max-width: 340px;
+    margin: 0;
+    color: var(--ck-text-dim);
+    font-size: 12.5px;
+    line-height: 1.65;
+    text-align: center;
+}
+
+.ck-mode-row,
+.ck-level-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.ck-mode,
+.ck-level {
+    min-height: 40px;
+    padding: 0 18px;
+    border: 1px solid var(--ck-chip-border);
+    border-radius: 12px;
+    background: var(--ck-chip-bg);
+    color: var(--ck-mode-text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.ck-level {
+    min-height: 36px;
+    padding: 0 14px;
+    font-size: 12.5px;
+    border-radius: 10px;
+}
+
+.ck-mode.is-active,
+.ck-level.is-active {
+    border-color: var(--ck-chip-active-border);
+    background: var(--ck-chip-active-bg);
+    color: var(--ck-chip-active-text);
+}
+
+.ck-mode:focus-visible,
+.ck-level:focus-visible {
+    outline: 2px solid var(--ck-focus);
+    outline-offset: 2px;
+}
+
+.ck-level-label {
+    margin: 2px 0 -4px;
+    color: var(--ck-text-dim);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.ck-play {
+    min-width: 190px;
+    min-height: 46px;
+    margin-top: 4px;
+    box-shadow: var(--ck-play-shadow);
+}
+
+.ck-start-best {
+    min-height: 16px;
+    margin: 0;
+    color: var(--ck-text-dim);
+    font-size: 11.5px;
+    text-align: center;
+}
+
+/* ── 结算 ── */
+
+.ck-result-title {
+    margin: 0;
+    color: var(--ck-text-dim);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.ck-result-verdict {
+    margin: 0;
+    color: var(--ck-text-strong);
+    font-size: clamp(22px, 6vw, 28px);
+    font-weight: 700;
+    text-align: center;
+}
+
+.ck-result-score {
+    color: var(--ck-mark);
+    font-size: 30px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.ck-result-note {
+    min-height: 16px;
+    margin: 0;
+    color: var(--ck-text-dim);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* ── 侧栏战绩 ── */
+
+.ck-record {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--ck-turn-border);
+    font-size: 12.5px;
+}
+
+.ck-record:last-child { border-bottom: 0; }
+
+.ck-record-label { color: var(--ck-text-dim); }
+
+.ck-record-value {
+    color: var(--ck-text-strong);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ── 窄屏 ── */
+
+@media (width <= 480px) {
+    .ck-stage { gap: 8px; }
+
+    .ck-turn { font-size: 12px; }
+
+    .ck-menu-howto { font-size: 12px; }
+
+    .ck-board { max-width: 100%; }
+}

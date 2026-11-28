@@ -4,6 +4,7 @@ import { getLang } from './site-settings.js';
 export const MORE_GAMES = [
     { href: 'needle-awn.html', emoji: '⚔️', en: "Pinpoint Clash", zh: "针尖对麦芒", cat: 'action' },
     { href: 'sword-flight.html', emoji: '🗡️', en: "Sword Flight", zh: "御剑飞行", cat: 'action' },
+    { href: 'chinese-checkers.html', emoji: '🔴', en: "Chinese Checkers", zh: "中国跳棋", cat: 'strategy', light: true },
     { href: 'loop-jail.html', emoji: '⭕', en: "Loop Jail", zh: "画牢", cat: 'action', light: true },
     { href: 'tank-battle.html', emoji: '🎯', en: "Tank Battle", zh: "坦克大战", cat: 'action' },
     { href: 'hoop-shot.html', emoji: '🏀', en: "Hoop Shot", zh: "街机投篮", cat: 'action', light: true },

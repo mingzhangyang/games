@@ -52,6 +52,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://games.orangely.xyz/chinese-checkers.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://games.orangely.xyz/tower-defense.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
