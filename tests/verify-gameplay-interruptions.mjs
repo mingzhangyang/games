@@ -10,7 +10,7 @@ import { registry } from './lib/registry.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = file => readFileSync(join(ROOT, file), 'utf8');
-const expected = ['carrot-pull', 'firefly-signal', 'loop-jail', 'magnetic-garden', 'math-rain', 'needle-awn', 'shadow-loom', 'sudoku-mist', 'tank-battle'];
+const expected = ['carrot-pull', 'chinese-checkers', 'firefly-signal', 'loop-jail', 'magnetic-garden', 'math-rain', 'needle-awn', 'shadow-loom', 'sudoku-mist', 'tank-battle'];
 const actual = registry.withCap('leaderboard').filter(g => g.scores?.ui === 'dialog')
     .map(g => g.id).sort();
 assert.deepEqual(actual, expected, 'audit every shared-dialog game when registry changes');

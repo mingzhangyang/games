@@ -17,9 +17,10 @@ import { resolveNeedleAwnDailyDate } from '../src/games/needle-awn/scoreboard-ke
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = path => readFileSync(join(ROOT, path), 'utf8');
 const worker = read('Workers/game-scores.js');
-const required = ['needle-awn','carrot-pull','tank-battle','firefly-signal','shadow-loom','math-rain','loop-jail','magnetic-garden','sudoku-mist'];
+const required = ['needle-awn','chinese-checkers','carrot-pull','tank-battle','firefly-signal','shadow-loom','math-rain','loop-jail','magnetic-garden','sudoku-mist'];
 const expectedKeys = {
     'needle-awn': ['needle-awn', 'needle-awn-endless'],
+    'chinese-checkers': ['chinese-checkers-easy', 'chinese-checkers-medium', 'chinese-checkers-hard'],
     'carrot-pull': ['carrot-pull'],
     'tank-battle': ['tank-battle'],
     'firefly-signal': ['first-light','two-meadows','midsummer'].map(id => 'firefly-signal-' + id),

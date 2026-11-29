@@ -24,6 +24,7 @@ const CASES = {
     'gravity-slingshot': ['gd', 'gdGame', 'startLevelMode', 'enterMenu'],
     'loop-jail': ['lj', 'ljGame', 'start', 'toMenu'],
     'sudoku-mist': ['sm', 'smGame', 'startLevel', 'toMenu'],
+    'chinese-checkers': ['ck', 'ckGame', 'startGame', 'showStart'],
 };
 
 // Every game with a live R shortcut must route it through the same controller.
@@ -98,6 +99,8 @@ const PROGRESS = {
     'shadow-loom': 'moves',
     'loop-jail': 'strokes',
     'sudoku-mist': 'moves',
+    // 跳棋的进度就是走子数：夹具只写己方步数，撤销/重开后回到 0
+    'chinese-checkers': 'moves.1',
 };
 const expectedDestructive = Object.keys(CASES).filter(id => id !== 'gravity-slingshot').sort();
 if (JSON.stringify(Object.keys(PROGRESS).sort()) !== JSON.stringify(expectedDestructive)) {
@@ -394,6 +397,10 @@ try {
                             g.session.flips = 1;
                             return g.flips;
                         }
+                        if (path === 'moves.1') {
+                            g.moves = [0, 1, 0];
+                            return g.moves[1];
+                        }
                         const state = path === 'pulls' ? g.state : g;
                         state[path] = 1;
                         return state[path];
@@ -405,6 +412,7 @@ try {
                     if (path === 'world.spent') return g.world.spent;
                     if (path === 'world.pulseCount') return g.world.pulseCount;
                     if (path === 'session.flips') return g.flips;
+                    if (path === 'moves.1') return g.moves[1];
                     return (path === 'pulls' ? g.state : g)[path];
                 }, { key: global, path: field });
                 const scoreBefore = await mutateProgress();
@@ -576,7 +584,8 @@ try {
                         { timeout: 4000 }, selector);
                 }
                 const resultId = id === 'shadow-loom' || id === 'sudoku-mist' ? prefix + '-result'
-                    : id === 'gravity-slingshot' || id === 'loop-jail' ? prefix + '-over' : prefix + '-clear';
+                    : id === 'gravity-slingshot' || id === 'loop-jail' || id === 'chinese-checkers'
+                        ? prefix + '-over' : prefix + '-clear';
                 // Assert the *state-only* transition before any result DOM change.
                 // Shadow Loom enters "solving", Bond Forge "clear" and delays
                 // the result overlay: a stale restart icon would remain actionable.

@@ -1,4 +1,7 @@
 // 顶栏/页脚槽位契约校验：node tests/verify-chrome.mjs [baseUrl] [--shots <dir>]
+// 耗时随注册表页数线性增长（本机 29 页 × 2 视口 × 2 语言 ≈ 120s），并行跑套件时会被
+// 通用 180s 上限压到超时 —— 和 verify-stats-drawer 一样显式声明预算。
+// verify-all: timeout=300000
 //
 // 断言（每页 × 移动 390 / 桌面 1280 × zh / en）：
 //   ① 顶栏三槽位齐全；右簇通用钮顺序 = stats → pause → sound

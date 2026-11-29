@@ -150,6 +150,11 @@ export const SCENARIOS = Object.freeze({
         ready: truthy('smGame', 'el'),
         active: truthy('smGame', 'isRunning()'), activity: 'continuous',
     },
+    'chinese-checkers': {
+        owner: 'ckGame', start: click('#ck-play'), restart: call('startGame'),
+        ready: truthy('ckGame', 'el'),
+        active: truthy('ckGame', 'isRunning()'), activity: 'discrete',
+    },
 });
 
 export function validateScenarioCoverage(games = registry.all(), scenarios = SCENARIOS) {

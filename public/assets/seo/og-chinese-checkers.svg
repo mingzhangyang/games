@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Chinese Checkers social card</title>
+  <desc id="desc">Social preview image for the Chinese Checkers web game: a star board with red and blue marbles.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop stop-color="#0b1220" offset="0%"/>
+      <stop stop-color="#0d1526" offset="55%"/>
+      <stop stop-color="#152036" offset="100%"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.8" cy="0.2" r="0.75">
+      <stop stop-color="#ff7a63" stop-opacity="0.24"/>
+      <stop stop-color="#ff7a63" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="plate" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop stop-color="#1f2a3d" offset="0%"/>
+      <stop stop-color="#141c2b" offset="60%"/>
+      <stop stop-color="#101724" offset="100%"/>
+    </linearGradient>
+    <radialGradient id="red" cx="0.34" cy="0.28" r="0.9">
+      <stop stop-color="#ffd9cc" offset="0%"/>
+      <stop stop-color="#ff7a63" offset="38%"/>
+      <stop stop-color="#d13a33" offset="72%"/>
+      <stop stop-color="#8c1f22" offset="100%"/>
+    </radialGradient>
+    <radialGradient id="blue" cx="0.34" cy="0.28" r="0.9">
+      <stop stop-color="#d9f6ff" offset="0%"/>
+      <stop stop-color="#63c4e8" offset="38%"/>
+      <stop stop-color="#2a7fb8" offset="72%"/>
+      <stop stop-color="#144a75" offset="100%"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <text x="80" y="186" fill="#f3f6ff" font-size="62" font-family="Segoe UI, Arial, sans-serif" font-weight="800">Chinese Checkers</text>
+  <text x="82" y="248" fill="#ffb38a" font-size="40" font-family="Segoe UI, Arial, sans-serif" font-weight="600">中国跳棋</text>
+  <text x="82" y="322" fill="#a7b3ce" font-size="26" font-family="Segoe UI, Arial, sans-serif">Step, or chain long jumps across the star board —</text>
+  <text x="82" y="360" fill="#a7b3ce" font-size="26" font-family="Segoe UI, Arial, sans-serif">and be first to fill the opposite camp.</text>
+  <text x="82" y="446" fill="#ffcf5c" font-size="23" font-family="Segoe UI, Arial, sans-serif">121 holes · three AI levels</text>
+  <text x="82" y="484" fill="#ffcf5c" font-size="23" font-family="Segoe UI, Arial, sans-serif">fewest-move leaderboard</text>
+  <g transform="translate(690 72)">
+    <polygon points="188.5,0.0 246.5,115.0 362.5,115.0 304.5,215.4 362.5,315.9 246.5,315.9 188.5,430.8 130.5,315.9 14.5,315.9 72.5,215.4 14.5,115.0 130.5,115.0" fill="url(#plate)" stroke="#2a3550" stroke-width="26" stroke-linejoin="round"/>
+    <polygon points="188.5,0.0 246.5,115.0 362.5,115.0 304.5,215.4 362.5,315.9 246.5,315.9 188.5,430.8 130.5,315.9 14.5,315.9 72.5,215.4 14.5,115.0 130.5,115.0" fill="none" stroke="#3b4a6b" stroke-width="2" stroke-linejoin="round" opacity="0.75"/>
+<circle cx="145.0" cy="341.0" r="9.4" fill="url(#red)" stroke="#ffb09c" stroke-width="1"/>
+<circle cx="174.0" cy="341.0" r="9.4" fill="url(#red)" stroke="#ffb09c" stroke-width="1"/>
+<circle cx="203.0" cy="341.0" r="9.4" fill="url(#red)" stroke="#ffb09c" stroke-width="1"/>
+<circle cx="232.0" cy="341.0" r="9.4" fill="url(#red)" stroke="#ffb09c" stroke-width="1"/>
+<circle cx="159.5" cy="366.1" r="9.4" fill="url(#red)" stroke="#ffb09c" stroke-width="1"/>
+<circle cx="188.5" cy="366.1" r="9.4" fill="url(#red)" stroke="#ffb09c" stroke-width="1"/>
+<circle cx="217.5" cy="366.1" r="9.4" fill="url(#red)" stroke="#ffb09c" stroke-width="1"/>
+<circle cx="174.0" cy="391.2" r="9.4" fill="url(#red)" stroke="#ffb09c" stroke-width="1"/>
+<circle cx="203.0" cy="391.2" r="9.4" fill="url(#red)" stroke="#ffb09c" stroke-width="1"/>
+<circle cx="188.5" cy="416.3" r="9.4" fill="url(#red)" stroke="#ffb09c" stroke-width="1"/>
+<circle cx="188.5" cy="14.5" r="9.4" fill="url(#blue)" stroke="#9fdcf5" stroke-width="1"/>
+<circle cx="174.0" cy="39.6" r="9.4" fill="url(#blue)" stroke="#9fdcf5" stroke-width="1"/>
+<circle cx="203.0" cy="39.6" r="9.4" fill="url(#blue)" stroke="#9fdcf5" stroke-width="1"/>
+<circle cx="159.5" cy="64.7" r="9.4" fill="url(#blue)" stroke="#9fdcf5" stroke-width="1"/>
+<circle cx="188.5" cy="64.7" r="9.4" fill="url(#blue)" stroke="#9fdcf5" stroke-width="1"/>
+<circle cx="217.5" cy="64.7" r="9.4" fill="url(#blue)" stroke="#9fdcf5" stroke-width="1"/>
+<circle cx="145.0" cy="89.8" r="9.4" fill="url(#blue)" stroke="#9fdcf5" stroke-width="1"/>
+<circle cx="174.0" cy="89.8" r="9.4" fill="url(#blue)" stroke="#9fdcf5" stroke-width="1"/>
+<circle cx="203.0" cy="89.8" r="9.4" fill="url(#blue)" stroke="#9fdcf5" stroke-width="1"/>
+<circle cx="232.0" cy="89.8" r="9.4" fill="url(#blue)" stroke="#9fdcf5" stroke-width="1"/>
+<circle cx="58.0" cy="190.3" r="9.4" fill="url(#red)" stroke="#ffb09c" stroke-width="1"/>
+<circle cx="72.5" cy="165.2" r="9.4" fill="url(#red)" stroke="#ffb09c" stroke-width="1"/>
+<circle cx="87.0" cy="140.1" r="9.4" fill="url(#red)" stroke="#ffb09c" stroke-width="1"/>
+<circle cx="101.5" cy="115.0" r="9.4" fill="url(#red)" stroke="#ffb09c" stroke-width="1"/>
+  </g>
+</svg>

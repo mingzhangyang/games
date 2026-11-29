@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" class="game-reset game-hidden-contract">
+<head>
+    <meta charset="UTF-8">
+    <!-- registry:begin head -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-support" content="light dark">
+    <meta name="theme-color" content="#0b1220" data-light="#f3efe4">
+    <script src="/theme-boot.js"></script>
+    <meta name="description" content="中国跳棋 Chinese Checkers — the classic star-board race. Move one step or chain long jumps across the board, and be first to fill the opposite camp. Play a tuned AI on three levels or a friend on one screen.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Orangely">
+    <link rel="canonical" id="canonical-link" href="https://games.orangely.xyz/chinese-checkers.html">
+    <meta property="og:title" content="中国跳棋 Chinese Checkers — Star Board Strategy">
+    <meta property="og:description" content="One step, or a chain of jumps. Race your marbles into the far camp on the classic star board.">
+    <meta property="og:site_name" content="Mini Games Collection">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/seo/og-chinese-checkers.svg">
+    <meta property="og:url" content="https://games.orangely.xyz/chinese-checkers.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="中国跳棋 Chinese Checkers — Star Board Strategy">
+    <meta name="twitter:description" content="Chain your jumps across the star board and be first to fill the far camp.">
+    <meta name="twitter:image" content="assets/seo/og-chinese-checkers.svg">
+    <title data-i18n="pageTitle">中国跳棋 Chinese Checkers — Star Board Strategy</title>
+    <!-- registry:end head -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Cpath d='M32 10 37 20 48 20 42 29 48 38 37 38 32 48 27 38 16 38 22 29 16 20 27 20Z' fill='none' stroke='%23ffb38a' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='28' cy='29' r='4' fill='%23ff7a63'/%3E%3Ccircle cx='36' cy='34' r='4' fill='%2363c4e8'/%3E%3C/svg%3E">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+    <!-- registry:begin stylesheets -->
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/chinese-checkers.css">
+    <link rel="stylesheet" href="css/scoreboard-dialog.css">
+    <link rel="stylesheet" href="css/stage-status.css">
+    <link rel="stylesheet" href="css/mobile-fit.css">
+    <link rel="stylesheet" href="css/more-games.css">
+    <!-- registry:end stylesheets -->
+</head>
+<body>
+    <div class="ck-shell game-shell" data-game="chinese-checkers">
+        <!-- registry:begin topbar -->
+        <header class="ck-topbar game-topbar">
+            <div class="ck-topbar-lead game-topbar-group">
+                <button data-chrome="home" class="ck-icon-btn game-icon-btn" id="ck-btn-home" title="Home" aria-label="Home"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.3V21h13V9.3"/></svg></button>
+            </div>
+            <div class="ck-topbar-center game-topbar-center">
+                <div class="ck-brand game-topbar-name" data-i18n="title">Chinese Checkers</div>
+            </div>
+            <div class="ck-topbar-actions game-topbar-group">
+                <button type="button" data-contextual-restart="retry" class="ck-icon-btn game-icon-btn hidden" id="ck-reset-btn" title="Reset" aria-label="Reset" data-topbar-action="restart"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.5 3.5v4h-4"/></svg></button>
+                <button type="button" id="ck-leaderboard-btn" class="scoreboard-trigger scoreboard-trigger--icon ck-icon-btn game-icon-btn" data-scoreboard-trigger="" data-scoreboard-icon="true" title="View rankings" aria-label="View rankings" aria-haspopup="dialog" data-topbar-action="leaderboard" data-topbar-overflow-source=""><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5.5a4 4 0 0 1-8 0V4z"/><path d="M8 5.5H5.2v1.4a3 3 0 0 0 3 3"/><path d="M16 5.5h2.8v1.4a3 3 0 0 1-3 3"/><path d="M12 13.5v4"/><path d="M8.5 20.5h7"/></svg></button>
+                <button data-chrome="stats" type="button" class="ck-icon-btn game-icon-btn ck-stats-btn game-stats-btn" id="ckStatsToggle" aria-label="Stats" aria-haspopup="dialog" aria-expanded="false" aria-controls="ckStatsDrawer" data-topbar-action="stats"></button>
+                <div id="ckTopbarMenu" class="game-topbar-menu" popover="auto" role="menu" aria-labelledby="ckTopbarMore">
+                    <button type="button" class="game-topbar-menu-item" role="menuitem" tabindex="-1" data-topbar-proxy="ck-leaderboard-btn">
+                        <span data-topbar-menu-label="">View rankings</span>
+                    </button>
+                </div>
+                <button type="button" id="ckTopbarMore" class="ck-icon-btn game-icon-btn game-topbar-more" data-topbar-more="" hidden popovertarget="ckTopbarMenu" aria-controls="ckTopbarMenu" aria-expanded="false" aria-haspopup="menu" aria-label="More actions" title="More actions"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+                <button type="button" class="ck-icon-btn game-icon-btn" id="ck-mute-btn" data-chrome="sound" title="Sound" aria-label="Sound" data-topbar-action="sound"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M4 9v6h4l5 4.5v-15L8 9H4z"/></svg><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M16.5 8.7a4.6 4.6 0 0 1 0 6.6"/><path d="M19 6.2a8.2 8.2 0 0 1 0 11.6"/></svg></button>
+            </div>
+        </header>
+        <!-- registry:end topbar -->
+        <main class="ck-main game-main">
+            <h1 class="sr-only" data-i18n="title">Chinese Checkers</h1>
+            <section class="ck-stage game-stage" id="ckStage">
+                <div class="ck-stage-status game-stage-status" id="ck-stage-status">
+                    <span class="ck-side-dot" id="ck-side-dot" aria-hidden="true"></span>
+                    <span class="ck-stat">
+                        <span class="ck-stat-label" data-i18n="movesLabel">Moves</span>
+                        <b class="ck-stat-value" id="ck-moves">0</b>
+                    </span>
+                    <span class="ck-stat">
+                        <span class="ck-stat-label" data-i18n="homeLabel">In camp</span>
+                        <b class="ck-stat-value" id="ck-home">0/10</b>
+                    </span>
+                </div>
+
+                <div class="ck-board-wrap">
+                    <div class="ck-board" id="ck-board" role="group" aria-label="Chinese Checkers board" data-i18n-label="boardLabel">
+                        <svg class="ck-star" viewBox="0 0 13 14.856" aria-hidden="true" focusable="false">
+                            <polygon class="ck-star-plate" points=""></polygon>
+                            <polygon class="ck-star-line" points=""></polygon>
+                        </svg>
+                        <div class="ck-holes" id="ck-holes"></div>
+                        <div class="ck-pieces" id="ck-pieces" aria-hidden="true"></div>
+                    </div>
+                </div>
+
+                <p class="ck-turn" id="ck-turn" role="status" aria-live="polite"></p>
+                <div class="ck-actions game-action-row hidden" id="ck-actions">
+                    <button type="button" class="ck-action game-btn game-action-btn" id="ck-undo" data-i18n="undo">Undo</button>
+                    <button type="button" class="ck-action game-btn game-action-btn game-action-btn--primary hidden" id="ck-end-turn" data-i18n="endTurn">End turn</button>
+                </div>
+
+                <div class="ck-toast hidden game-toast" id="ck-toast" role="status"></div>
+                <p class="sr-only" id="ck-live" role="status" aria-live="polite"></p>
+
+                <div class="ck-overlay ck-menu-overlay game-overlay game-overlay--menu" id="ck-start">
+                    <div class="ck-menu">
+                        <h2 class="ck-menu-title" data-i18n="title">Chinese Checkers</h2>
+                        <p class="ck-menu-sub" data-i18n="subtitle">Step · Jump · Cross</p>
+                        <p class="ck-menu-howto" data-i18n="howto"></p>
+                        <div class="ck-mode-row game-start-mode-row" role="group">
+                            <button type="button" class="ck-mode game-btn game-start-mode" id="ck-mode-ai" aria-pressed="true" data-i18n="modeAI">vs AI</button>
+                            <button type="button" class="ck-mode game-btn game-start-mode" id="ck-mode-2p" aria-pressed="false" data-i18n="mode2P">2 Players</button>
+                        </div>
+                        <p class="ck-level-label" id="ck-level-label" data-i18n="levelLabel">AI level</p>
+                        <div class="ck-level-row" id="ck-level-row" role="group" aria-labelledby="ck-level-label">
+                            <button type="button" class="ck-level game-btn" data-level="easy" aria-pressed="false" data-i18n="easy">Easy</button>
+                            <button type="button" class="ck-level game-btn" data-level="medium" aria-pressed="true" data-i18n="medium">Medium</button>
+                            <button type="button" class="ck-level game-btn" data-level="hard" aria-pressed="false" data-i18n="hard">Hard</button>
+                        </div>
+                        <button type="button" class="ck-play game-btn game-action-btn game-action-btn--primary" id="ck-play">Play</button>
+                        <p class="ck-start-best" id="ck-start-best"></p>
+                    </div>
+                </div>
+
+                <div class="ck-overlay ck-result-overlay game-overlay hidden" id="ck-over">
+                    <div class="ck-result-card">
+                        <h2 class="ck-result-title" id="ck-over-title" data-i18n="gameOver">Game over</h2>
+                        <p class="ck-result-verdict" id="ck-over-verdict"></p>
+                        <div class="ck-result-score" id="ck-over-score"></div>
+                        <p class="ck-result-note" id="ck-over-note"></p>
+                        <div class="game-action-row">
+                            <button type="button" class="ck-btn game-btn game-action-btn game-action-btn--primary" id="ck-again">Play again</button>
+                            <button type="button" class="ck-btn game-btn game-action-btn" id="ck-copy">Copy result</button>
+                            <button type="button" class="ck-btn game-btn game-action-btn game-action-btn--ghost" id="ck-menu">Menu</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <aside class="ck-sidebar game-sidebar">
+                <div id="ckStatsPanels">
+                    <!-- registry:begin sidebar-howto -->
+                    <div class="ck-side-card game-side-card">
+                        <div class="ck-side-title game-side-title" id="ck-side-howto-title" data-i18n="sideHowTo"></div>
+                        <p class="ck-side-text game-side-text" id="ck-side-howto" data-i18n="howto"></p>
+                    </div>
+                    <!-- registry:end sidebar-howto -->
+                    <!-- registry:begin sidebar-records -->
+                    <div class="ck-side-card game-side-card">
+                        <div class="ck-side-title game-side-title" id="ck-side-records-title" data-i18n="sideRecords"></div>
+                        <div class="ck-side-records game-side-records" id="ck-side-records"></div>
+                    </div>
+                    <!-- registry:end sidebar-records -->
+                </div>
+                <!-- registry:begin sidebar-more -->
+                <div class="ck-side-card game-side-card">
+                    <nav class="more-games" id="ckSideMore"></nav>
+                </div>
+                <!-- registry:end sidebar-more -->
+            </aside>
+        </main>
+        <!-- registry:begin footer -->
+        <footer class="ck-footer game-footer">
+            <p class="ck-footer-hint game-footer-hint" id="ck-hint" data-i18n="hint" data-i18n-touch="hintTouch"></p>
+        </footer>
+        <!-- registry:end footer -->
+    </div>
+    <!-- registry:begin stats-drawer -->
+    <div class="game-drawer" id="ckStatsDrawer" hidden>
+        <div class="game-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="ckStatsDrawerTitle">
+            <div class="game-drawer-handle"></div>
+            <div class="game-drawer-head">
+                <span class="game-drawer-title" id="ckStatsDrawerTitle"></span>
+                <button type="button" class="icon-btn game-icon-btn game-drawer-close" id="ckStatsClose" aria-label="Close"></button>
+            </div>
+            <div class="game-drawer-body" id="ckStatsDrawerBody"></div>
+        </div>
+    </div>
+    <!-- registry:end stats-drawer -->
+    <!-- registry:begin seo-script -->
+    <script>
+        // Generated by `npm run gen` from games.config.json — do not edit by hand.
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentUrl = window.location.href.split('#')[0];
+            const canonical = document.getElementById('canonical-link');
+            if (canonical) canonical.setAttribute('href', currentUrl);
+            const baseUrl = new URL('.', currentUrl).href;
+            const socialImage = new URL('assets/seo/og-chinese-checkers.svg', baseUrl).href;
+            const ogUrl = document.querySelector('meta[property="og:url"]');
+            if (ogUrl) ogUrl.setAttribute('content', currentUrl);
+            const ogImage = document.querySelector('meta[property="og:image"]');
+            if (ogImage) ogImage.setAttribute('content', socialImage);
+            const twitterImage = document.querySelector('meta[name="twitter:image"]');
+            if (twitterImage) twitterImage.setAttribute('content', socialImage);
+            const gameData = {"@context":"https://schema.org","@type":"VideoGame","name":"中国跳棋 Chinese Checkers — Star Board Strategy","url":currentUrl,"description":"中国跳棋 Chinese Checkers — the classic star-board race. Move one step or chain long jumps across the board, and be first to fill the opposite camp. Play a tuned AI on three levels or a friend on one screen.","applicationCategory":"GameApplication","operatingSystem":"Web","genre":["BoardGame","StrategyGame"],"playMode":"SinglePlayer","image":socialImage,"inLanguage":document.documentElement.lang||"en","publisher":{"@type":"Organization","name":"Orangely"}};
+            const breadcrumb = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mini Games Collection","item":baseUrl},{"@type":"ListItem","position":2,"name":"中国跳棋 Chinese Checkers — Star Board Strategy","item":currentUrl}]};
+            [gameData, breadcrumb].forEach(data => {
+                const script = document.createElement('script');
+                script.type = 'application/ld+json';
+                script.textContent = JSON.stringify(data);
+                document.head.appendChild(script);
+            });
+        });
+    </script>
+    <!-- registry:end seo-script -->
+    <!-- registry:begin tail-scripts -->
+    <script type="module" src="src/games/chinese-checkers/index.js"></script>
+    <script src="/analytics.js" defer></script>
+    <script src="/sw-register.js" defer></script>
+    <!-- registry:end tail-scripts -->
+</body>
+</html>

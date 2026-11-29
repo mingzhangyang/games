@@ -1054,6 +1054,99 @@
       }
     },
     {
+      "id": "chinese-checkers",
+      "prefix": "ck",
+      "href": "chinese-checkers.html",
+      "entry": "src/games/chinese-checkers/index.js",
+      "emoji": "🔴",
+      "title": {
+        "doc": "中国跳棋 Chinese Checkers — Star Board Strategy",
+        "i18nKey": "pageTitle",
+        "seo": "中国跳棋 Chinese Checkers — Star Board Strategy"
+      },
+      "name": {
+        "en": "Chinese Checkers",
+        "zh": "中国跳棋"
+      },
+      "desc": {
+        "meta": "中国跳棋 Chinese Checkers — the classic star-board race. Move one step or chain long jumps across the board, and be first to fill the opposite camp. Play a tuned AI on three levels or a friend on one screen.",
+        "og": "One step, or a chain of jumps. Race your marbles into the far camp on the classic star board.",
+        "twitter": "Chain your jumps across the star board and be first to fill the far camp."
+      },
+      "genre": [
+        "BoardGame",
+        "StrategyGame"
+      ],
+      "caps": [
+        "sidebar",
+        "drawer",
+        "topbar",
+        "leaderboard",
+        "analytics",
+        "theme-light"
+      ],
+      "scores": {
+        "keys": [
+          "chinese-checkers-easy",
+          "chinese-checkers-medium",
+          "chinese-checkers-hard"
+        ],
+        "order": "asc",
+        "maxScore": 999,
+        "maxEntries": 50,
+        "ui": "dialog"
+      },
+      "sitemap": {
+        "changefreq": "monthly",
+        "priority": "0.8"
+      },
+      "themeColor": "#0b1220",
+      "themeColorLight": "#f3efe4",
+      "home": {
+        "iconClass": "chinese-checkers",
+        "category": "strategy",
+        "rank": 25,
+        "addedAt": "2026-11-28",
+        "desc": {
+          "en": "The classic star-board race: step or chain long jumps, and be first to fill the opposite camp. Three AI levels or pass-and-play.",
+          "zh": "经典六角星跳棋：单步或连跳，抢先把自己的 10 枚棋子全部送进对面阵营。三档 AI，也可双人同屏。"
+        },
+        "tag": {
+          "en": "Board Game",
+          "zh": "经典棋类"
+        }
+      },
+      "chrome": {
+        "actions": [
+          "restart",
+          "leaderboard",
+          "stats",
+          "sound"
+        ],
+        "mobile": {
+          "priority": {
+            "restart": 90,
+            "stats": 80
+          }
+        }
+      },
+      "shell": {
+        "footer": {
+          "key": "hint",
+          "touchKey": "hintTouch"
+        }
+      },
+      "sidebar": {
+        "panels": [
+          "howto",
+          "records"
+        ],
+        "desktopOnly": [
+          "more"
+        ]
+      }
+    },
+    {
       "id": "tower-defense",
       "prefix": "td",
       "href": "tower-defense.html",
