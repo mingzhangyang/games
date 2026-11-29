@@ -99,7 +99,7 @@ const PROGRESS = {
     'shadow-loom': 'moves',
     'loop-jail': 'strokes',
     'sudoku-mist': 'moves',
-    // 跳棋的进度就是走子数：夹具只写己方步数，撤销/重开后回到 0
+    // 跳棋的已完成步数；尚未完成的首步另有真实行棋测试。
     'chinese-checkers': 'moves.1',
 };
 const expectedDestructive = Object.keys(CASES).filter(id => id !== 'gravity-slingshot').sort();
@@ -488,6 +488,81 @@ try {
                 id + ': Chinese confirmation restores expected game state ' + JSON.stringify({
                     acceptedMessage, after, actualState,
                 }));
+            }
+
+
+            if (id === 'chinese-checkers') {
+                checkpoint('first-turn jump restart protection');
+                const opening = await page.evaluate(() => Array.from(window.ckGame.board));
+                dialogAction = 'dismiss';
+                const beforeAnimationDialog = dialogs.length;
+                const animation = await page.evaluate(() => {
+                    const g = window.ckGame;
+                    const snapshot = () => ({
+                        board: Array.from(g.board), moves: g.moves.slice(), turn: g.turn,
+                        busy: g.busy, chain: g.chain, undo: g.undoStack.length,
+                    });
+                    // Use a legal opening jump, not a fabricated counter or chain.
+                    for (const hole of document.querySelectorAll('.ck-hole.is-own')) {
+                        hole.click();
+                        const target = document.querySelector('.ck-hole.is-jump');
+                        if (!target) continue;
+                        target.click();
+                        // Same JS task: the first animation callback cannot run yet.
+                        const before = snapshot();
+                        document.getElementById('ck-reset-btn').click();
+                        return { before, after: snapshot() };
+                    }
+                    throw new Error('No legal jump in the opening position');
+                });
+                check(animation.before.busy && !animation.before.chain
+                    && animation.before.moves.every(n => n === 0)
+                    && animation.before.undo === 1
+                    && JSON.stringify(animation.before.board) !== JSON.stringify(opening),
+                id + ': opening jump changes board before the turn counter advances');
+                check(dialogs.length === beforeAnimationDialog + 1
+                    && /^重新开始本关/.test(dialogs[beforeAnimationDialog]?.message || '')
+                    && JSON.stringify(animation.before) === JSON.stringify(animation.after),
+                id + ': cancelling restart during the first jump animation preserves progress');
+
+                await page.waitForFunction(() => !window.ckGame.busy, { timeout: 5000 });
+                const readChain = () => page.evaluate(() => {
+                    const g = window.ckGame;
+                    return {
+                        board: Array.from(g.board), moves: g.moves.slice(), turn: g.turn,
+                        chain: g.chain, selected: g.selected, undo: g.undoStack.length,
+                        targets: [...(g.currentOptions?.jumps.keys() || [])],
+                        endTurn: !document.getElementById('ck-end-turn').classList.contains('hidden'),
+                    };
+                });
+                const chain = await readChain();
+                check(chain.chain && chain.moves.every(n => n === 0)
+                    && chain.targets.length > 0 && chain.endTurn,
+                id + ': first jump is still an unfinished turn with legal continuations');
+                const beforeChainDecline = dialogs.length;
+                await clickTopbarAction(page, selector);
+                const retained = await readChain();
+                check(dialogs.length === beforeChainDecline + 1
+                    && /^重新开始本关/.test(dialogs[beforeChainDecline]?.message || '')
+                    && JSON.stringify(retained) === JSON.stringify(chain),
+                id + ': cancelling restart during the opening chain preserves board and continuations');
+
+                dialogAction = 'accept';
+                const beforeChainAccept = dialogs.length;
+                await clickTopbarAction(page, selector);
+                dialogAction = 'dismiss';
+                const clean = await readChain();
+                check(dialogs.length === beforeChainAccept + 1
+                    && JSON.stringify(clean.board) === JSON.stringify(opening)
+                    && clean.moves.every(n => n === 0) && clean.turn === 1
+                    && !clean.chain && clean.selected === -1 && clean.undo === 0
+                    && clean.targets.length === 0 && !clean.endTurn,
+                id + ': confirmed opening-chain restart restores the initial position');
+
+                const beforeCleanRestart = dialogs.length;
+                await clickTopbarAction(page, selector);
+                check(dialogs.length === beforeCleanRestart,
+                    id + ': restarting again without a move needs no confirmation');
             }
 
             // Progress facts must cover more than visible counters.

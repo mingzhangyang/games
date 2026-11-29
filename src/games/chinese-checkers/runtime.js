@@ -726,11 +726,12 @@ export class CheckersGame {
         this.el.undo?.addEventListener('click', () => this.undo());
         this.el.again?.addEventListener('click', () => { Sfx.click(); this.startGame(); });
 
-        // 顶栏「重开」只在行棋中可用；已经走过棋才需要丢弃确认。
+        // 顶栏「重开」只在行棋中可用；首步动画及未结束的连跳已有撤销快照，
+        // 即使步数还没增加，也属于需要确认的进度。
         this.contextualRestart = bindContextualRestart({
             button: this.el.resetBtn,
             active: () => this.state === 'playing' && !this.paused,
-            hasProgress: () => this.moves[1] + this.moves[2] > 0,
+            hasProgress: () => this.moves[1] + this.moves[2] > 0 || this.undoStack.length > 0,
             restart: () => { Sfx.click(); this.startGame(); },
             purpose: 'retry',
         });
