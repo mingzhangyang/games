@@ -35,6 +35,8 @@
     --ck-chip-active-text: #ffe4d2;
     --ck-mode-text: var(--ck-text-dim);
     --ck-play-shadow: 0 12px 30px rgb(255, 122, 99, 0.28);
+    --ck-title: #ffc79b;
+    --ck-title-glow: 0 0 22px rgb(255, 163, 110, 0.28);
     --ck-dot-red: #ff7a63;
     --ck-dot-blue: #63c4e8;
     --ck-focus: #a5b8ff;
@@ -67,12 +69,16 @@
     --ck-chip-active-text: #8a3b23;
     --ck-mode-text: #6d6252;
     --ck-play-shadow: 0 12px 26px rgb(206, 110, 78, 0.24);
+    --ck-title: #a13a1e;
+    --ck-title-glow: 0 0 18px rgb(196, 106, 62, 0.16);
     --ck-focus: #3949ab;
 }
 
 body {
     min-height: 100dvh;
     margin: 0;
+    /* 共享层不声明 body 字体：漏了这行，CI 的 Chromium 会整页退回衬线默认（fg-audit 会红） */
+    font-family: 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
     background: var(--ck-body-bg);
     background-attachment: fixed;
     color: var(--ck-text-strong);
@@ -378,22 +384,16 @@ body {
     padding: 24px 20px 20px;
 }
 
+/* 标题不用 background-clip:text（那需要 color: transparent，
+   fg-audit 会判成「全透明 → 不可见」）；实色 + 光晕同样有层次 */
 .ck-menu-title {
     margin: 0;
-    background: linear-gradient(115deg, #ffb38a, #ff7a63 45%, #63c4e8);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--ck-title);
+    text-shadow: var(--ck-title-glow);
     font-size: clamp(26px, 7vw, 34px);
     font-weight: 700;
     letter-spacing: 0.02em;
     text-align: center;
-}
-
-:root[data-theme="light"] .ck-menu-title {
-    background: linear-gradient(115deg, #b4462a, #a34a1f 45%, #17718f);
-    -webkit-background-clip: text;
-    background-clip: text;
 }
 
 .ck-menu-sub {
