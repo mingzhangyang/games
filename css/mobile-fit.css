@@ -120,6 +120,15 @@
         }
     }
 
+    /* Let Loop Jail's touch hint wrap naturally at any width below the immersive stage. */
+    @media (pointer: coarse) {
+        .lj-shell .game-footer-hint {
+            white-space: normal;
+            overflow: visible;
+            text-overflow: clip;
+        }
+    }
+
     /* ⑧ 铺满直角容器的遮罩不留圆角。.game-overlay 自带 18px 圆角（layout 层），本意是贴合
        圆角舞台；遮罩一旦铺在直角容器里，四角就露出未模糊、未压暗的场景（tests/verify-overlay-corners.mjs）。
        圆角来自 layout 层，普通分层声明即可覆盖。
