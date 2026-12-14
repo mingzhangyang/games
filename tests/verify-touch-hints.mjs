@@ -8,7 +8,7 @@
  *      键鼠字样——新页面自动纳入，忘了写 hintTouch 就红；
  *   ② TOUCH_PAGES 里的页面在细指针（桌面）下的提示与触屏不同——桌面照旧显示快捷键，
  *      而不是把键鼠说明一并删掉。
- *   ③ Loop Jail 窄屏提示：检查实际文本边界、页脚滚动可达性与舞台分离，而不只读取 textContent。
+ *   ③ Loop Jail 触屏提示：检查实际文本边界、页脚滚动可达性与舞台分离，而不只读取 textContent。
  * 文案由 src/platform/i18n/touch-copy.js 选择：声明式 data-i18n-touch，命令式 touchCopy()。
  *
  * 用法：node tests/verify-touch-hints.mjs [baseUrl]（verify-all 自动传入）
@@ -105,7 +105,7 @@ function checkLoopJailHint(result, label, expectedText) {
     check(result.errs.length === 0, `${label}: no pageerror`, result.errs.join(' | '));
     check(result.text && result.text === expectedText, `${label}: same touch copy`, result.text);
     check(layout?.whiteSpace === 'normal' && layout?.overflow === 'visible' && layout?.textOverflow === 'clip',
-        `${label}: narrow touch hint wraps`, JSON.stringify(layout));
+        `${label}: touch hint can wrap`, JSON.stringify(layout));
     check(layout?.fits, `${label}: all text fits without clipping`);
     check(layout?.reachable, `${label}: footer is reachable by document scroll`);
     check(layout?.noOverlap, `${label}: hint stays below the stage`);
@@ -118,7 +118,9 @@ for (const g of pages) {
         check(touch.coarse, `${g.id}/${lang}: 触屏视口下 (pointer: coarse) 成立（否则本校验器测不到触屏文案）`);
         if (g.id === 'loop-jail') {
             checkLoopJailHint(touch, `loop-jail/${lang}/390×664`, touch.text);
-            for (const [width, height] of [[320, 454], [360, 680], [375, 553]]) {
+            for (const [width, height] of [
+                [320, 454], [360, 680], [375, 553], [393, 664], [412, 664], [430, 664],
+            ]) {
                 const result = await readHint(g, lang, true, { width, height, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
                 checkLoopJailHint(result, `loop-jail/${lang}/${width}×${height}`, touch.text);
             }
@@ -135,20 +137,17 @@ for (const g of pages) {
     }
 }
 
-// Guard the scope: the shared single-line rule still applies at 412px touch
-// and in a narrow fine-pointer window.
+// Guard the scope: the shared single-line rule still applies in a narrow fine-pointer window.
 const loopJail = pages.find(g => g.id === 'loop-jail');
 if (loopJail) {
-    for (const [width, touch] of [[412, true], [390, false]]) {
-        const label = `loop-jail/${width}px/${touch ? 'coarse' : 'fine'}`;
-        const result = await readHint(loopJail, 'en', touch, {
-            width, height: 664, deviceScaleFactor: 1, isMobile: touch, hasTouch: touch,
-        });
-        check(result.coarse === touch, `${label}: expected pointer type`);
-        check(result.errs.length === 0, `${label}: no pageerror`, result.errs.join(' | '));
-        check(result.layout?.whiteSpace === 'nowrap' && result.layout?.overflow === 'hidden' &&
-            result.layout?.textOverflow === 'ellipsis', `${label}: shared single-line rule remains`, JSON.stringify(result.layout));
-    }
+    const label = 'loop-jail/390px/fine';
+    const result = await readHint(loopJail, 'en', false, {
+        width: 390, height: 664, deviceScaleFactor: 1, isMobile: false, hasTouch: false,
+    });
+    check(!result.coarse, `${label}: expected pointer type`);
+    check(result.errs.length === 0, `${label}: no pageerror`, result.errs.join(' | '));
+    check(result.layout?.whiteSpace === 'nowrap' && result.layout?.overflow === 'hidden' &&
+        result.layout?.textOverflow === 'ellipsis', `${label}: shared single-line rule remains`, JSON.stringify(result.layout));
 }
 
 const covered = new Set(registry.all().map(g => g.id));

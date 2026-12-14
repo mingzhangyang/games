@@ -120,8 +120,8 @@
         }
     }
 
-    /* Loop Jail's longer touch hint must wrap below the immersive stage. */
-    @media (width <= 390px) and (pointer: coarse) {
+    /* Let Loop Jail's touch hint wrap naturally at any width below the immersive stage. */
+    @media (pointer: coarse) {
         .lj-shell .game-footer-hint {
             white-space: normal;
             overflow: visible;
