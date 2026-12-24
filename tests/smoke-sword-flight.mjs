@@ -264,6 +264,38 @@ try {
         ultimate.qiAfter === ultimate.maxQi,
     '移动端画布双击仍触发万剑归宗', JSON.stringify(doubleTap));
 
+    // Each action button must fire on press, once per tap, and on a keyboard / screen-reader click.
+    // Counting before touchEnd matters: Chromium may drop the click of a tap that follows a drag.
+    const pressSession = await mobile.createCDPSession();
+    for (const [id, method] of [['sf-touch-dash', 'triggerDash'], ['sf-touch-array', 'triggerSwordArray'], ['sf-touch-ult', 'triggerUltimate']]) {
+        await mobile.evaluate(name => {
+            const g = window.game;
+            g.player.ultEnergy = 100;
+            g.player.invincibleTimer = 60;
+            g.updateHUD();
+            const original = g[name];
+            window.__sfPress = { count: 0, restore: () => { g[name] = original; } };
+            g[name] = (...args) => { window.__sfPress.count++; return original.apply(g, args); };
+        }, method);
+        const { x, y } = await (await mobile.$(`#${id}`)).clickablePoint();
+        const count = () => mobile.evaluate(() => window.__sfPress.count);
+        await pressSession.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y, id: 1 }] });
+        const onPress = await count();
+        await pressSession.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        await new Promise(resolve => setTimeout(resolve, 300)); // let the synthesized click arrive
+        const afterTap = await count();
+        await mobile.evaluate(buttonId => {
+            window.game.player.ultEnergy = 100;
+            window.game.updateHUD();
+            document.getElementById(buttonId).click();
+        }, id);
+        const afterKeyboard = await count();
+        check(onPress === 1 && afterTap === 1 && afterKeyboard === 2,
+            `移动端 ${id} 按下即触发、单次点按不重复、键盘 / 读屏 click 仍有效`, JSON.stringify({ onPress, afterTap, afterKeyboard }));
+        await mobile.evaluate(() => window.__sfPress.restore());
+    }
+    await pressSession.detach();
+
     await mobile.evaluate(() => window.game.returnToMenu());
     await mobile.waitForFunction(() => !window.game.isPlaying && !document.getElementById('sf-overlay-start').classList.contains('hidden'), { timeout: 5000 });
     await mobile.click('#sf-btn-daily');

@@ -70,26 +70,28 @@ export function bindTouchInput(game) {
     };
 
     // Bind to the canvas only. Action buttons are siblings inside the stage;
-    // listening on the stage would prevent their synthesized click.
+    // listening on the stage would steer the sword on every button press.
     canvas.addEventListener('touchstart', handleTouchStart, { passive: false });
     canvas.addEventListener('touchmove', handleTouchMove, { passive: false });
     canvas.addEventListener('touchend', handleTouchEnd, { passive: false });
 
-    document.getElementById('sf-touch-dash').addEventListener('click', () => {
-        if (!game.isPlaying || game.isPaused) return;
-        SFX.init();
-        game.triggerDash();
-    });
-
-    document.getElementById('sf-touch-array').addEventListener('click', () => {
-        if (!game.isPlaying || game.isPaused) return;
-        SFX.init();
-        game.triggerSwordArray();
-    });
-
-    document.getElementById('sf-touch-ult').addEventListener('click', () => {
-        if (!game.isPlaying || game.isPaused) return;
-        SFX.init();
-        game.triggerUltimate();
-    });
+    // Act on press, not on the synthesized click: Chromium sometimes drops the click of a tap
+    // made right after a steering drag. Keyboard and screen readers send only a click (detail 0).
+    const bindAction = (id, trigger) => {
+        const button = document.getElementById(id);
+        const act = () => {
+            if (!game.isPlaying || game.isPaused) return;
+            SFX.init();
+            trigger();
+        };
+        button.addEventListener('pointerdown', event => {
+            if (event.button !== 0) return;
+            event.preventDefault();
+            act();
+        });
+        button.addEventListener('click', event => { if (event.detail === 0) act(); });
+    };
+    bindAction('sf-touch-dash', () => game.triggerDash());
+    bindAction('sf-touch-array', () => game.triggerSwordArray());
+    bindAction('sf-touch-ult', () => game.triggerUltimate());
 }
