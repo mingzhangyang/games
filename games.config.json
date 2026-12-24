@@ -254,6 +254,25 @@
             "en": "Color Puzzle",
             "zh": "四色解谜"
           }
+        },
+        {
+          "id": "tank-battle-3d",
+          "url": "https://tank.orangely.xyz",
+          "iconClass": "tank",
+          "category": "external",
+          "addedAt": "2026-12-24",
+          "name": {
+            "en": "Tank Battle 3D",
+            "zh": "3D 坦克大战"
+          },
+          "desc": {
+            "en": "Defend your depot in a toy-sized 3D world. Pocket Battlefield has five campaign fields and a map editor for your own.",
+            "zh": "驾驶玩具坦克守住基地，闯过五张 3D 微缩战场，还能用地图编辑器自制关卡。"
+          },
+          "tag": {
+            "en": "3D Arcade",
+            "zh": "3D 街机"
+          }
         }
       ]
     }

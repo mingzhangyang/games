@@ -62,8 +62,9 @@ Every listed local HTML page automatically gets open and active sampling. Games 
 | minecraft | mingzhangyang/2d-minecraft | src/utils/analytics.ts, legacy play/finish | Register sandbox playing predicate, no invented finish |
 | dots | mingzhangyang/dots-and-boxes | src/client/analytics.ts, legacy play/finish | Bind real match lifecycle including online/local modes |
 | stack | mingzhangyang/the-stack | src/utils/analytics.ts, legacy play/finish | Bind game run-start, game-over and pause |
+| tank-battle-3d | mingzhangyang/tank-battle-3D | None (home card only, registered 2026-12-24) | Load the shared client and bind campaign start/end; until then it reports no events |
 
-These three are registered and have legacy play/finish reporting but **do not yet have actual page opens or durations at their separately deployed pages**. Changes to those other repositories are deliberately not included in this PR. The bridges and four-colors repositories also exist, but neither is currently registered as an external game in games.config.json; do not infer IDs or count main-site outgoing clicks as opens.
+The first three are registered and have legacy play/finish reporting but **do not yet have actual page opens or durations at their separately deployed pages**. Changes to those other repositories are deliberately not included in this PR. The bridges and four-colors repositories also exist, but neither is currently registered as an external game in games.config.json; do not infer IDs or count main-site outgoing clicks as opens.
 
 ### Reusable standalone integration recipe
 
