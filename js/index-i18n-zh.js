@@ -69,6 +69,7 @@ export default new Map([
     ['stack.tag','休闲益智'],['bridges.name','七桥漫游'],
     ['bridges.desc','漫游纸雕水城，尝试一次走遍每座桥。规划路线、改建桥梁，亲手破解七桥难题。'],['bridges.tag','图论解谜'],
     ['four-colors.name','四色图志'],['four-colors.desc','用四种颜色修复失色地图，让相邻区域不出现相同颜色，在地图谜题中探索四色规律。'],
-    ['four-colors.tag','四色解谜'],
+    ['four-colors.tag','四色解谜'],['tank-battle-3d.name','3D 坦克大战'],
+    ['tank-battle-3d.desc','驾驶玩具坦克守住基地，闯过五张 3D 微缩战场，还能用地图编辑器自制关卡。'],['tank-battle-3d.tag','3D 街机'],
 ]);
 // registry:end home-i18n-zh
