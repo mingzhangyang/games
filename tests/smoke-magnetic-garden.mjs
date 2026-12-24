@@ -37,18 +37,20 @@ async function open(width = 390, height = 844, lang = 'en', reduced = false) {
     page.on('pageerror', error => errors.push(error.message));
     await page.setViewport({ width, height, deviceScaleFactor: 2, isMobile: width < 900, hasTouch: width < 900 });
     await page.setBypassServiceWorker(true);
-    await page.setRequestInterception(true);
-    page.on('request', request => {
-        if (request.url().startsWith('https://game-scores.orangely.workers.dev/scores')) {
-            if (request.method() === 'POST') posts.push(JSON.parse(request.postData()));
-            void request.respond({ status: 200, contentType: 'application/json',
-                headers: { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, POST, OPTIONS',
-                    'access-control-allow-headers': 'content-type' }, body: '[]' });
-        } else if (/workers\.dev/.test(request.url())) {
-            void request.respond({ status: 200, contentType: 'application/json',
-                headers: { 'access-control-allow-origin': '*' }, body: '{}' });
-        } else void request.continue();
+    // Stub only the Workers APIs. page.setRequestInterception() pauses every request, and the module
+    // imports of the hint Worker sometimes never resume, so the hint test timed out at random.
+    const network = await page.createCDPSession();
+    network.on('Fetch.requestPaused', ({ requestId, request }) => {
+        const scores = request.url.startsWith('https://game-scores.orangely.workers.dev/scores');
+        if (scores && request.method === 'POST') posts.push(JSON.parse(request.postData));
+        const headers = { 'content-type': 'application/json', 'access-control-allow-origin': '*',
+            ...(scores ? { 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-allow-headers': 'content-type' } : {}) };
+        // A page that closes mid-request rejects this; nothing is waiting for the answer then.
+        network.send('Fetch.fulfillRequest', { requestId, responseCode: 200,
+            responseHeaders: Object.entries(headers).map(([name, value]) => ({ name, value })),
+            body: Buffer.from(scores ? '[]' : '{}').toString('base64') }).catch(() => {});
     });
+    await network.send('Fetch.enable', { patterns: [{ urlPattern: 'https://*.workers.dev/*' }] });
     await page.evaluateOnNewDocument(language => {
         localStorage.setItem('site_lang', language);
         localStorage.setItem('site_muted', '1');
