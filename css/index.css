@@ -1,580 +1,571 @@
 /* index.html 落地页样式（P4-1 自内联 \3c style> 原样抽离，未改任何规则） */
 
-/* theme:begin vars — 由 tools/generators/theme-varize.mjs 生成：深色 = 原值；浅色在下一块，需人工校准 */
-:root {
-    --ix-card-icon--carrot-pull-bg: rgb(240, 138, 60, 0.16);
-    --ix-card-icon--carrot-pull-text: #f08a3c;
-    --ix-card-icon--firefly-signal-bg: rgb(255, 200, 100, 0.14);
-    --ix-card-icon--firefly-signal-text: #ffc864;
-    --ix-card-icon--shadow-loom-bg: rgb(255, 179, 71, 0.14);
-    --ix-card-icon--shadow-loom-text: #ffc36b;
-    --ix-tag--dark-only-text: #e2e8f0;
-    --ix-tag--dark-only-bg: #1e2436;
-    --ix-body-bg: radial-gradient(ellipse 60% 30% at 50% -6%, rgb(99, 102, 241, 0.16), transparent),
-                #0f172a;
-    --ix-game-card-bg: rgb(255, 255, 255, 0.03);
-    --ix-game-card-hover-border: rgb(148, 163, 255, 0.45);
-    --ix-game-card-hover-shadow: 0 12px 28px rgb(0, 0, 0, 0.35), 0 0 22px rgb(99, 102, 241, 0.14);
-    --ix-card-icon--math-bg: rgb(59, 130, 246, 0.15);
-    --ix-card-icon--math-text: #60a5fa;
-    --ix-card-icon--tetris-bg: rgb(139, 92, 246, 0.15);
-    --ix-card-icon--tetris-text: #a78bfa;
-    --ix-card-icon--tank-bg: rgb(16, 185, 129, 0.15);
-    --ix-card-icon--gomoku-bg: rgb(249, 115, 22, 0.15);
-    --ix-card-icon--gomoku-text: #fb923c;
-    --ix-card-icon--planet-bg: rgb(168, 85, 247, 0.15);
-    --ix-card-icon--planet-text: #c084fc;
-    --ix-card-icon--word-bg: rgb(58, 166, 85, 0.15);
-    --ix-card-icon--word-text: #4ade80;
-    --ix-card-icon--hoop-bg: rgb(249, 115, 22, 0.15);
-    --ix-card-icon--hoop-text: #fb923c;
-    --ix-card-icon--mines-bg: rgb(56, 132, 255, 0.15);
-    --ix-card-icon--mines-text: #60a5fa;
-    --ix-card-icon--reversi-bg: rgb(52, 211, 153, 0.15);
-    --ix-card-icon--td-bg: rgb(34, 211, 238, 0.15);
-    --ix-card-icon--td-text: #22d3ee;
-    --ix-card-icon--gravity-bg: rgb(129, 140, 248, 0.15);
-    --ix-card-icon--gravity-text: #818cf8;
-    --ix-card-icon--minecraft-bg: rgb(132, 204, 22, 0.15);
-    --ix-card-icon--minecraft-text: #a3e635;
-    --ix-card-icon--dots-bg: rgb(6, 182, 212, 0.15);
-    --ix-card-icon--dots-text: #22d3ee;
-    --ix-card-icon--stack-bg: rgb(245, 158, 11, 0.15);
-    --ix-card-icon--stack-text: #fbbf24;
-    --ix-card-icon--needle-bg: rgb(56, 189, 248, 0.15);
-    --ix-card-icon--needle-text: #38bdf8;
-    --ix-card-icon--sword-bg: rgb(251, 191, 36, 0.15);
-    --ix-card-icon--sword-text: #fbbf24;
-    --ix-card-icon--lumen-bg: rgb(45, 212, 191, 0.15);
-    --ix-card-icon--lumen-text: #2dd4bf;
-    --ix-card-icon--circuit-bg: rgb(250, 204, 21, 0.15);
-    --ix-card-icon--circuit-text: #facc15;
-    --ix-card-icon--silk-dew-bg: rgb(88, 201, 160, 0.16);
-    --ix-card-icon--silk-dew-text: #58c9a0;
-    --ix-card-icon--bond-forge-bg: rgb(91, 141, 238, 0.16);
-    --ix-card-icon--bond-forge-text: #5b8dee;
-    --ix-card-icon--echo-cave-bg: rgb(111, 216, 255, 0.16);
-    --ix-card-icon--echo-cave-text: #6fd8ff;
-    --ix-card-icon--maxwell-demon-bg: rgb(168, 184, 255, 0.16);
-    --ix-card-icon--maxwell-demon-text: #8ea8ff;
-    --ix-card-icon--crystal-bloom-bg: rgb(126, 224, 165, 0.16);
-    --ix-card-icon--crystal-bloom-text: #7ee0a5;
-    --ix-card-icon--flame-verse-bg: rgb(255, 179, 92, 0.16);
-    --ix-card-icon--flame-verse-text: #ffb35c;
-    --ix-card-icon--ripple-duet-bg: rgb(111, 216, 255, 0.16);
-    --ix-card-icon--ripple-duet-text: #6fd8ff;
-    --ix-card-icon--chinese-checkers-bg: rgb(255, 122, 99, 0.16);
-    --ix-card-icon--chinese-checkers-text: #ff9a80;
-    --ix-card-badge--new-text: #fcd34d;
-    --ix-card-badge--new-bg: rgb(252, 211, 77, 0.13);
-    --ix-card-badge--new-border: 1px solid rgb(252, 211, 77, 0.45);
-    --ix-card-badge--daily-bg: rgb(52, 211, 153, 0.11);
-    --ix-card-badge--daily-border: 1px solid rgb(52, 211, 153, 0.4);
-    --ix-lang-toggle-bg: rgb(255, 255, 255, 0.05);
-    --ix-lang-toggle-hover-bg: rgb(255, 255, 255, 0.12);
-    --ix-tag-bg: rgb(255, 255, 255, 0.06);
-    --ix-play-btn-text: #fff;
-    --ix-daily-hub-bg: rgb(255, 255, 255, 0.03);
-    --ix-daily-hub-progress-bg: rgb(52, 211, 153, 0.12);
-    --ix-daily-hub-progress-all-done-text: #fcd34d;
-    --ix-daily-hub-progress-all-done-bg: rgb(252, 211, 77, 0.12);
-    --ix-daily-task-hover-bg: rgb(255, 255, 255, 0.05);
-    --ix-daily-profile-bg: rgb(255, 255, 255, 0.05);
-    --ix-daily-profile-focus-border: rgb(99, 102, 241, 0.55);
-}
-/* theme:end vars */
-
-/* theme:begin light */
-:root[data-theme="light"] {
-    --ix-card-icon--carrot-pull-text: #bd5a0f;
-    --ix-card-icon--firefly-signal-bg: rgb(214, 150, 20, 0.14);
-    --ix-card-icon--firefly-signal-text: #9a6a08;
-    --ix-card-icon--shadow-loom-bg: rgb(176, 122, 74, 0.16);
-    --ix-card-icon--shadow-loom-text: #8a5424;
-    --ix-body-bg: radial-gradient(ellipse 60% 30% at 50% -6%, rgb(99, 102, 241, 0.16), transparent),
-                #eceef3;
-    --ix-game-card-bg: rgb(255, 255, 255, 0.64);
-    --ix-game-card-hover-shadow: 0 12px 28px rgb(15, 23, 42, 0.122), 0 0 22px rgb(15, 23, 42, 0.049);
-    --ix-card-icon--math-text: #0f5dbd;
-    --ix-card-icon--tetris-text: #3b0fbd;
-    --ix-card-icon--gomoku-text: #bd5d0f;
-    --ix-card-icon--planet-text: #660fbd;
-    --ix-card-icon--word-text: #1fad53;
-    --ix-card-icon--hoop-text: #bd5d0f;
-    --ix-card-icon--mines-text: #0f5dbd;
-    --ix-card-icon--td-text: #0fa6bd;
-    --ix-card-icon--gravity-text: #0f1fbd;
-    --ix-card-icon--minecraft-text: #79b616;
-    --ix-card-icon--dots-text: #0fa6bd;
-    --ix-card-icon--stack-text: #bd8c0f;
-    --ix-card-icon--needle-text: #0f87bd;
-    --ix-card-icon--sword-text: #bd8c0f;
-    --ix-card-icon--lumen-text: #23a998;
-    --ix-card-icon--circuit-text: #bd9a0f;
-    --ix-card-icon--silk-dew-text: #329a74;
-    --ix-card-icon--bond-forge-text: #134cb9;
-    --ix-card-icon--echo-cave-text: #0f8ebd;
-    --ix-card-icon--maxwell-demon-text: #0f37bd;
-    --ix-card-icon--crystal-bloom-text: #28a459;
-    --ix-card-icon--flame-verse-text: #bd6c0f;
-    --ix-card-icon--ripple-duet-text: #0f8ebd;
-    --ix-card-icon--chinese-checkers-text: #b4462a;
-    --ix-card-badge--new-text: #bd940f;
-    --ix-lang-toggle-bg: rgb(255, 255, 255, 0.7);
-    --ix-lang-toggle-hover-bg: rgb(255, 255, 255, 0.91);
-    --ix-tag-bg: rgb(255, 255, 255, 0.73);
-    --ix-daily-hub-bg: rgb(255, 255, 255, 0.64);
-    --ix-daily-hub-progress-all-done-text: #bd940f;
-    --ix-daily-task-hover-bg: rgb(255, 255, 255, 0.7);
-    --ix-daily-profile-bg: rgb(255, 255, 255, 0.7);
-}
-/* theme:end light */
-
-        :root {
-            --color-primary: #6366f1;
-            --color-accent: #34d399;
-            --color-text: #f1f5f9;
-            --color-text-muted: #94a3b8;
-            --color-border: rgb(255, 255, 255, 0.08);
-        }
-
-        /* 浅色调色板（docs/contracts/theme.md）；其余字面色在文件顶部的 theme 区域 */
-        :root[data-theme="light"] {
-            --color-primary: #4f46e5;
-            --color-accent: #047857;
-            --color-text: #182033;
-            --color-text-muted: #56607a;
-            --color-border: rgb(15, 23, 42, 0.12);
-        }
-
-        @layer reset {
+@layer reset {
 *, *::before, *::after { box-sizing: border-box; }
 }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background:
-                var(--ix-body-bg);
-            min-height: 100vh;
-            margin: 0;
-            color: var(--color-text);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
+@layer pages {
+    /* theme:begin vars — 由 tools/generators/theme-varize.mjs 生成：深色 = 原值；浅色在下一块，需人工校准 */
+    :root {
+        --ix-card-icon--carrot-pull-bg: rgb(240, 138, 60, 0.16);
+        --ix-card-icon--carrot-pull-text: #f08a3c;
+        --ix-card-icon--firefly-signal-bg: rgb(255, 200, 100, 0.14);
+        --ix-card-icon--firefly-signal-text: #ffc864;
+        --ix-card-icon--shadow-loom-bg: rgb(255, 179, 71, 0.14);
+        --ix-card-icon--shadow-loom-text: #ffc36b;
+        --ix-tag--dark-only-text: #e2e8f0;
+        --ix-tag--dark-only-bg: #1e2436;
+        --ix-body-bg: radial-gradient(ellipse 60% 30% at 50% -6%, rgb(99, 102, 241, 0.16), transparent),
+                    #0f172a;
+        --ix-game-card-bg: rgb(255, 255, 255, 0.03);
+        --ix-game-card-hover-border: rgb(148, 163, 255, 0.45);
+        --ix-game-card-hover-shadow: 0 12px 28px rgb(0, 0, 0, 0.35), 0 0 22px rgb(99, 102, 241, 0.14);
+        --ix-card-icon--math-bg: rgb(59, 130, 246, 0.15);
+        --ix-card-icon--math-text: #60a5fa;
+        --ix-card-icon--tetris-bg: rgb(139, 92, 246, 0.15);
+        --ix-card-icon--tetris-text: #a78bfa;
+        --ix-card-icon--tank-bg: rgb(16, 185, 129, 0.15);
+        --ix-card-icon--gomoku-bg: rgb(249, 115, 22, 0.15);
+        --ix-card-icon--gomoku-text: #fb923c;
+        --ix-card-icon--planet-bg: rgb(168, 85, 247, 0.15);
+        --ix-card-icon--planet-text: #c084fc;
+        --ix-card-icon--word-bg: rgb(58, 166, 85, 0.15);
+        --ix-card-icon--word-text: #4ade80;
+        --ix-card-icon--hoop-bg: rgb(249, 115, 22, 0.15);
+        --ix-card-icon--hoop-text: #fb923c;
+        --ix-card-icon--mines-bg: rgb(56, 132, 255, 0.15);
+        --ix-card-icon--mines-text: #60a5fa;
+        --ix-card-icon--reversi-bg: rgb(52, 211, 153, 0.15);
+        --ix-card-icon--td-bg: rgb(34, 211, 238, 0.15);
+        --ix-card-icon--td-text: #22d3ee;
+        --ix-card-icon--gravity-bg: rgb(129, 140, 248, 0.15);
+        --ix-card-icon--gravity-text: #818cf8;
+        --ix-card-icon--minecraft-bg: rgb(132, 204, 22, 0.15);
+        --ix-card-icon--minecraft-text: #a3e635;
+        --ix-card-icon--dots-bg: rgb(6, 182, 212, 0.15);
+        --ix-card-icon--dots-text: #22d3ee;
+        --ix-card-icon--stack-bg: rgb(245, 158, 11, 0.15);
+        --ix-card-icon--stack-text: #fbbf24;
+        --ix-card-icon--needle-bg: rgb(56, 189, 248, 0.15);
+        --ix-card-icon--needle-text: #38bdf8;
+        --ix-card-icon--sword-bg: rgb(251, 191, 36, 0.15);
+        --ix-card-icon--sword-text: #fbbf24;
+        --ix-card-icon--lumen-bg: rgb(45, 212, 191, 0.15);
+        --ix-card-icon--lumen-text: #2dd4bf;
+        --ix-card-icon--circuit-bg: rgb(250, 204, 21, 0.15);
+        --ix-card-icon--circuit-text: #facc15;
+        --ix-card-icon--silk-dew-bg: rgb(88, 201, 160, 0.16);
+        --ix-card-icon--silk-dew-text: #58c9a0;
+        --ix-card-icon--bond-forge-bg: rgb(91, 141, 238, 0.16);
+        --ix-card-icon--bond-forge-text: #5b8dee;
+        --ix-card-icon--echo-cave-bg: rgb(111, 216, 255, 0.16);
+        --ix-card-icon--echo-cave-text: #6fd8ff;
+        --ix-card-icon--maxwell-demon-bg: rgb(168, 184, 255, 0.16);
+        --ix-card-icon--maxwell-demon-text: #8ea8ff;
+        --ix-card-icon--crystal-bloom-bg: rgb(126, 224, 165, 0.16);
+        --ix-card-icon--crystal-bloom-text: #7ee0a5;
+        --ix-card-icon--flame-verse-bg: rgb(255, 179, 92, 0.16);
+        --ix-card-icon--flame-verse-text: #ffb35c;
+        --ix-card-icon--ripple-duet-bg: rgb(111, 216, 255, 0.16);
+        --ix-card-icon--ripple-duet-text: #6fd8ff;
+        --ix-card-icon--chinese-checkers-bg: rgb(255, 122, 99, 0.16);
+        --ix-card-icon--chinese-checkers-text: #ff9a80;
+        --ix-card-badge--new-text: #fcd34d;
+        --ix-card-badge--new-bg: rgb(252, 211, 77, 0.13);
+        --ix-card-badge--new-border: 1px solid rgb(252, 211, 77, 0.45);
+        --ix-card-badge--daily-bg: rgb(52, 211, 153, 0.11);
+        --ix-card-badge--daily-border: 1px solid rgb(52, 211, 153, 0.4);
+        --ix-lang-toggle-bg: rgb(255, 255, 255, 0.05);
+        --ix-lang-toggle-hover-bg: rgb(255, 255, 255, 0.12);
+        --ix-tag-bg: rgb(255, 255, 255, 0.06);
+        --ix-play-btn-text: #fff;
+        --ix-daily-hub-bg: rgb(255, 255, 255, 0.03);
+        --ix-daily-hub-progress-bg: rgb(52, 211, 153, 0.12);
+        --ix-daily-hub-progress-all-done-text: #fcd34d;
+        --ix-daily-hub-progress-all-done-bg: rgb(252, 211, 77, 0.12);
+        --ix-daily-task-hover-bg: rgb(255, 255, 255, 0.05);
+        --ix-daily-profile-bg: rgb(255, 255, 255, 0.05);
+        --ix-daily-profile-focus-border: rgb(99, 102, 241, 0.55);
+    }
+    /* theme:end vars */
 
-        /* ── Hero ──────────────────────────────────── */
-        .hero {
-            position: relative;
-            text-align: center;
-            padding: 72px 24px 48px;
-            width: 100%;
-            max-width: 640px;
-        }
+    /* theme:begin light */
+    :root[data-theme="light"] {
+        --ix-card-icon--carrot-pull-text: #bd5a0f;
+        --ix-card-icon--firefly-signal-bg: rgb(214, 150, 20, 0.14);
+        --ix-card-icon--firefly-signal-text: #9a6a08;
+        --ix-card-icon--shadow-loom-bg: rgb(176, 122, 74, 0.16);
+        --ix-card-icon--shadow-loom-text: #8a5424;
+        --ix-body-bg: radial-gradient(ellipse 60% 30% at 50% -6%, rgb(99, 102, 241, 0.16), transparent),
+                    #eceef3;
+        --ix-game-card-bg: rgb(255, 255, 255, 0.64);
+        --ix-game-card-hover-shadow: 0 12px 28px rgb(15, 23, 42, 0.122), 0 0 22px rgb(15, 23, 42, 0.049);
+        --ix-card-icon--math-text: #0f5dbd;
+        --ix-card-icon--tetris-text: #3b0fbd;
+        --ix-card-icon--gomoku-text: #bd5d0f;
+        --ix-card-icon--planet-text: #660fbd;
+        --ix-card-icon--word-text: #1fad53;
+        --ix-card-icon--hoop-text: #bd5d0f;
+        --ix-card-icon--mines-text: #0f5dbd;
+        --ix-card-icon--td-text: #0fa6bd;
+        --ix-card-icon--gravity-text: #0f1fbd;
+        --ix-card-icon--minecraft-text: #79b616;
+        --ix-card-icon--dots-text: #0fa6bd;
+        --ix-card-icon--stack-text: #bd8c0f;
+        --ix-card-icon--needle-text: #0f87bd;
+        --ix-card-icon--sword-text: #bd8c0f;
+        --ix-card-icon--lumen-text: #23a998;
+        --ix-card-icon--circuit-text: #bd9a0f;
+        --ix-card-icon--silk-dew-text: #329a74;
+        --ix-card-icon--bond-forge-text: #134cb9;
+        --ix-card-icon--echo-cave-text: #0f8ebd;
+        --ix-card-icon--maxwell-demon-text: #0f37bd;
+        --ix-card-icon--crystal-bloom-text: #28a459;
+        --ix-card-icon--flame-verse-text: #bd6c0f;
+        --ix-card-icon--ripple-duet-text: #0f8ebd;
+        --ix-card-icon--chinese-checkers-text: #b4462a;
+        --ix-card-badge--new-text: #bd940f;
+        --ix-lang-toggle-bg: rgb(255, 255, 255, 0.7);
+        --ix-lang-toggle-hover-bg: rgb(255, 255, 255, 0.91);
+        --ix-tag-bg: rgb(255, 255, 255, 0.73);
+        --ix-daily-hub-bg: rgb(255, 255, 255, 0.64);
+        --ix-daily-hub-progress-all-done-text: #bd940f;
+        --ix-daily-task-hover-bg: rgb(255, 255, 255, 0.7);
+        --ix-daily-profile-bg: rgb(255, 255, 255, 0.7);
+    }
+    /* theme:end light */
 
-        .hero h1 {
-            font-size: 2.2em;
-            font-weight: 800;
-            margin: 0 0 12px;
-            color: var(--color-text);
-            letter-spacing: -0.4px;
-        }
-
-        .hero-sub {
-            font-size: 0.95em;
-            color: var(--color-text-muted);
-            margin: 0;
-        }
-
-        /* ── Games grid ────────────────────────────── */
-        .games-section {
-            width: 100%;
-            max-width: 1000px;
-            padding: 0 20px;
-        }
-
-        .section-label {
-            text-align: center;
-            font-size: 0.72em;
-            font-weight: 600;
-            color: var(--color-text-muted);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 20px;
-        }
-
-        .games-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-            gap: 14px;
-        }
-
-        /* 允许卡片收缩到内容宽度以下，防止标题避让空间把轨道撑出视口 */
-        .games-grid > .game-card { min-width: 0; }
-
-        .game-card {
-            position: relative;
-            background: var(--ix-game-card-bg);
-            border: 1px solid var(--color-border);
-            border-radius: 14px;
-            display: flex;
-            flex-direction: column;
-            cursor: pointer;
-            transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-        }
-
-        .game-card:hover {
-            transform: translateY(-3px);
-            border-color: var(--ix-game-card-hover-border);
-            box-shadow: var(--ix-game-card-hover-shadow);
-        }
-
-        .game-card:active { transform: translateY(-1px) scale(0.995); }
-
-        .card-body {
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            gap: 10px;
-        }
-
-        .card-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .card-icon {
-            font-size: 1.5em;
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 10px;
-            flex-shrink: 0;
-        }
-
-        .card-icon--math      { background: var(--ix-card-icon--math-bg); color: var(--ix-card-icon--math-text); }
-        .card-icon--tetris    { background: var(--ix-card-icon--tetris-bg); color: var(--ix-card-icon--tetris-text); }
-        .card-icon--tank      { background: var(--ix-card-icon--tank-bg); color: var(--tok-success); }
-        .card-icon--gomoku    { background: var(--ix-card-icon--gomoku-bg); color: var(--ix-card-icon--gomoku-text); }
-        .card-icon--planet    { background: var(--ix-card-icon--planet-bg); color: var(--ix-card-icon--planet-text); }
-        .card-icon--word      { background: var(--ix-card-icon--word-bg); color: var(--ix-card-icon--word-text); }
-        .card-icon--hoop      { background: var(--ix-card-icon--hoop-bg); color: var(--ix-card-icon--hoop-text); }
-        .card-icon--mines     { background: var(--ix-card-icon--mines-bg); color: var(--ix-card-icon--mines-text); }
-        .card-icon--reversi   { background: var(--ix-card-icon--reversi-bg); color: var(--tok-success); }
-        .card-icon--td        { background: var(--ix-card-icon--td-bg); color: var(--ix-card-icon--td-text); }
-        .card-icon--gravity   { background: var(--ix-card-icon--gravity-bg); color: var(--ix-card-icon--gravity-text); }
-        .card-icon--minecraft { background: var(--ix-card-icon--minecraft-bg); color: var(--ix-card-icon--minecraft-text); }
-        .card-icon--dots      { background: var(--ix-card-icon--dots-bg); color: var(--ix-card-icon--dots-text); }
-        .card-icon--stack     { background: var(--ix-card-icon--stack-bg); color: var(--ix-card-icon--stack-text); }
-        .card-icon--needle    { background: var(--ix-card-icon--needle-bg); color: var(--ix-card-icon--needle-text); }
-        .card-icon--sword     { background: var(--ix-card-icon--sword-bg); color: var(--ix-card-icon--sword-text); }
-        .card-icon--lumen     { background: var(--ix-card-icon--lumen-bg); color: var(--ix-card-icon--lumen-text); }
-        .card-icon--circuit   { background: var(--ix-card-icon--circuit-bg); color: var(--ix-card-icon--circuit-text); }
-        .card-icon--silk-dew  { background: var(--ix-card-icon--silk-dew-bg); color: var(--ix-card-icon--silk-dew-text); }
-        .card-icon--bond-forge { background: var(--ix-card-icon--bond-forge-bg); color: var(--ix-card-icon--bond-forge-text); }
-        .card-icon--echo-cave { background: var(--ix-card-icon--echo-cave-bg); color: var(--ix-card-icon--echo-cave-text); }
-        .card-icon--maxwell-demon { background: var(--ix-card-icon--maxwell-demon-bg); color: var(--ix-card-icon--maxwell-demon-text); }
-        .card-icon--crystal-bloom { background: var(--ix-card-icon--crystal-bloom-bg); color: var(--ix-card-icon--crystal-bloom-text); }
-        .card-icon--flame-verse { background: var(--ix-card-icon--flame-verse-bg); color: var(--ix-card-icon--flame-verse-text); }
-.card-icon--ripple-duet { background: var(--ix-card-icon--ripple-duet-bg); color: var(--ix-card-icon--ripple-duet-text); }
-.card-icon--carrot-pull { background: var(--ix-card-icon--carrot-pull-bg); color: var(--ix-card-icon--carrot-pull-text); }
-.card-icon--firefly-signal { background: var(--ix-card-icon--firefly-signal-bg); color: var(--ix-card-icon--firefly-signal-text); }
-.card-icon--shadow-loom { background: var(--ix-card-icon--shadow-loom-bg); color: var(--ix-card-icon--shadow-loom-text); }
-.card-icon--chinese-checkers { background: var(--ix-card-icon--chinese-checkers-bg); color: var(--ix-card-icon--chinese-checkers-text); }
-
-        .card-title {
-            min-width: 0;
-            overflow-wrap: anywhere;
-            font-size: 1em;
-            font-weight: 700;
-            color: var(--color-text);
-            text-decoration: none;
-            line-height: 1.3;
-        }
-
-        .card-title:hover { color: var(--color-accent); }
-
-        .card-desc {
-            font-size: 0.84em;
-            color: var(--color-text-muted);
-            line-height: 1.6;
-            margin: 0 0 auto;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        /* 基础形态不含定位 —— 它现在有两个落点：hero 右上角与页脚。
-           绝对定位只属于 hero 那颗，否则页脚那颗会飞出文档流。 */
-        .lang-toggle {
-            font-family: inherit;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--color-text-muted);
-            background: var(--ix-lang-toggle-bg);
-            border: 1px solid var(--color-border);
-            border-radius: 99px;
-            padding: 5px 12px;
-            cursor: pointer;
-            transition: background 0.15s, color 0.15s;
-        }
-
-        .hero .lang-toggle {
-            position: absolute;
-            top: 14px;
-            right: 16px;
-        }
-
-        .lang-toggle:hover {
-            background: var(--ix-lang-toggle-hover-bg);
-            color: var(--color-text);
-        }
-
-        /* 窄卡片（手机两列）里「标签 + 仅深色 + Play」一行放不下时换行，
-           Play 靠 margin-left:auto 贴右，绝不溢出卡片边界 */
-        .card-footer {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 6px 8px;
-            padding-top: 2px;
-            min-width: 0;
-        }
-
-        .tag {
-            font-size: 0.71em;
-            font-weight: 600;
-            color: var(--color-text-muted);
-            background: var(--ix-tag-bg);
-            border-radius: 6px;
-            padding: 3px 8px;
-            white-space: nowrap;
-        }
-
-        /* 「仅深色」小标：只在首页为浅色时显示（body.theme-light-active 由 index-page.js 维护） */
-        .tag--dark-only {
-            display: none;
-            color: var(--ix-tag--dark-only-text);
-            background: var(--ix-tag--dark-only-bg);
-        }
-
-        .theme-light-active .tag--dark-only { display: inline-block; }
-
-        /* ── Daily Hub ─────────────────────────────── */
-        /* 归属纵向 flex 的 .idx-main。只写 max-width 时，窄屏会由内容的
-           intrinsic width 决定横向尺寸；一旦出现负自由空间，auto 横向 margin
-           不再平分溢出，320px 下就会形成单侧 9px 偏移。显式给响应式 width，
-           再用 auto margin 居中；纵向负 margin 只负责把卡片上提贴住 hero。 */
-        .daily-hub {
-            width: calc(100% - 40px);
-            max-width: 640px;
-            margin: -24px auto 8px;
-            background: var(--ix-daily-hub-bg);
-            border: 1px solid var(--color-border);
-            border-radius: 16px;
-            padding: 16px 18px;
-        }
-
-        /* .idx-main 只做分组，不参与几何 —— 其子块各自居中 */
-        .idx-main {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .daily-hub-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 12px;
-        }
-
-        .daily-hub-title {
-            font-size: 0.92em;
-            font-weight: 700;
-            color: var(--color-text);
-        }
-
-        .daily-hub-progress {
-            font-size: 0.78em;
-            font-weight: 700;
-            color: var(--color-accent);
-            background: var(--ix-daily-hub-progress-bg);
-            border-radius: 99px;
-            padding: 3px 10px;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .hub-total {
-            font-size: 0.72em;
-            color: var(--color-text-muted);
-            margin-right: auto;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .daily-hub-progress.all-done {
-            color: var(--ix-daily-hub-progress-all-done-text);
-            background: var(--ix-daily-hub-progress-all-done-bg);
-        }
-
-        .daily-task {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 10px 12px;
-            border-radius: 12px;
-            text-decoration: none;
-            color: inherit;
-            transition: background 0.15s;
-        }
-
-        .daily-task + .daily-task { margin-top: 6px; }
-        .daily-task:hover { background: var(--ix-daily-task-hover-bg); }
-
-        .daily-task-icon { font-size: 1.4em; flex-shrink: 0; }
-
-        .daily-task-name {
-            font-size: 0.88em;
-            font-weight: 700;
-            color: var(--color-text);
-        }
-
-        .daily-task-sub {
-            font-size: 0.75em;
-            color: var(--color-text-muted);
-            margin-top: 1px;
-        }
-
-        .daily-task-body { flex: 1; min-width: 0; }
-
-        .daily-task-status {
-            font-size: 1.15em;
-            flex-shrink: 0;
-            filter: grayscale(1) opacity(0.45);
-        }
-
-        .daily-task.done .daily-task-status { filter: none; }
-        .daily-task.done .daily-task-name { color: var(--color-accent); }
-
-        .daily-profile {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 12px;
-            padding-top: 12px;
-            border-top: 1px solid var(--color-border);
-        }
-
-        .daily-profile-icon { font-size: 1em; flex-shrink: 0; }
-
-        .daily-profile input {
-            flex: 1;
-            min-width: 0;
-            font-family: inherit;
-            font-size: 0.82em;
-            color: var(--color-text);
-            background: var(--ix-daily-profile-bg);
-            border: 1px solid var(--color-border);
-            border-radius: 9px;
-            padding: 7px 11px;
-            outline: none;
-        }
-
-        .daily-profile input:focus { border-color: var(--ix-daily-profile-focus-border); }
-
-        .daily-profile-hint {
-            font-size: 0.7em;
-            color: var(--color-text-muted);
-            flex-shrink: 0;
-        }
-
-        @media (width <= 600px) {
-            .daily-hub {
-                width: calc(100% - 24px);
-                margin: -16px auto 8px;
-                padding: 13px 14px;
+    :root {
+                --color-primary: #6366f1;
+                --color-accent: #34d399;
+                --color-text: #f1f5f9;
+                --color-text-muted: #94a3b8;
+                --color-border: rgb(255, 255, 255, 0.08);
             }
-        }
 
-        /* ── Footer ────────────────────────────────── */
-        /* 排版骨架来自 css/layout.css 的 .game-footer（纵向居中 + margin-top:auto
-           把它压到短视口底部）；配色与内距仍归本页，不吃共享层的紧凑值与 --tok-* 暗色。 */
-        footer {
-            width: 100%;
-            text-align: center;
-            padding: 20px 0 28px;
-            font-size: 12px;
-            color: var(--color-text-muted);
-        }
+    /* 浅色调色板（docs/contracts/theme.md）；其余字面色在文件顶部的 theme 区域 */
+    :root[data-theme="light"] {
+                --color-primary: #4f46e5;
+                --color-accent: #047857;
+                --color-text: #182033;
+                --color-text-muted: #56607a;
+                --color-border: rgb(15, 23, 42, 0.12);
+            }
 
-        #footer-text {
-            margin: 0;
-        }
+    body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+                background:
+                    var(--ix-body-bg);
+                min-height: 100vh;
+                margin: 0;
+                color: var(--color-text);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
 
-        /* 主题三档：与 .lang-toggle 同一套胶囊语言，按下态用主色描边 */
-        .theme-switch {
-            display: inline-flex;
-            gap: 2px;
-            padding: 2px;
-            border: 1px solid var(--color-border);
-            border-radius: 99px;
-        }
+    /* ── Hero ──────────────────────────────────── */
+    .hero {
+                position: relative;
+                text-align: center;
+                padding: 72px 24px 48px;
+                width: 100%;
+                max-width: 640px;
+            }
 
-        .theme-switch[hidden] { display: none; }
+    .hero h1 {
+                font-size: 2.2em;
+                font-weight: 800;
+                margin: 0 0 12px;
+                color: var(--color-text);
+                letter-spacing: -0.4px;
+            }
 
-        .theme-switch-btn {
-            font-family: inherit;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--color-text-muted);
-            background: transparent;
-            border: 1px solid transparent;
-            border-radius: 99px;
-            padding: 4px 10px;
-            min-height: 28px;
-            cursor: pointer;
-            transition: background 0.15s, color 0.15s, border-color 0.15s;
-        }
+    .hero-sub {
+                font-size: 0.95em;
+                color: var(--color-text-muted);
+                margin: 0;
+            }
 
-        .theme-switch-btn:hover { color: var(--color-text); }
+    /* ── Games grid ────────────────────────────── */
+    .games-section {
+                width: 100%;
+                max-width: 1000px;
+                padding: 0 20px;
+            }
 
-        .theme-switch-btn[aria-pressed="true"] {
-            color: var(--color-text);
-            background: var(--tok-fill-raised);
-            border-color: var(--tok-border-raised);
-        }
+    .section-label {
+                text-align: center;
+                font-size: 0.72em;
+                font-weight: 600;
+                color: var(--color-text-muted);
+                text-transform: uppercase;
+                letter-spacing: 2px;
+                margin-bottom: 20px;
+            }
 
-        @layer pages {
+    .games-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                gap: 14px;
+            }
+
+    /* 允许卡片收缩到内容宽度以下，防止标题避让空间把轨道撑出视口 */
+    .games-grid > .game-card { min-width: 0; }
+
+    .game-card {
+                position: relative;
+                background: var(--ix-game-card-bg);
+                border: 1px solid var(--color-border);
+                border-radius: 14px;
+                display: flex;
+                flex-direction: column;
+                cursor: pointer;
+                transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+            }
+
+    .game-card:hover {
+                transform: translateY(-3px);
+                border-color: var(--ix-game-card-hover-border);
+                box-shadow: var(--ix-game-card-hover-shadow);
+            }
+
+    .game-card:active { transform: translateY(-1px) scale(0.995); }
+
+    .card-body {
+                padding: 20px;
+                display: flex;
+                flex-direction: column;
+                flex: 1;
+                gap: 10px;
+            }
+
+    .card-header {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+    .card-icon {
+                font-size: 1.5em;
+                width: 40px;
+                height: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 10px;
+                flex-shrink: 0;
+            }
+
+    .card-icon--math      { background: var(--ix-card-icon--math-bg); color: var(--ix-card-icon--math-text); }
+    .card-icon--tetris    { background: var(--ix-card-icon--tetris-bg); color: var(--ix-card-icon--tetris-text); }
+    .card-icon--tank      { background: var(--ix-card-icon--tank-bg); color: var(--tok-success); }
+    .card-icon--gomoku    { background: var(--ix-card-icon--gomoku-bg); color: var(--ix-card-icon--gomoku-text); }
+    .card-icon--planet    { background: var(--ix-card-icon--planet-bg); color: var(--ix-card-icon--planet-text); }
+    .card-icon--word      { background: var(--ix-card-icon--word-bg); color: var(--ix-card-icon--word-text); }
+    .card-icon--hoop      { background: var(--ix-card-icon--hoop-bg); color: var(--ix-card-icon--hoop-text); }
+    .card-icon--mines     { background: var(--ix-card-icon--mines-bg); color: var(--ix-card-icon--mines-text); }
+    .card-icon--reversi   { background: var(--ix-card-icon--reversi-bg); color: var(--tok-success); }
+    .card-icon--td        { background: var(--ix-card-icon--td-bg); color: var(--ix-card-icon--td-text); }
+    .card-icon--gravity   { background: var(--ix-card-icon--gravity-bg); color: var(--ix-card-icon--gravity-text); }
+    .card-icon--minecraft { background: var(--ix-card-icon--minecraft-bg); color: var(--ix-card-icon--minecraft-text); }
+    .card-icon--dots      { background: var(--ix-card-icon--dots-bg); color: var(--ix-card-icon--dots-text); }
+    .card-icon--stack     { background: var(--ix-card-icon--stack-bg); color: var(--ix-card-icon--stack-text); }
+    .card-icon--needle    { background: var(--ix-card-icon--needle-bg); color: var(--ix-card-icon--needle-text); }
+    .card-icon--sword     { background: var(--ix-card-icon--sword-bg); color: var(--ix-card-icon--sword-text); }
+    .card-icon--lumen     { background: var(--ix-card-icon--lumen-bg); color: var(--ix-card-icon--lumen-text); }
+    .card-icon--circuit   { background: var(--ix-card-icon--circuit-bg); color: var(--ix-card-icon--circuit-text); }
+    .card-icon--silk-dew  { background: var(--ix-card-icon--silk-dew-bg); color: var(--ix-card-icon--silk-dew-text); }
+    .card-icon--bond-forge { background: var(--ix-card-icon--bond-forge-bg); color: var(--ix-card-icon--bond-forge-text); }
+    .card-icon--echo-cave { background: var(--ix-card-icon--echo-cave-bg); color: var(--ix-card-icon--echo-cave-text); }
+    .card-icon--maxwell-demon { background: var(--ix-card-icon--maxwell-demon-bg); color: var(--ix-card-icon--maxwell-demon-text); }
+    .card-icon--crystal-bloom { background: var(--ix-card-icon--crystal-bloom-bg); color: var(--ix-card-icon--crystal-bloom-text); }
+    .card-icon--flame-verse { background: var(--ix-card-icon--flame-verse-bg); color: var(--ix-card-icon--flame-verse-text); }
+    .card-icon--ripple-duet { background: var(--ix-card-icon--ripple-duet-bg); color: var(--ix-card-icon--ripple-duet-text); }
+    .card-icon--carrot-pull { background: var(--ix-card-icon--carrot-pull-bg); color: var(--ix-card-icon--carrot-pull-text); }
+    .card-icon--firefly-signal { background: var(--ix-card-icon--firefly-signal-bg); color: var(--ix-card-icon--firefly-signal-text); }
+    .card-icon--shadow-loom { background: var(--ix-card-icon--shadow-loom-bg); color: var(--ix-card-icon--shadow-loom-text); }
+    .card-icon--chinese-checkers { background: var(--ix-card-icon--chinese-checkers-bg); color: var(--ix-card-icon--chinese-checkers-text); }
+
+    .card-title {
+                min-width: 0;
+                overflow-wrap: anywhere;
+                font-size: 1em;
+                font-weight: 700;
+                color: var(--color-text);
+                text-decoration: none;
+                line-height: 1.3;
+            }
+
+    .card-title:hover { color: var(--color-accent); }
+
+    .card-desc {
+                font-size: 0.84em;
+                color: var(--color-text-muted);
+                line-height: 1.6;
+                margin: 0 0 auto;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+
+    /* 基础形态不含定位 —— 它现在有两个落点：hero 右上角与页脚。
+               绝对定位只属于 hero 那颗，否则页脚那颗会飞出文档流。 */
+    .lang-toggle {
+                font-family: inherit;
+                font-size: 12px;
+                font-weight: 700;
+                color: var(--color-text-muted);
+                background: var(--ix-lang-toggle-bg);
+                border: 1px solid var(--color-border);
+                border-radius: 99px;
+                padding: 5px 12px;
+                cursor: pointer;
+                transition: background 0.15s, color 0.15s;
+            }
+
+    .hero .lang-toggle {
+                position: absolute;
+                top: 14px;
+                right: 16px;
+            }
+
+    .lang-toggle:hover {
+                background: var(--ix-lang-toggle-hover-bg);
+                color: var(--color-text);
+            }
+
+    /* 窄卡片（手机两列）里「标签 + 仅深色 + Play」一行放不下时换行，
+               Play 靠 margin-left:auto 贴右，绝不溢出卡片边界 */
+    .card-footer {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 6px 8px;
+                padding-top: 2px;
+                min-width: 0;
+            }
+
+    .tag {
+                font-size: 0.71em;
+                font-weight: 600;
+                color: var(--color-text-muted);
+                background: var(--ix-tag-bg);
+                border-radius: 6px;
+                padding: 3px 8px;
+                white-space: nowrap;
+            }
+
+    /* ── Daily Hub ─────────────────────────────── */
+    /* 归属纵向 flex 的 .idx-main。只写 max-width 时，窄屏会由内容的
+               intrinsic width 决定横向尺寸；一旦出现负自由空间，auto 横向 margin
+               不再平分溢出，320px 下就会形成单侧 9px 偏移。显式给响应式 width，
+               再用 auto margin 居中；纵向负 margin 只负责把卡片上提贴住 hero。 */
+    .daily-hub {
+                width: calc(100% - 40px);
+                max-width: 640px;
+                margin: -24px auto 8px;
+                background: var(--ix-daily-hub-bg);
+                border: 1px solid var(--color-border);
+                border-radius: 16px;
+                padding: 16px 18px;
+            }
+
+    /* .idx-main 只做分组，不参与几何 —— 其子块各自居中 */
+    .idx-main {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+    .daily-hub-head {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 12px;
+            }
+
+    .daily-hub-title {
+                font-size: 0.92em;
+                font-weight: 700;
+                color: var(--color-text);
+            }
+
+    .daily-hub-progress {
+                font-size: 0.78em;
+                font-weight: 700;
+                color: var(--color-accent);
+                background: var(--ix-daily-hub-progress-bg);
+                border-radius: 99px;
+                padding: 3px 10px;
+                font-variant-numeric: tabular-nums;
+            }
+
+    .hub-total {
+                font-size: 0.72em;
+                color: var(--color-text-muted);
+                margin-right: auto;
+                font-variant-numeric: tabular-nums;
+            }
+
+    .daily-hub-progress.all-done {
+                color: var(--ix-daily-hub-progress-all-done-text);
+                background: var(--ix-daily-hub-progress-all-done-bg);
+            }
+
+    .daily-task {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 10px 12px;
+                border-radius: 12px;
+                text-decoration: none;
+                color: inherit;
+                transition: background 0.15s;
+            }
+
+    .daily-task + .daily-task { margin-top: 6px; }
+    .daily-task:hover { background: var(--ix-daily-task-hover-bg); }
+
+    .daily-task-icon { font-size: 1.4em; flex-shrink: 0; }
+
+    .daily-task-name {
+                font-size: 0.88em;
+                font-weight: 700;
+                color: var(--color-text);
+            }
+
+    .daily-task-sub {
+                font-size: 0.75em;
+                color: var(--color-text-muted);
+                margin-top: 1px;
+            }
+
+    .daily-task-body { flex: 1; min-width: 0; }
+
+    .daily-task-status {
+                font-size: 1.15em;
+                flex-shrink: 0;
+                filter: grayscale(1) opacity(0.45);
+            }
+
+    .daily-task.done .daily-task-status { filter: none; }
+    .daily-task.done .daily-task-name { color: var(--color-accent); }
+
+    .daily-profile {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                margin-top: 12px;
+                padding-top: 12px;
+                border-top: 1px solid var(--color-border);
+            }
+
+    .daily-profile-icon { font-size: 1em; flex-shrink: 0; }
+
+    .daily-profile input {
+                flex: 1;
+                min-width: 0;
+                font-family: inherit;
+                font-size: 0.82em;
+                color: var(--color-text);
+                background: var(--ix-daily-profile-bg);
+                border: 1px solid var(--color-border);
+                border-radius: 9px;
+                padding: 7px 11px;
+                outline: none;
+            }
+
+    .daily-profile input:focus { border-color: var(--ix-daily-profile-focus-border); }
+
+    .daily-profile-hint {
+                font-size: 0.7em;
+                color: var(--color-text-muted);
+                flex-shrink: 0;
+            }
+
+    @media (width <= 600px) {
+                .daily-hub {
+                    width: calc(100% - 24px);
+                    margin: -16px auto 8px;
+                    padding: 13px 14px;
+                }
+            }
+
+    /* ── Footer ────────────────────────────────── */
+    /* 排版骨架来自 css/layout.css 的 .game-footer（纵向居中 + margin-top:auto
+               把它压到短视口底部）；配色与内距仍归本页，不吃共享层的紧凑值与 --tok-* 暗色。 */
+    footer {
+                width: 100%;
+                text-align: center;
+                padding: 20px 0 28px;
+                font-size: 12px;
+                color: var(--color-text-muted);
+            }
+
+    #footer-text {
+                margin: 0;
+            }
+
+    /* 主题三档：与 .lang-toggle 同一套胶囊语言，按下态用主色描边 */
+    .theme-switch {
+                display: inline-flex;
+                gap: 2px;
+                padding: 2px;
+                border: 1px solid var(--color-border);
+                border-radius: 99px;
+            }
+
+    .theme-switch[hidden] { display: none; }
+
+    .theme-switch-btn {
+                font-family: inherit;
+                font-size: 12px;
+                font-weight: 700;
+                color: var(--color-text-muted);
+                background: transparent;
+                border: 1px solid transparent;
+                border-radius: 99px;
+                padding: 4px 10px;
+                min-height: 28px;
+                cursor: pointer;
+                transition: background 0.15s, color 0.15s, border-color 0.15s;
+            }
+
+    .theme-switch-btn:hover { color: var(--color-text); }
+
+    .theme-switch-btn[aria-pressed="true"] {
+                color: var(--color-text);
+                background: var(--tok-fill-raised);
+                border-color: var(--tok-border-raised);
+            }
+
             .game-footer {
                 gap: 10px;
                 padding: 20px 0 28px;
             }
-        }
 
-        /* ── Responsive ────────────────────────────── */
-        @media (width <= 600px) {
-            .hero { padding: 48px 16px 32px; }
-            .hero h1 { font-size: 1.7em; }
-            .games-section { padding: 0 12px; }
-            .games-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-            .card-body { padding: 14px; gap: 8px; }
-            .card-desc { -webkit-line-clamp: 3; line-clamp: 3; }
-            .hero .lang-toggle { top: 10px; right: 12px; }
-        }
+    /* ── Responsive ────────────────────────────── */
+    @media (width <= 600px) {
+                .hero { padding: 48px 16px 32px; }
+                .hero h1 { font-size: 1.7em; }
+                .games-section { padding: 0 12px; }
+                .games-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+                .card-body { padding: 14px; gap: 8px; }
+                .card-desc { -webkit-line-clamp: 3; line-clamp: 3; }
+                .hero .lang-toggle { top: 10px; right: 12px; }
+            }
 
-        @media (prefers-reduced-motion: reduce) {
-            .game-card { transition: none; }
-            .game-card:hover { transform: none; }
-        }
+    @media (prefers-reduced-motion: reduce) {
+                .game-card { transition: none; }
+                .game-card:hover { transform: none; }
+            }
 
-        @media (width <= 380px) {
-            .games-grid { grid-template-columns: 1fr; }
-        }
+    @media (width <= 380px) {
+                .games-grid { grid-template-columns: 1fr; }
+            }
+}
