@@ -60,12 +60,8 @@
         linear-gradient(160deg, var(--tok-bg) 0%, var(--tok-bg-2) 55%, #eff4f5 100%);
     --rv-player-box-bg: rgb(255, 255, 255, 0.67);
     --rv-player-box-border: 1px solid rgb(15, 23, 42, 0.099);
-    --rv-player-box-active-border: rgb(52, 211, 153, 0.6);
-    --rv-player-box-active-bg: rgb(52, 211, 153, 0.08);
     --rv-player-box-active-shadow: 0 0 18px rgb(15, 23, 42, 0.063);
-    --rv-player-disc-bg: radial-gradient(circle at 32% 28%, #4a5478, #12172c 62%);
     --rv-player-disc-border: 1px solid rgb(15, 23, 42, 0.35);
-    --rv-player-disc-disc-w-bg: radial-gradient(circle at 32% 28%, #fff, #c9d2e8 62%);
     --rv-player-disc-disc-w-border: rgb(15, 23, 42, 0.25);
     --rv-status-thinking-text: #bd710f;
     --rv-board-bg: linear-gradient(150deg, #2f7a60, #235f4b);
@@ -76,35 +72,25 @@
     --rv-cell-legal-bg: rgb(255, 255, 255, 0.6);
     --rv-cell-legal-shadow: 0 0 6px rgb(255, 255, 255, 0.35);
     --rv-cell-last-move-shadow: inset 0 0 0 2px rgb(255, 211, 77, 0.85);
-    --rv-face-b-bg: radial-gradient(circle at 32% 28%, #5d6a96, #141a33 62%);
     --rv-face-b-shadow: inset 0 1px 2px rgb(255, 255, 255, 0.26), 0 2px 5px rgb(0, 0, 0, 0.35);
-    --rv-face-w-bg: radial-gradient(circle at 32% 28%, #fff, #c9d2e8 66%);
     --rv-face-w-shadow: inset 0 1px 2px rgb(255, 255, 255, 0.6), 0 2px 5px rgb(0, 0, 0, 0.3);
-    --rv-toast-bg: linear-gradient(120deg, var(--tok-gold), #ffb454);
     --rv-toast-shadow: 0 8px 24px rgb(15, 23, 42, 0.14);
     --rv-overlay-bg: rgb(255, 255, 255, 0.98);
     --rv-title-bg: linear-gradient(120deg, #0d9488, #059669 55%, #0b84ad);
-    --rv-hero-b-bg: radial-gradient(circle at 32% 28%, #525d86, #12172c 62%);
     --rv-hero-b-border: 1px solid rgb(15, 23, 42, 0.35);
-    --rv-hero-w-bg: radial-gradient(circle at 32% 28%, #fff, #c9d2e8 66%);
     --rv-hero-w-border: 1px solid rgb(15, 23, 42, 0.18);
     --rv-mode-bg: rgb(255, 255, 255, 0.7);
     --rv-mode-border: 1px solid rgb(15, 23, 42, 0.132);
     --rv-mode-hover-bg: rgb(255, 255, 255, 0.85);
-    --rv-mode-active-bg: linear-gradient(120deg, var(--tok-success), #5eead4);
     --rv-mode-active-shadow: 0 4px 16px rgb(15, 23, 42, 0.122);
     --rv-over-verdict-glow: none;
     --rv-lb-bg: rgb(255, 255, 255, 0.685);
     --rv-lb-border: 1px solid rgb(15, 23, 42, 0.11);
-    --rv-lb-row-lb-top1-bg: rgb(252, 211, 77, 0.14);
     --rv-lb-row-lb-top2-bg: rgb(203, 213, 225, 0.1);
-    --rv-lb-row-lb-top3-bg: rgb(52, 211, 153, 0.12);
     --rv-username-bg: rgb(255, 255, 255, 0.76);
     --rv-username-border: 1px solid rgb(15, 23, 42, 0.154);
-    --rv-username-focus-border: rgb(52, 211, 153, 0.5);
 }
 /* theme:end light */
-
 
 body {
     background:
@@ -112,7 +98,6 @@ body {
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     color: var(--tok-text);
 }
-
 
 /* ── 顶栏 ── */
 
@@ -235,8 +220,6 @@ body {
     box-shadow: var(--rv-cell-legal-shadow);
     animation: rv-hint 1.6s ease-in-out infinite;
 }
-
-.rv-cell.legal.last-hint::after { animation: none; }
 
 @keyframes rv-hint {
     0%, 100% { opacity: 0.55; transform: scale(0.9); }
@@ -424,12 +407,6 @@ body {
 
 .rv-stat-line { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
 
-.rv-lang-btn {
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
 .rv-overlay-title { font-size: 28px; font-weight: 800; }
 
 .rv-over-verdict {
@@ -449,7 +426,6 @@ body {
 
 .rv-over-streak { font-size: 13.5px; color: var(--tok-success); min-height: 17px; }
 
-
 /* ── 排行榜 ── */
 
 .rv-lb {
@@ -457,29 +433,9 @@ body {
     border: var(--rv-lb-border);
 }
 
-
-
-
-
-
-
 .rv-lb-row.rv-lb-top1 { background: var(--rv-lb-row-lb-top1-bg); }
 .rv-lb-row.rv-lb-top2 { background: var(--rv-lb-row-lb-top2-bg); }
 .rv-lb-row.rv-lb-top3 { background: var(--rv-lb-row-lb-top3-bg); }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .rv-username {
     background: var(--rv-username-bg);
@@ -527,7 +483,6 @@ body {
     --frame-max: 560px;
     --frame-max-wide: 820px;
 }
-
 
 /* Keep the no-sidebar board page stacked when the shared desktop shell uses rows. */
 .rv-main {

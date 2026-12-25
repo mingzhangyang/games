@@ -82,10 +82,8 @@ Gravity Slingshot 不再保留原 340px 特例；所有选关网格均复用同�
 `chip-num`、`chip-stars` 在 cb/ec/fv/md/rd/sd 六个页面的本地 CSS 只剩原有 `color` 声明
 （`inherit` / `var(--tok-gold)`），其余基础排版属于共享层；cc/gd/lm 完全无本地副本。
 `chip` / `mode` / `title` / `daily-best` / `level-chip` 的材质、状态和主题差异属于 W4b，
-本批不碰。追加的 `start-menu-exact-w4a` family extraction
-对十二条共享规则分别声明 source、媒体 context、完全退役名单；以后不得原地编辑历史事务。
+本批不碰。
 `verify-start-menus.mjs` 以三种视口检查九页 computed styles 与真实 runtime 节点。
-新引入的 `@media (width <= 480px)` 容器在 `start-menu-exact-w4a` 中以 `reviewedAtRuleAdditions` 单独登记。验证器只允许恰好一个已批准的 media grouping 插入，要求历史 non-rule at-rule 列表完整、顺序不变；其内部的两个普通 CSS 规则仍须通过 family extraction 逐项对账。
 
 ### 1.1.3 开始菜单结构组件族（W4b，2026-10-09）
 
@@ -93,16 +91,16 @@ W4a 抽取精确重复的文本/网格默认值；W4b 将相同语义的九个�
 `mode`、`mode-daily`、`chip/level-chip`、`title`、`daily-best`
 归入一组真正共享的组件 surface。
 
-- `game-start-title`：标题共享 34px/800，≤480px 为 27px；页面渐变只保留 `background-image` 长写，不得使用 `background` 简写（会重置共享 `background-clip:text`，使透明字形不可见）。`participantResidualRewrites` 严格审计九页从 `background` 到 `background-image` 的图像值转换，不开放其他属性改写。历史上 Gravity 的 32px 和 Silk Dew 的书法字体/35px 不构成额外标准。
+- `game-start-title`：标题共享 34px/800，≤480px 为 27px；页面渐变只保留 `background-image` 长写，不得使用 `background` 简写（会重置共享 `background-clip:text`，使透明字形不可见）。历史上 Gravity 的 32px 和 Silk Dew 的书法字体/35px 不构成额外标准。
 - `game-start-mode`：相同的 inline-flex 对齐、13px 圆角、11px×20px 内距、≥44px 高度和 hover/active；手机统一 13px、11px×15px。`game-start-mode--daily` 是语义修饰，负责去除边框，页面背景渐变/阴影仍可以主题化。
 - `game-start-level-chip`：六页 legacy `*-chip` 与三页 `*-level-chip` 采用相同的选关控件（10px 圆角、≥44px 高度、hover/active）；旧业务类与 `is-done` 语义必须保留，完成态只允许页面自有的 palette。
 - `game-start-daily-best`：12.5px/600、15px 最小高度、等宽数字；记录颜色属于页面主题。
-- 五个 Science Showcase 页 `science-showcase.css` 的 9px 圆角、统一强调面板与 44px 触控外观继续保持 P0 冻结；迁移不得通过削弱 `!important` 账本来制造“统一”。
-- 家族历史类映射由 append-only `start-menu-structural-w4b` 的 `localSuffixByParticipant` 明确登记，动态 runtime 节点必须使用真实页面类 + 通用类；不能通过重命名 JS 内部选择器假装采用。
+- 五个 Science Showcase 页 `science-showcase.css` 的 9px 圆角、统一强调面板与 44px 触控外观继续保留，不为了“统一”而去掉它的 `!important`。
+- 动态 runtime 节点必须使用真实页面类 + 通用类；不能通过重命名 JS 内部选择器假装采用。
 - Desktop/phone/tablet/landscape 的真实 computed-style/touch 校验由 `verify-start-menus.mjs` 持续执行。
 <1024px 菜单通过流式网格自然撑高页面，因此不得在 overlay 内部隐藏溢出；≥1024px 则保留原有固定舞台，
 如内容高于 overlay，必须保持 `overflow-y:auto`，并在滚动后逐一做按钮中心命中测试，
-不能错误沿用手机的“不得内部滚动”断言。任一页面重引入旧组件几何仍将违反 CSS debt 契约。
+不能错误沿用手机的“不得内部滚动”断言。页面不得重新引入旧组件几何。
 
 ### 1.1.4 结算结果与操作计数共享组件（W5a，2026-10-09）
 
@@ -121,11 +119,8 @@ flex / baseline / 5px 间隔，统一 40% 黑色的深色玻璃背景（浅色�
 原 Echo Cave 与 Silk Dew 的 1.4ch 收敛到 2ch。
 数字内容语义与脚本不变，不给 Circuit、Gravity Slingshot、Lumen 虚构 HUD。
 
-所有旧业务类与 DOM ID 保留。P0 Science Showcase 五页仍使用冻结的
+所有旧业务类与 DOM ID 保留。Science Showcase 五页仍使用自己的
 8px 计数盒圆角 / 不透明主题材质和 mono 字体，不削弱 `!important`。
-`result-hud-w5a` 以 append-only 账本记录所有 45 条原规则退役、
-6 条共享规则、13 个页面旧变量名退役和 34 个严格审计的令牌定义（26 次原地替换、8 次新增）。全部新规则进入
-`css/layout.css` 的 components 层，手机端复用既有 480px media 容器。
 `verify-start-menus` 覆盖九页的四档视口及结果/HUD 的实际 computed style。
 
 ### 1.1.5 侧栏记录、科学图例与通关标题（W5b，2026-10-10）
@@ -152,8 +147,6 @@ Ripple Duet 两个相互覆盖的 `rd-legend-row` 旧声明已按两次出现显
 与 Bond Forge 的较大字距一同收敛，允许保留主题字体、颜色和光影。
 不改变原 ID、关卡进度、排行榜数据与 `StatsPanels` 移动节点。
 五个科学游戏的桌面专属图例仍在 `StatsPanels` 之外。
-迁移以附加账本 `sidebar-family-w5b` 管理 56 条原规则退役、
-6 条新增共享规则（净 -50 条），包括按原出现次数审计同名选择器，以及严格证明唯一旧规则退役后才能删除空的桌面媒体容器；
 `verify-sidebar-family.mjs` 测四种视口的真实 DOM 与计算样式。
 
 ### 1.2 语义标签契约（P3-3，2026-09-20）

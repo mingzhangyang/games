@@ -14,15 +14,6 @@
     --game-cut-stroke-color: rgb(168, 184, 255, 0.18);
     --rd-canvas-border: 1px solid rgb(168, 184, 255, 0.18);
     --rd-canvas-shadow: 0 18px 50px rgb(0, 0, 0, 0.6), 0 0 46px rgb(127, 168, 255, 0.1);
-    --rd-action-btn-border: 1px solid rgb(255, 255, 255, 0.35);
-    --rd-clear-btn-text: #04121c;
-    --rd-clear-btn-bg: radial-gradient(circle at 32% 30%, #cfe6ff, #6fd8ff 62%);
-    --rd-clear-btn-shadow: 0 10px 26px rgb(0, 0, 0, 0.5), 0 0 24px rgb(111, 216, 255, 0.45);
-    --rd-run-btn-text: #2a1a05;
-    --rd-run-btn-bg: radial-gradient(circle at 32% 30%, #ffe6a8, var(--tok-gold) 62%);
-    --rd-run-btn-shadow: 0 10px 26px rgb(0, 0, 0, 0.5), 0 0 24px rgb(255, 211, 77, 0.45);
-    --rd-clear-btn-active-shadow: 0 6px 18px rgb(0, 0, 0, 0.5), 0 0 34px rgb(111, 216, 255, 0.7);
-    --rd-run-btn-active-shadow: 0 6px 18px rgb(0, 0, 0, 0.5), 0 0 34px rgb(255, 211, 77, 0.7);
     --rd-toast-bg: linear-gradient(120deg, #ffe6a8, var(--tok-gold));
     --rd-toast-shadow: 0 8px 24px rgb(255, 211, 77, 0.35);
     --rd-overlay-bg: rgb(5, 7, 15, 0.92);
@@ -63,27 +54,11 @@
         linear-gradient(165deg, #f8fafc 0%, var(--tok-bg-2) 55%, #f2f5f9 100%);
     --rd-hud-level-text: #0f172a;
     --game-cut-surface: rgb(15, 23, 42, 0.1);
-    --game-cut-stroke-color: rgb(168, 184, 255, 0.18);
-    --rd-canvas-border: 1px solid rgb(168, 184, 255, 0.18);
     --rd-canvas-shadow: 0 18px 50px rgb(15, 23, 42, 0.2), 0 0 46px rgb(15, 23, 42, 0.04);
-    --rd-action-btn-border: 1px solid rgb(15, 23, 42, 0.2);
-    --rd-clear-btn-text: #04121c;
-    --rd-clear-btn-bg: radial-gradient(circle at 32% 30%, #cfe6ff, #6fd8ff 62%);
-    --rd-clear-btn-shadow: 0 10px 26px rgb(15, 23, 42, 0.175), 0 0 24px rgb(15, 23, 42, 0.158);
-    --rd-run-btn-text: #2a1a05;
-    --rd-run-btn-bg: radial-gradient(circle at 32% 30%, #ffe6a8, var(--tok-gold) 62%);
-    --rd-run-btn-shadow: 0 10px 26px rgb(15, 23, 42, 0.175), 0 0 24px rgb(15, 23, 42, 0.158);
-    --rd-clear-btn-active-shadow: 0 6px 18px rgb(15, 23, 42, 0.175), 0 0 34px rgb(15, 23, 42, 0.2);
-    --rd-run-btn-active-shadow: 0 6px 18px rgb(15, 23, 42, 0.175), 0 0 34px rgb(15, 23, 42, 0.2);
-    --rd-toast-bg: linear-gradient(120deg, #ffe6a8, var(--tok-gold));
     --rd-toast-shadow: 0 8px 24px rgb(15, 23, 42, 0.122);
     --rd-overlay-bg: rgb(255, 255, 255, 0.98);
     --rd-overlay-dim-bg: rgb(15, 23, 42, 0.32);
-    --rd-title-bg: linear-gradient(120deg, #7fa8ff, var(--tok-gold) 55%, #ff8a5c);
-    --rd-mode-daily-bg: linear-gradient(120deg, #7fa8ff, #ff8a5c);
     --rd-mode-daily-shadow: 0 8px 24px rgb(15, 23, 42, 0.122);
-    --rd-chip-is-done-bg: rgb(127, 168, 255, 0.12);
-    --rd-chip-is-done-border: rgb(127, 168, 255, 0.38);
     --rd-daily-best-text: #0f172a;
     --rd-card-bg: rgb(255, 255, 255, 0.98);
     --rd-card-border: 1px solid rgb(15, 23, 42, 0.132);
@@ -91,12 +66,9 @@
     --game-over-glow-hue: transparent;
     --rd-lb-bg: rgb(255, 255, 255, 0.685);
     --rd-lb-border: 1px solid rgb(15, 23, 42, 0.11);
-    --rd-lb-row-lb-top1-bg: rgb(252, 211, 77, 0.14);
     --rd-lb-row-lb-top2-bg: rgb(203, 213, 225, 0.1);
-    --rd-lb-row-lb-top3-bg: rgb(111, 216, 255, 0.12);
     --rd-username-bg: rgb(255, 255, 255, 0.76);
     --rd-username-border: 1px solid rgb(15, 23, 42, 0.154);
-    --rd-username-focus-border: rgb(127, 168, 255, 0.5);
     --game-legend-text-color: #0f172a;
     --rd-legend-crest-bg: linear-gradient(90deg, #edeff3 0%, #ff8a40 100%);
     --rd-legend-trough-bg: linear-gradient(90deg, #edeff3 0%, #4092ff 100%);
@@ -108,7 +80,6 @@
 }
 /* theme:end light */
 
-
 body {
     background:
         var(--rd-body-bg);
@@ -117,10 +88,7 @@ body {
 
     --tok-accent: #6fd8ff;
     --tok-accent-2: #ff9a5c;
-    --tok-hot: #ff9a5c;   /* 波峰 */
-    --tok-cold: #6fd8ff;   /* 波谷 */
 }
-
 
 /* ── 顶栏 HUD ── */
 
@@ -132,9 +100,6 @@ body {
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
 }
-
-
-
 
 /* ── 舞台 ── */
 
@@ -152,57 +117,6 @@ body {
        在 pointer stream 归属明确前把它交给滚动容器。 */
     touch-action: none;
     cursor: pointer;
-}
-
-/* ── 两个动作钮：观测（左）/ 开门（右） ── */
-
-.rd-action-btn {
-    position: absolute;
-    bottom: 16px;
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: var(--rd-action-btn-border);
-    cursor: pointer;
-    z-index: 15;
-    transition: opacity 0.25s, transform 0.1s, box-shadow 0.15s;
-}
-
-.rd-clear-btn {
-    left: 16px;
-    color: var(--rd-clear-btn-text);
-    background: var(--rd-clear-btn-bg);
-    box-shadow: var(--rd-clear-btn-shadow);
-}
-
-.rd-run-btn {
-    right: 16px;
-    color: var(--rd-run-btn-text);
-    background: var(--rd-run-btn-bg);
-    box-shadow: var(--rd-run-btn-shadow);
-}
-
-.rd-action-btn:active {
-    transform: scale(0.9);
-}
-
-.rd-clear-btn:active { box-shadow: var(--rd-clear-btn-active-shadow); }
-.rd-run-btn:active { box-shadow: var(--rd-run-btn-active-shadow); }
-
-/* 预算不足：钮变灰（JS 加 .is-broke） */
-.rd-action-btn.is-broke {
-    filter: grayscale(0.7);
-    opacity: 0.55;
-}
-
-/* 非 playing 态（菜单/结算）整体隐藏：z-index 15 > overlay 10，
-   不藏起来会浮在菜单关卡 chips 上把「1」挡住（移动端实测）。 */
-.rd-action-btn.is-dimmed {
-    opacity: 0;
-    pointer-events: none;
 }
 
 /* ── 提示 ── */
@@ -241,7 +155,6 @@ body {
 
 .rd-title { background-image: var(--rd-title-bg); }
 
-
 .rd-hero {
     line-height: 1;
     animation: rd-bob 2.4s ease-in-out infinite;
@@ -253,27 +166,14 @@ body {
     50% { transform: translateY(-8px); }
 }
 
-
-
- 
-
- 
- 
-
 .rd-mode-daily {
     background: var(--rd-mode-daily-bg);
     box-shadow: var(--rd-mode-daily-shadow);
 }
 
-
-
 /* ⚠️ 类名必须与 src/games/ripple-duet/runtime.js 的 renderLevelGrid() 一致：那里写的是
    `'rd-chip' + (is-done)`。类名错位会让整块容器规则静默失效，
    芯片失去颜色来源 → 继承到开始覆盖层的黑色文字 → fg-audit「纯黑」。 */
- 
-
- 
- 
 
 .rd-chip.is-done {
     background: var(--rd-chip-is-done-bg);
@@ -285,7 +185,6 @@ body {
 .rd-chip-stars { color: var(--tok-gold); }
 
 .rd-daily-best { color: var(--rd-daily-best-text); }
-
 
 /* ── 过关卡片 ── */
 
@@ -311,15 +210,7 @@ body {
     color: var(--tok-gold);
 }
 
-
 .rd-overlay-title { font-size: 26px; font-weight: 800; }
-
-
-
-
-
-
-
 
 /* ── 排行榜 ── */
 
@@ -328,28 +219,9 @@ body {
     border: var(--rd-lb-border);
 }
 
-
-
-
-
-
-
 .rd-lb-row.rd-lb-top1 { background: var(--rd-lb-row-lb-top1-bg); }
 .rd-lb-row.rd-lb-top2 { background: var(--rd-lb-row-lb-top2-bg); }
 .rd-lb-row.rd-lb-top3 { background: var(--rd-lb-row-lb-top3-bg); }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .rd-username {
     background: var(--rd-username-bg);
@@ -360,12 +232,7 @@ body {
 
 /* ── 侧栏：记录行 ── */
 
-
-
-
 /* W5b: row/text spacing shared; only swatch materials and the note remain local. */
-
-
 
 .rd-legend-swatch {
     flex: 0 0 28px;
@@ -391,11 +258,6 @@ body {
 
 @media (width <= 480px) {
     .rd-hud-level { font-size: 12px; }
- 
- 
-    .rd-action-btn { width: 58px; height: 58px; bottom: 12px; }
-    .rd-clear-btn { left: 12px; }
-    .rd-run-btn { right: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -403,7 +265,7 @@ body {
         .rd-hero, .rd-card { animation: none !important; }
     }
     .rd-toast { transition: none; }
-    .rd-btn, .rd-icon-btn, .rd-mode, .rd-chip, .rd-action-btn { transition: none; }
+    .rd-btn, .rd-icon-btn, .rd-mode, .rd-chip { transition: none; }
 }
 
 /* ── 统一骨架参数（默认值与公共骨架见 css/layout.css） ──

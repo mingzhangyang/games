@@ -9,7 +9,6 @@
 
 body.science-showcase {
     --showcase-bg: #0d1722;
-    --showcase-bg-deep: #0a121c;
     --showcase-panel: #162431;
     --showcase-panel-raised: #1b2b39;
     --showcase-border: #334858;
@@ -65,7 +64,6 @@ body.science-theme-ripple {
    晶绽 / 麦克斯韦妖 / 涟漪双生。「哑光实验台」的浅色版：冷白台面、石板字、加深的主题色。 */
 :root[data-theme="light"] body.science-showcase {
     --showcase-bg: #eef3f5;
-    --showcase-bg-deep: #e3ebee;
     --showcase-panel: #fff;
     --showcase-panel-raised: #f5f9fa;
     --showcase-border: #cfdbe0;
@@ -275,21 +273,15 @@ body.science-theme-ripple {
     font-variant-numeric: tabular-nums;
 }
 
-.science-showcase .cb-action-btn,
 .science-showcase .ec-pulse-btn,
-.science-showcase .md-action-btn,
-.science-showcase .fv-action-btn,
-.science-showcase .rd-action-btn {
+.science-showcase .md-action-btn {
     background: var(--showcase-panel-raised) !important;
     border: 1px solid var(--showcase-border-strong) !important;
     box-shadow: var(--showcase-shadow) !important;
 }
 
-.science-showcase .cb-action-btn:hover,
 .science-showcase .ec-pulse-btn:hover,
-.science-showcase .md-action-btn:hover,
-.science-showcase .fv-action-btn:hover,
-.science-showcase .rd-action-btn:hover {
+.science-showcase .md-action-btn:hover {
     border-color: var(--showcase-accent) !important;
 }
 
@@ -327,16 +319,12 @@ body.science-theme-ripple {
 /* Icon + verb: icon-only round buttons left first-time players guessing
    which one scans and which one opens.  The label is the button's
    accessible name, so these buttons carry no aria-label. */
-.science-showcase .cb-action-btn,
-.science-showcase .md-action-btn,
-.science-showcase .fv-action-btn {
+.science-showcase .md-action-btn {
     flex-direction: column;
     gap: 3px;
 }
 
-.science-showcase .cb-action-btn svg,
-.science-showcase .md-action-btn svg,
-.science-showcase .fv-action-btn svg {
+.science-showcase .md-action-btn svg {
     width: 22px;
     height: 22px;
 }

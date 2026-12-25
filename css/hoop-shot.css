@@ -65,14 +65,12 @@
 }
 /* theme:end light */
 
-
 body {
     background:
         var(--hs-body-bg);
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     color: var(--tok-text);
 }
-
 
 /* ── 顶栏 ── */
 
@@ -198,11 +196,6 @@ body {
 
 .hs-stat-line { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
 
-.hs-lang-btn {
-    font-size: 13px;
-    font-weight: 600;
-}
-
 .hs-overlay-title { font-size: 30px; font-weight: 800; }
 
 .hs-newbest {
@@ -232,19 +225,12 @@ body {
 .hs-over-best { font-size: 15px; color: var(--hs-over-best-text); font-variant-numeric: tabular-nums; }
 .hs-over-streak { font-size: 13.5px; color: var(--hs-over-streak-text); }
 
-
 /* ── 排行榜 ── */
 
 .hs-lb {
     background: var(--hs-lb-bg);
     border: var(--hs-lb-border);
 }
-
-
-
-
-
-
 
 .hs-lb-row.hs-lb-top1 { background: var(--hs-lb-row-lb-top1-bg); }
 .hs-lb-row.hs-lb-top2 { background: var(--hs-lb-row-lb-top2-bg); }
@@ -254,10 +240,6 @@ body {
     color: var(--hs-lb-rank-text);
 }
 
-
-
-
-
 .hs-lb-empty {
     color: var(--tok-text-faint);
 }
@@ -265,8 +247,6 @@ body {
 .hs-lb-status {
     color: var(--tok-text-faint);
 }
-
-
 
 .hs-username-label {
     color: var(--hs-username-label-text);

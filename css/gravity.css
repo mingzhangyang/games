@@ -2,7 +2,6 @@
    Gravity Slingshot 引力弹弓 — orbital physics puzzle
    ───────────────────────────────────────────── */
 
-
 body {
     background:
         radial-gradient(ellipse 75% 45% at 50% -10%, rgb(125, 250, 208, 0.08), transparent),
@@ -12,7 +11,6 @@ body {
 
     --game-over-glow-hue: rgb(125, 250, 208);
 }
-
 
 /* ── 顶栏 ── */
 
@@ -43,7 +41,6 @@ body {
     min-width: 1.4ch;
     text-align: center;
 }
-
 
 /* ── 星区 ── */
 
@@ -96,7 +93,6 @@ body {
 
 .gd-title { background-image: linear-gradient(120deg, #7dfad0, #60a5fa 55%, #a78bfa); }
 
-
 .gd-hero {
     font-size: 46px;
     line-height: 1;
@@ -108,35 +104,12 @@ body {
     50% { transform: translateY(-8px) rotate(5deg); }
 }
 
-
-
- 
-
- 
- 
-
 .gd-mode-daily {
     background: linear-gradient(120deg, var(--tok-success), var(--tok-cyan));
     box-shadow: 0 8px 24px rgb(52, 211, 153, 0.35);
 }
 
-
-
- 
-
- 
- 
-
-
-
 .gd-daily-best { color: #9fe8d0; }
-
-
-.gd-lang-btn {
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
-}
 
 /* ── 过关卡片 ── */
 
@@ -158,16 +131,7 @@ body {
     to { transform: scale(1) translateY(0); opacity: 1; }
 }
 
-
-
 .gd-overlay-title { font-size: 26px; font-weight: 800; }
-
-
-
-
-
-
-
 
 /* ── 排行榜 ── */
 
@@ -176,29 +140,9 @@ body {
     border: 1px solid rgb(255, 255, 255, 0.1);
 }
 
-
-
-
-
-
-
 .gd-lb-row.gd-lb-top1 { background: rgb(252, 211, 77, 0.14); }
 .gd-lb-row.gd-lb-top2 { background: rgb(203, 213, 225, 0.10); }
 .gd-lb-row.gd-lb-top3 { background: rgb(52, 211, 153, 0.12); }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .gd-username {
     background: rgb(255, 255, 255, 0.07);
@@ -212,8 +156,7 @@ body {
 @media (width <= 480px) {
     .gd-hole-label { font-size: 12px; }
     .gd-launch-value { font-size: 16px; }
- 
- 
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -224,8 +167,6 @@ body {
 }
 
 /* ── 桌面大屏（≥1024px）：舞台 + 信息侧栏 ── */
-
-
 
 /* Touch hit-area expansion: keep visual size, guarantee >=44px tap target */
 

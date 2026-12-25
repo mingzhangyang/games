@@ -7,8 +7,8 @@
  }
 
  :root[data-theme="light"] {
-  --mg-bg:#f4f1e7; --mg-panel:#fcfaf1; --mg-panel-raised:#eeefdf; --mg-text:#2c463c; --mg-dim:#607361; --mg-line:#d6ddc8; --mg-green:#496d4d; --mg-accent:#3b6651; --mg-ink:#29443a;
-  --mg-tray:#bdcdb6; --mg-tray-edge:#8da48a; --mg-tile:#e4e8d3; --mg-tile-hi:#f6f4df; --mg-tile-edge:#cad3b5; --mg-N:#c8675c; --mg-S:#408494; --mg-pot:#bd8b6d; --mg-wash:rgb(237,239,221,.88); --mg-shadow:rgb(61,80,52,.15); --mg-backdrop-opacity:.46;
+  --mg-bg:#f4f1e7; --mg-panel:#fcfaf1; --mg-panel-raised:#eeefdf; --mg-text:#2c463c; --mg-dim:#607361; --mg-line:#d6ddc8; --mg-green:#496d4d; --mg-accent:#3b6651;
+  --mg-tray:#bdcdb6; --mg-tray-edge:#8da48a; --mg-tile:#e4e8d3; --mg-tile-hi:#f6f4df; --mg-tile-edge:#cad3b5; --mg-N:#c8675c; --mg-S:#408494; --mg-wash:rgb(237,239,221,.88); --mg-shadow:rgb(61,80,52,.15); --mg-backdrop-opacity:.46;
  }
  html { background:var(--mg-bg); }
  .mg-body { background:radial-gradient(ellipse at 50% 0, var(--mg-panel-raised), transparent 65%),var(--mg-bg); color:var(--mg-text); font-family:'Trebuchet MS','Segoe UI',system-ui,'PingFang SC',sans-serif; -webkit-font-smoothing:antialiased; }

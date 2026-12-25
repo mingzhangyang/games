@@ -7,9 +7,6 @@
 :root {
     --mr-bg: #07111f;
     --mr-bg-deep: #040b15;
-    --mr-panel: rgba(7, 18, 32, 0.88);
-    --mr-panel-soft: rgba(11, 28, 48, 0.72);
-    --mr-panel-raised: rgba(18, 40, 64, 0.88);
     --mr-line: rgba(153, 191, 221, 0.22);
     --mr-line-strong: rgba(176, 213, 237, 0.42);
     --mr-text: #e7f1fb;
@@ -24,7 +21,6 @@
     --mr-font: "Segoe UI", system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
     --mr-mono: "SFMono-Regular", "Cascadia Code", "Roboto Mono", Consolas, monospace;
 }
-
 
 html,
 body {
@@ -908,12 +904,6 @@ input:focus-visible {
 
 /* ── 帮助 ────────────────────────────────────────────── */
 
-.help-content {
-    max-width: 760px;
-    max-height: 90dvh;
-    overflow-y: auto;
-}
-
 .help-section {
     margin-bottom: 12px;
     padding: 14px;
@@ -979,15 +969,6 @@ input:focus-visible {
 
 .score-popup {
     font-family: var(--mr-mono);
-}
-
-.error-message {
-    position: fixed;
-    inset: 0;
-    z-index: 10000;
-    display: grid;
-    place-items: center;
-    background: rgba(2, 7, 14, 0.9);
 }
 
 .error-content {

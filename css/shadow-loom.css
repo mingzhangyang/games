@@ -7,20 +7,15 @@
 
 :root {
     --sl-ink: #0d1226;
-    --sl-ink-2: #141a36;
-    --sl-paper: #efe0c2;
-    --sl-paper-dim: #cdb58c;
     --sl-amber: #ffb347;
     --sl-amber-soft: #ffd79a;
     --sl-copper: #b07a4a;
-    --sl-teal: #5fa8a0;
     --sl-text: #f3e9d6;
     --sl-text-dim: #c9b894;
     --sl-text-mute: #93866b;
     --sl-line: rgb(255, 215, 154, 0.16);
     --sl-panel: rgb(20, 26, 54, 0.72);
 }
-
 
 body {
     min-height: 100dvh;
@@ -34,7 +29,6 @@ body {
     --tok-accent: var(--sl-amber);
     --tok-accent-2: var(--sl-copper);
 }
-
 
 /* ── 顶栏 ── */
 

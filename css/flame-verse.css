@@ -4,7 +4,6 @@
    盐架 / 代价用萤光琥珀 --tok-gold
    ───────────────────────────────────────────── */
 
-
 body {
     background:
         radial-gradient(ellipse 62% 40% at 18% 8%, rgb(255, 138, 92, 0.10), transparent),
@@ -17,10 +16,7 @@ body {
     --game-over-glow-hue: rgb(255, 211, 77);
     --tok-accent: #7fa8ff;
     --tok-accent-2: #ff8a5c;
-    --tok-hot: #ff8a5c;
-    --tok-cold: #ffb35c;
 }
-
 
 /* ── 顶栏 HUD ── */
 
@@ -32,9 +28,6 @@ body {
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
 }
-
-
-
 
 /* ── 舞台 ── */
 
@@ -89,7 +82,6 @@ body {
 
 .fv-title { background-image: linear-gradient(120deg, #7fa8ff, var(--tok-gold) 55%, #ff8a5c); }
 
-
 .fv-hero {
     line-height: 1;
     animation: fv-bob 2.4s ease-in-out infinite;
@@ -101,27 +93,14 @@ body {
     50% { transform: translateY(-8px); }
 }
 
-
-
- 
-
- 
- 
-
 .fv-mode-daily {
     background: linear-gradient(120deg, #7fa8ff, #ff8a5c);
     box-shadow: 0 8px 24px rgb(127, 168, 255, 0.35);
 }
 
-
-
 /* ⚠️ 类名必须与 src/games/flame-verse/runtime.js 的 renderLevelGrid() 一致：那里写的是
    `'fv-chip' + (is-done)`。类名错位会让整块容器规则静默失效，
    芯片失去颜色来源 → 继承到开始覆盖层的黑色文字 → fg-audit「纯黑」。 */
- 
-
- 
- 
 
 .fv-chip.is-done {
     background: rgb(127, 168, 255, 0.12);
@@ -133,7 +112,6 @@ body {
 .fv-chip-stars { color: var(--tok-gold); }
 
 .fv-daily-best { color: #a8c4ff; }
-
 
 /* ── 过关卡片 ── */
 
@@ -159,15 +137,7 @@ body {
     color: var(--tok-gold);
 }
 
-
 .fv-overlay-title { font-size: 26px; font-weight: 800; }
-
-
-
-
-
-
-
 
 /* ── 排行榜 ── */
 
@@ -176,28 +146,9 @@ body {
     border: 1px solid rgb(255, 255, 255, 0.1);
 }
 
-
-
-
-
-
-
 .fv-lb-row.fv-lb-top1 { background: rgb(252, 211, 77, 0.14); }
 .fv-lb-row.fv-lb-top2 { background: rgb(203, 213, 225, 0.10); }
 .fv-lb-row.fv-lb-top3 { background: rgb(111, 216, 255, 0.12); }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .fv-username {
     background: rgb(255, 255, 255, 0.07);
@@ -208,22 +159,9 @@ body {
 
 /* ── 侧栏：记录行 ── */
 
-
-
-
 /* ── 侧栏：盐架图谱 ──
    参考条码由 src/games/flame-verse/runtime.js 按真实波长写 linear-gradient 色标，
    黑底 + 竖线与 canvas 里的条码同一套读法（400nm 在左，700nm 在右） */
-
-
-
-
-.fv-legend-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    flex-shrink: 0;
-}
 
 /* 元素符号牌：宽度写死保证 8 行条码左缘对齐（flex 子项默认会被压缩） */
 .fv-legend-sym {
@@ -251,8 +189,7 @@ body {
 
 @media (width <= 480px) {
     .fv-hud-level { font-size: 12px; }
- 
- 
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -260,7 +197,7 @@ body {
         .fv-hero, .fv-card { animation: none !important; }
     }
     .fv-toast { transition: none; }
-    .fv-btn, .fv-icon-btn, .fv-mode, .fv-chip, .fv-action-btn { transition: none; }
+    .fv-btn, .fv-icon-btn, .fv-mode, .fv-chip { transition: none; }
 }
 
 /* ── 统一骨架参数（默认值与公共骨架见 css/layout.css） ──

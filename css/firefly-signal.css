@@ -12,7 +12,6 @@
     --fs-meadow-0: #08150f;
     --fs-meadow-1: #040a07;
     --fs-glow: #ffd27a;
-    --fs-glow-soft: rgb(255, 210, 122, 0.55);
     --fs-ink: #eef0f8;
     --fs-ink-dim: rgb(226, 232, 250, 0.72);
     --fs-ink-mute: rgb(214, 222, 245, 0.5);
@@ -37,7 +36,6 @@ body.fs-body {
     overscroll-behavior: none;
     -webkit-font-smoothing: antialiased;
 }
-
 
 /* ── 顶栏：透明、只保留轻微对比 ── */
 .fs-icon-btn {

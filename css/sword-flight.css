@@ -3,23 +3,15 @@
    Oriental Xianxia Kinetic Flight Action
    ───────────────────────────────────────────── */
 
-
 :root {
-    --color-bg: #030816;
-    --color-surface: rgb(7, 21, 41, 0.78);
     --color-border: rgb(56, 189, 248, 0.22);
-    --color-border-glow: rgb(56, 189, 248, 0.45);
     --color-cyan: #38bdf8;
     --color-cyan-glow: rgb(56, 189, 248, 0.5);
     --color-cyan-light: #f0f9ff;
-    --color-jade: #10b981;
     --color-gold: #fbbf24;
-    --color-gold-glow: rgb(251, 191, 36, 0.5);
     --color-gold-light: #fef08a;
     --color-text: #f1f5f9;
     --color-text-muted: #94a3b8;
-    --color-danger: #ef4444;
-    --color-purple: #a855f7;
 }
 
 body {
@@ -30,7 +22,6 @@ body {
     font-family: 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
     color: var(--color-text);
 }
-
 
 /* ── 顶栏 HUD ── */
 
@@ -960,10 +951,6 @@ body {
         .sf-action-btn, .sf-icon-btn, .sf-touch-btn { transition: none !important; }
     }
 }
-
-/* Touch hit-area expansion: keep visual size, guarantee >=44px tap target */
-
-.sf-lang-glyph { font-size: 13px; font-weight: 600; letter-spacing: 0.02em; }
 
 /* ── 统一骨架参数（默认值与公共骨架见 css/layout.css） ── */
 .sf-shell {

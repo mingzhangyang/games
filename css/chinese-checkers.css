@@ -10,7 +10,6 @@
         linear-gradient(168deg, #0b1220 0%, #0a0f1c 58%, #0e1728 100%);
     --ck-plate: linear-gradient(158deg, #2b3854 0%, #1e2940 46%, #172133 100%);
     --ck-plate-edge: rgb(255, 210, 168, 0.34);
-    --ck-plate-glow: rgb(255, 179, 122, 0.12);
     --ck-hole-bg: radial-gradient(circle at 50% 42%, #0a0f18 0%, #0c1320 62%, #101a2a 100%);
     --ck-hole-edge: rgb(255, 255, 255, 0.07);
     --ck-hole-inner: inset 0 2px 5px rgb(0, 0, 0, 0.65), inset 0 -1px rgb(255, 255, 255, 0.05);
@@ -18,9 +17,7 @@
     --ck-mark-soft: rgb(255, 207, 92, 0.18);
     --ck-last: rgb(126, 226, 255);
     --ck-red-face: radial-gradient(circle at 33% 27%, #ffd9cc 0%, #ff7a63 38%, #d13a33 72%, #8c1f22 100%);
-    --ck-red-rim: #ffb09c;
     --ck-blue-face: radial-gradient(circle at 33% 27%, #d9f6ff 0%, #63c4e8 38%, #2a7fb8 72%, #144a75 100%);
-    --ck-blue-rim: #9fdcf5;
     --ck-text-strong: #f3f6ff;
     --ck-text-dim: #a7b3ce;
     --ck-turn-bg: rgb(255, 255, 255, 0.05);
@@ -48,7 +45,6 @@
         linear-gradient(168deg, #f6f2e8 0%, #f1ece0 58%, #ece6d8 100%);
     --ck-plate: linear-gradient(158deg, #fbf1dc 0%, #f0e2c4 48%, #e2cea6 100%);
     --ck-plate-edge: rgb(123, 97, 58, 0.34);
-    --ck-plate-glow: rgb(255, 255, 255, 0.6);
     --ck-hole-bg: radial-gradient(circle at 50% 42%, #b8a482 0%, #c4b190 62%, #cdbc9d 100%);
     --ck-hole-edge: rgb(96, 76, 44, 0.24);
     --ck-hole-inner: inset 0 2px 4px rgb(96, 76, 44, 0.35), inset 0 -1px rgb(255, 255, 255, 0.5);

@@ -22,7 +22,6 @@
     --tok-panel: rgb(255, 255, 255, 0.06);  /* 玻璃面板填充 */
     --tok-panel-strong: rgb(255, 255, 255, 0.12);
     --tok-border: rgb(255, 255, 255, 0.1);  /* 玻璃描边 */
-    --tok-border-strong: rgb(255, 255, 255, 0.14);
 
     /* 文字 */
     --tok-text: #e8ecff;
@@ -51,7 +50,6 @@
 
     /* 圆角 */
     --tok-radius-btn: 12px;
-    --tok-radius-panel: 16px;
 
     /* 控件尺寸 */
     --tok-btn-size: 40px;   /* 图标按钮视觉尺寸 */
@@ -83,7 +81,6 @@
     --tok-panel: rgb(255, 255, 255, 0.78);
     --tok-panel-strong: rgb(255, 255, 255, 0.96);
     --tok-border: rgb(15, 23, 42, 0.12);
-    --tok-border-strong: rgb(15, 23, 42, 0.2);
 
     /* 文字 */
     --tok-text: #182033;

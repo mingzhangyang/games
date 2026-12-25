@@ -105,11 +105,9 @@
     --cp-stage-card-border: 1px solid rgb(23, 60, 62, 0.16);
     --cp-stage-card-bg: #fffaf0;
     --cp-stage-card-shadow: 0 22px 50px rgb(80, 60, 20, 0.14);
-    --cp-scene-wrap-bg: #6fc3ea;
     --cp-overlay-bg: rgb(255, 250, 238, 0.86);
     --cp-overlay-result-bg: rgb(255, 250, 238, 0.8);
     --cp-mini-mark-border: 1px solid rgb(191, 83, 27, 0.3);
-    --cp-mini-mark-bg: #e4f5d2;
     --cp-mini-mark-shadow: 0 10px 22px rgb(80, 60, 20, 0.14);
     --cp-mini-spark-text: #bf531b;
     --cp-kicker-text: #8a5a00;
@@ -118,8 +116,6 @@
     --cp-howto-chip-border: 1px solid rgb(23, 60, 62, 0.16);
     --cp-howto-chip-bg: rgb(255, 255, 255, 0.72);
     --cp-howto-chip-text: #2c4b47;
-    --cp-howto-chip-bg-2: #f7d36e;
-    --cp-howto-chip-text-2: #173c3e;
     --cp-primary-border: 1px solid #d9763a;
     --cp-primary-bg: #bf531b;
     --cp-primary-text: #fffaf0;
@@ -162,7 +158,6 @@
     --cp-progress-dot-bg: rgb(23, 60, 62, 0.05);
     --cp-progress-dot-text: #3f6f64;
     --cp-progress-dot-is-done-border: rgb(191, 83, 27, 0.4);
-    --cp-progress-dot-is-done-bg: #e4f5d2;
     --cp-side-row-text: #3f6f64;
     --cp-side-row-text-2: #173c3e;
     --cp-side-title-text: #8a5a00;
@@ -171,7 +166,6 @@
     --cp-footer-hint-text: #3f6f64;
 }
 /* theme:end light */
-
 
 body {
     --tok-accent: #f08a3c;
@@ -184,7 +178,6 @@ body {
     font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
-
 .cp-shell {
     --frame-shell-max: calc(var(--stage-w) + var(--frame-main-gap) + var(--frame-side) + 24px);
     --frame-stage-cap: min(var(--stage-w), calc(100% - var(--frame-main-gap) - var(--frame-side)));
@@ -192,13 +185,7 @@ body {
     --frame-stage-h: 760px;
     --frame-main-gap: 22px;
     --frame-side: 280px;
-    --cp-ink: #173c3e;
-    --cp-mint: #b9edf0;
-    --cp-leaf: #6eb857;
-    --cp-orange: #f08a3c;
-    --cp-coral: #e36b3f;
     --cp-cream: #fff8e6;
-    --cp-soil: #5e3f3a;
 }
 
 .cp-topbar {
@@ -212,7 +199,6 @@ body {
         border-color: var(--cp-icon-btn-hover-border);
     }
 }
-
 
 .cp-topbar-center {
     flex-direction: column;
@@ -311,16 +297,6 @@ body {
     aspect-ratio: 560 / 720;
     user-select: none;
 }
-
-.cp-scene .cp-face-oops { display: none; }
-.cp-scene.is-oops .cp-face-oops { display: inline; }
-.cp-scene.is-oops .cp-face-happy { display: none; }
-
-.cp-float { animation: cp-float 5.5s ease-in-out infinite; }
-.cp-float--b { animation-duration: 6.5s; animation-delay: -2s; }
-.cp-float--c { animation-duration: 4.8s; animation-delay: -3.4s; }
-
-.cp-clouds { animation: cp-drift 16s ease-in-out infinite alternate; }
 
 .cp-dirt {
     animation: cp-dirt-fly 0.62s cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
@@ -723,16 +699,6 @@ body {
     overflow-wrap: anywhere;
 }
 
-@keyframes cp-float {
-    0%, 100% { transform: translate(0, 0) rotate(0deg); }
-    50% { transform: translate(14px, 10px) rotate(24deg); }
-}
-
-@keyframes cp-drift {
-    from { transform: translateX(-8px); }
-    to { transform: translateX(10px); }
-}
-
 @keyframes cp-dirt-fly {
     0% { opacity: 1; transform: translate(0, 0); }
     60% { opacity: 1; transform: translate(var(--dx), var(--dy)); }
@@ -836,9 +802,7 @@ body {
     .cp-toast,
     .cp-meter-needle { transition: none; }
 
-    .cp-stage-card.is-good,
-    .cp-float,
-    .cp-clouds { animation: none; }
+    .cp-stage-card.is-good { animation: none; }
 
     .cp-dirt,
     .cp-spark { display: none; }
