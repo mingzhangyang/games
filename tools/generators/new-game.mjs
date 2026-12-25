@@ -124,8 +124,16 @@ ${caps.includes('sidebar') ? `        more: '#${prefix}SideMore',\n` : ''}${draw
     });
 });
 `;
-const cssSource = `/* Page-specific styles. Shared structure belongs to tokens/layout/components layers. */
-body { margin: 0; background: var(--tok-bg); color: var(--tok-text); }
+const cssSource = `/* Page-specific styles. Shared structure belongs to tokens/layout/components layers.
+   Keep every rule inside @layer pages: unlayered rules would override the shared contracts. */
+
+@layer pages {
+    body {
+        margin: 0;
+        background: var(--tok-bg);
+        color: var(--tok-text);
+    }
+}
 `;
 const html = renderGameShell(game);
 

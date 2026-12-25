@@ -1,240 +1,241 @@
-:root {
-    /* gomoku 主色：蓝（保持辨识），tokens 的 .btn-primary/.btn-ghost 复用 */
-    --tok-accent: #4299e1;
-    --tok-accent-2: #3182ce;
-}
-
-/* ── 统一骨架参数（默认值与公共骨架见 css/layout.css） ──
-   棋盘 15×15 由 JS 按视口计算像素尺寸，桌面约 700px，故容器需比其他游戏宽 */
-:root {
-    --frame-max: 760px;
-    --frame-max-wide: 760px;
-    --frame-stage: 760px;
-}
-
-/* ── 主题色（docs/contracts/theme.md）：深色为原值，浅色在下方覆盖。
-   木质棋盘与棋子是「实物」，两套主题下保持一致，不进这里。 ── */
-:root {
-    --gk-page-bg: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
-    --gk-text: #e2e8f0;
-    --gk-title: #63b3ed;
-    --gk-title-glow: 0 0 4px rgb(66, 153, 225, 0.25);
-    --gk-status-bg: rgb(45, 55, 72, 0.8);
-    --gk-status-shadow: 0 4px 6px rgb(0, 0, 0, 0.1);
-    --gk-frame-bg: linear-gradient(145deg, #1a202c, #2d3748);
-    --gk-frame-shadow: 0 10px 25px rgb(0, 0, 0, 0.5);
-    --gk-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-    --gk-scrim: rgb(8, 10, 26, 0.9);
-    --gk-modal-bg: rgb(13, 17, 38, 0.96);
-    --gk-modal-border: rgb(255, 255, 255, 0.12);
-    --gk-modal-shadow: 0 24px 70px rgb(0, 0, 0, 0.6);
-}
-
-:root[data-theme="light"] {
-    /* 浅色下主按钮改为深蓝底白字（深色版是亮蓝底深字；亮蓝上的深字在浅底页里只有 4:1） */
-    --tok-accent: #2b6cb0;
-    --tok-accent-2: #2c5282;
-    --tok-on-accent: #fff;
-    --gk-page-bg: linear-gradient(135deg, #f4f6fa 0%, #e4e9f1 100%);
-    --gk-text: #1f2937;
-    --gk-title: #2b6cb0;
-    --gk-title-glow: none;
-    --gk-status-bg: rgb(255, 255, 255, 0.9);
-    /* 细边用 inset 阴影画：真 border 会让状态条在两套主题下差 2px */
-    --gk-status-shadow: inset 0 0 0 1px rgb(15, 23, 42, 0.1), 0 1px 2px rgb(15, 23, 42, 0.06), 0 6px 16px rgb(15, 23, 42, 0.06);
-    --gk-frame-bg: linear-gradient(145deg, #d9dfe8, #c3ccd9);
-    --gk-frame-shadow: 0 10px 28px rgb(15, 23, 42, 0.16);
-    --gk-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-    --gk-scrim: rgb(15, 23, 42, 0.35);
-    --gk-modal-bg: rgb(255, 255, 255, 0.98);
-    --gk-modal-border: rgb(15, 23, 42, 0.12);
-    --gk-modal-shadow: 0 24px 60px rgb(15, 23, 42, 0.18);
-}
-
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: var(--gk-page-bg);
-    color: var(--gk-text);
-    margin: 0;
-    overflow-x: hidden;
-    overflow-y: auto;
-}
-
-/* 顶行/标题/容器几何由 css/layout.css 的 .game-topbar/.game-title-pill/.game-shell 提供 */
-.game-container {
-    gap: 18px;
-}
-
-/* Preserve the original spacing now that the flat content has a semantic main wrapper. */
-.gm-main {
-    flex-direction: column;
-    align-items: center;
-    gap: 18px;
-}
-
-.gomoku-title {
-    font-size: 18px;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    margin: 0;
-    color: var(--gk-title);
-    text-shadow: var(--gk-title-glow);
-}
-
-/* 状态条：与其它页顶栏 HUD 同节奏的紧凑胶囊（不再铺满整宽） */
-.status-bar {
-    display: flex;
-    justify-content: center;
-    gap: 16px;
-    width: auto;
-    max-width: 100%;
-    align-self: center;
-    background: var(--gk-status-bg);
-    padding: 6px 16px;
-    border-radius: 12px;
-    box-shadow: var(--gk-status-shadow);
-}
-
-.status-item {
-    font-size: 14px;
-    font-weight: 700;
-}
-
-/* 棋盘外框：几何（width/max-width/居中）由 .game-stage 提供，这里只留皮肤 */
-.board-container {
-    --tb-frame: clamp(6px, 1.5vw, 12px);
-    /* position 虽与 .game-stage 重复，但 ::before 的 inset 与下面 z-index 的层叠上下文
-       都依赖它 —— 别让迁移脚本再删掉 */
-    position: relative;
-    /* 建立层叠上下文，使 ::before 的 z-index: -1 落在「本容器背景之上、画布之下」，
-       而不会穿透到祖先的层叠上下文里去（那样会被容器自己的深色底盖住） */
-    isolation: isolate;
-    padding: var(--tb-frame);
-    background: var(--gk-frame-bg); /* 外框随主题；框内木质棋盘两套主题一致 */
-    border-radius: var(--frame-radius);
-    box-shadow: var(--gk-frame-shadow);
-}
-
-/* 木质棋盘本体。⚠️ 必须 z-index: -1：绝对定位的伪元素默认画在**画布之上**，
-   会盖住 canvas 里绘制的网格与棋子、并且吃掉 canvas 的点击事件（棋子落不下去）。
-   2026-09-17 的 566dd8f 把木质底从 .board-container 背景搬到 ::before 时踩了这个坑。 */
-.board-container::before {
-    content: '';
-    position: absolute;
-    inset: var(--tb-frame);
-    z-index: -1;
-    border-radius: 4px;
-    background: radial-gradient(circle, #ecc94b 0%, #d69e2e 100%); /* 木质棋盘本体保留 */
-    box-shadow: inset 0 0 0 1px rgb(212, 175, 55, 0.5); /* 内侧 1px 金色细线 */
-}
-
-canvas {
-    display: block;
-    cursor: crosshair;
-    background-color: transparent;
-}
-
-.controls {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 4px;
-}
-
-.btn {
-    padding: 11px 16px;
-    font-size: 14px;
-    border: none;
-    border-radius: var(--tok-radius-btn, 12px);
-    cursor: pointer;
-    transition: all 0.2s;
-    font-weight: 700;
-    outline: none;
-}
-
-/* 键盘焦点可见性（替代被移除的 outline）。顶栏控件除外：用共享层的 --tok-focus（chrome.md §1.6） */
-.btn:where(:not(.game-topbar *)):focus-visible,
-select:focus-visible,
-button:where(:not(.game-topbar *)):focus-visible {
-    outline: 2px solid var(--tok-accent); /* 深色 #4299e1；浅色 #2b6cb0（字面 #4299e1 在浅底只有 2.7:1） */
-    outline-offset: 2px;
-}
-
-/* 主按钮 / 幽灵按钮沿用 tokens.css 的 .btn-primary / .btn-ghost（蓝渐变主色） */
-
-/* 原生 select 最小定制：去原生外观 + 自绘下拉箭头，融入深色玻璃 UI */
-.gomoku-select {
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    padding-right: 30px;
-    background-color: var(--tok-panel, rgb(255, 255, 255, 0.06));
-    background-image: var(--gk-select-arrow);
-    background-repeat: no-repeat;
-    background-position: right 10px center;
-    background-size: 14px;
-}
-
-.modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: var(--gk-scrim);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    z-index: 100;
-    justify-content: center;
-    align-items: center;
-    padding: 24px 20px;
-}
-
-.modal-content {
-    background-color: var(--gk-modal-bg);
-    padding: 22px 18px 18px;
-    border-radius: 20px;
-    text-align: center;
-    box-shadow: var(--gk-modal-shadow);
-    border: 1px solid var(--gk-modal-border);
-    max-width: 360px;
-    width: 100%;
-}
-
-.modal h2 {
-    color: var(--gk-title);
-    margin-top: 0;
-    font-size: 26px;
-}
-
-.modal p {
-    font-size: 14px;
-    color: var(--tok-text-dim);
-    margin-bottom: 20px;
-}
-
-/* Responsive adjustments */
-@media (width <= 650px) {
-    .board-container {
-        --tb-frame: clamp(5px, 1.4vw, 8px);
+@layer pages {
+    :root {
+        /* gomoku 主色：蓝（保持辨识），tokens 的 .btn-primary/.btn-ghost 复用 */
+        --tok-accent: #4299e1;
+        --tok-accent-2: #3182ce;
     }
 
-    canvas {
-        width: 100%;
-        height: auto;
+    /* ── 统一骨架参数（默认值与公共骨架见 css/layout.css） ──
+       棋盘 15×15 由 JS 按视口计算像素尺寸，桌面约 700px，故容器需比其他游戏宽 */
+    :root {
+        --frame-max: 760px;
+        --frame-max-wide: 760px;
+        --frame-stage: 760px;
+    }
+
+    /* ── 主题色（docs/contracts/theme.md）：深色为原值，浅色在下方覆盖。
+       木质棋盘与棋子是「实物」，两套主题下保持一致，不进这里。 ── */
+    :root {
+        --gk-page-bg: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+        --gk-text: #e2e8f0;
+        --gk-title: #63b3ed;
+        --gk-title-glow: 0 0 4px rgb(66, 153, 225, 0.25);
+        --gk-status-bg: rgb(45, 55, 72, 0.8);
+        --gk-status-shadow: 0 4px 6px rgb(0, 0, 0, 0.1);
+        --gk-frame-bg: linear-gradient(145deg, #1a202c, #2d3748);
+        --gk-frame-shadow: 0 10px 25px rgb(0, 0, 0, 0.5);
+        --gk-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+        --gk-scrim: rgb(8, 10, 26, 0.9);
+        --gk-modal-bg: rgb(13, 17, 38, 0.96);
+        --gk-modal-border: rgb(255, 255, 255, 0.12);
+        --gk-modal-shadow: 0 24px 70px rgb(0, 0, 0, 0.6);
+    }
+
+    :root[data-theme="light"] {
+        /* 浅色下主按钮改为深蓝底白字（深色版是亮蓝底深字；亮蓝上的深字在浅底页里只有 4:1） */
+        --tok-accent: #2b6cb0;
+        --tok-accent-2: #2c5282;
+        --tok-on-accent: #fff;
+        --gk-page-bg: linear-gradient(135deg, #f4f6fa 0%, #e4e9f1 100%);
+        --gk-text: #1f2937;
+        --gk-title: #2b6cb0;
+        --gk-title-glow: none;
+        --gk-status-bg: rgb(255, 255, 255, 0.9);
+        /* 细边用 inset 阴影画：真 border 会让状态条在两套主题下差 2px */
+        --gk-status-shadow: inset 0 0 0 1px rgb(15, 23, 42, 0.1), 0 1px 2px rgb(15, 23, 42, 0.06), 0 6px 16px rgb(15, 23, 42, 0.06);
+        --gk-frame-bg: linear-gradient(145deg, #d9dfe8, #c3ccd9);
+        --gk-frame-shadow: 0 10px 28px rgb(15, 23, 42, 0.16);
+        --gk-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+        --gk-scrim: rgb(15, 23, 42, 0.35);
+        --gk-modal-bg: rgb(255, 255, 255, 0.98);
+        --gk-modal-border: rgb(15, 23, 42, 0.12);
+        --gk-modal-shadow: 0 24px 60px rgb(15, 23, 42, 0.18);
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: var(--gk-page-bg);
+        color: var(--gk-text);
+        margin: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    /* 顶行/标题/容器几何由 css/layout.css 的 .game-topbar/.game-title-pill/.game-shell 提供 */
+    .game-container {
+        gap: 18px;
+    }
+
+    /* Preserve the original spacing now that the flat content has a semantic main wrapper. */
+    .gm-main {
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
     }
 
     .gomoku-title {
-        font-size: 16px;
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        margin: 0;
+        color: var(--gk-title);
+        text-shadow: var(--gk-title-glow);
+    }
+
+    /* 状态条：与其它页顶栏 HUD 同节奏的紧凑胶囊（不再铺满整宽） */
+    .status-bar {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        width: auto;
+        max-width: 100%;
+        align-self: center;
+        background: var(--gk-status-bg);
+        padding: 6px 16px;
+        border-radius: 12px;
+        box-shadow: var(--gk-status-shadow);
     }
 
     .status-item {
-        font-size: 13px;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    /* 棋盘外框：几何（width/max-width/居中）由 .game-stage 提供，这里只留皮肤 */
+    .board-container {
+        --tb-frame: clamp(6px, 1.5vw, 12px);
+        /* position 虽与 .game-stage 重复，但 ::before 的 inset 与下面 z-index 的层叠上下文
+           都依赖它 —— 别让迁移脚本再删掉 */
+        position: relative;
+        /* 建立层叠上下文，使 ::before 的 z-index: -1 落在「本容器背景之上、画布之下」，
+           而不会穿透到祖先的层叠上下文里去（那样会被容器自己的深色底盖住） */
+        isolation: isolate;
+        padding: var(--tb-frame);
+        background: var(--gk-frame-bg); /* 外框随主题；框内木质棋盘两套主题一致 */
+        border-radius: var(--frame-radius);
+        box-shadow: var(--gk-frame-shadow);
+    }
+
+    /* 木质棋盘本体。⚠️ 必须 z-index: -1：绝对定位的伪元素默认画在**画布之上**，
+       会盖住 canvas 里绘制的网格与棋子、并且吃掉 canvas 的点击事件（棋子落不下去）。
+       2026-09-17 的 566dd8f 把木质底从 .board-container 背景搬到 ::before 时踩了这个坑。 */
+    .board-container::before {
+        content: '';
+        position: absolute;
+        inset: var(--tb-frame);
+        z-index: -1;
+        border-radius: 4px;
+        background: radial-gradient(circle, #ecc94b 0%, #d69e2e 100%); /* 木质棋盘本体保留 */
+        box-shadow: inset 0 0 0 1px rgb(212, 175, 55, 0.5); /* 内侧 1px 金色细线 */
+    }
+
+    canvas {
+        display: block;
+        cursor: crosshair;
+        background-color: transparent;
+    }
+
+    .controls {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 4px;
+    }
+
+    .btn {
+        padding: 11px 16px;
+        font-size: 14px;
+        border: none;
+        border-radius: var(--tok-radius-btn, 12px);
+        cursor: pointer;
+        transition: all 0.2s;
+        font-weight: 700;
+        outline: none;
+    }
+
+    /* 键盘焦点可见性（替代被移除的 outline）。顶栏控件除外：用共享层的 --tok-focus（chrome.md §1.6） */
+    .btn:where(:not(.game-topbar *)):focus-visible,
+    select:focus-visible,
+    button:where(:not(.game-topbar *)):focus-visible {
+        outline: 2px solid var(--tok-accent); /* 深色 #4299e1；浅色 #2b6cb0（字面 #4299e1 在浅底只有 2.7:1） */
+        outline-offset: 2px;
+    }
+
+    /* 主按钮 / 幽灵按钮沿用 tokens.css 的 .btn-primary / .btn-ghost（蓝渐变主色） */
+
+    /* 原生 select 最小定制：去原生外观 + 自绘下拉箭头，融入深色玻璃 UI */
+    .gomoku-select {
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        padding-right: 30px;
+        background-color: var(--tok-panel, rgb(255, 255, 255, 0.06));
+        background-image: var(--gk-select-arrow);
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        background-size: 14px;
+    }
+
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--gk-scrim);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        z-index: 100;
+        justify-content: center;
+        align-items: center;
+        padding: 24px 20px;
+    }
+
+    .modal-content {
+        background-color: var(--gk-modal-bg);
+        padding: 22px 18px 18px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: var(--gk-modal-shadow);
+        border: 1px solid var(--gk-modal-border);
+        max-width: 360px;
+        width: 100%;
+    }
+
+    .modal h2 {
+        color: var(--gk-title);
+        margin-top: 0;
+        font-size: 26px;
+    }
+
+    .modal p {
+        font-size: 14px;
+        color: var(--tok-text-dim);
+        margin-bottom: 20px;
+    }
+
+    /* Responsive adjustments */
+    @media (width <= 650px) {
+        .board-container {
+            --tb-frame: clamp(5px, 1.4vw, 8px);
+        }
+
+        canvas {
+            width: 100%;
+            height: auto;
+        }
+
+        .gomoku-title {
+            font-size: 16px;
+        }
+
+        .status-item {
+            font-size: 13px;
+        }
     }
 }
-
 
 /* ── Accessibility: reduced motion ── */
 @media (prefers-reduced-motion: reduce) {

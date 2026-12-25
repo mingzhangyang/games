@@ -303,7 +303,7 @@ P6 已在 #112 验收；当时的生产证据与回滚边界见[最终交接](..
 - `shared-css-first` 已删除，`CSS_LAYER_CANARY` 也已删除；
 - **物理 `<link>` 顺序不再是生产正确性的独立契约**，不得重新引入 post-build link sorting；
 - 源码/生成器仍按 `tokens → layout → [science-showcase] → 页面 → mobile-fit → more-games` 组织，便于审阅和静态分析；
-- 剩余未分层规则是普通页面 CSS；迁移期的 P0 快照 / ledger / frozen counts 已于 2026-10-18 退役（记录见 `docs/archive/`）；
+- 页面 CSS 写在 `@layer pages`（规则见 [style.md §4.4](style.md)）；尚未分层的 8 个文件是 tetris / firefly-signal / hoop-shot / chinese-checkers / minesweeper / word-daily / index / tower-defense；迁移期的 P0 快照 / ledger / frozen counts 已于 2026-10-18 退役（记录见 `docs/archive/`）；
 - 任何 shared cascade 改动都必须通过源码态 + `dist/` 的行为门禁（`npm run verify` + `npm run build && npm run verify:dist`），而不是依赖人工猜测 link 顺序。
 
 修改布局后仍需在实际产物上复验，而不只是 dev server：

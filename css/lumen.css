@@ -3,203 +3,208 @@
    深空底 + 光束青（#7dfad0）+ 靛蓝（#5a7bff）双主色
    ───────────────────────────────────────────── */
 
-body {
-    background:
-        radial-gradient(ellipse 70% 42% at 50% -8%, rgb(90, 123, 255, 0.14), transparent),
-        radial-gradient(ellipse 50% 30% at 85% 110%, rgb(125, 250, 208, 0.07), transparent),
-        linear-gradient(165deg, #070b22 0%, var(--tok-bg-2) 55%, #0d1338 100%);
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    color: var(--tok-text);
+@layer pages {
+    body {
+        background:
+            radial-gradient(ellipse 70% 42% at 50% -8%, rgb(90, 123, 255, 0.14), transparent),
+            radial-gradient(ellipse 50% 30% at 85% 110%, rgb(125, 250, 208, 0.07), transparent),
+            linear-gradient(165deg, #070b22 0%, var(--tok-bg-2) 55%, #0d1338 100%);
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        color: var(--tok-text);
 
-    --game-over-glow-hue: rgb(125, 250, 208);
-    --tok-accent: #5a7bff;
-    --tok-accent-2: #7dfad0;
-}
+        --game-over-glow-hue: rgb(125, 250, 208);
+        --tok-accent: #5a7bff;
+        --tok-accent-2: #7dfad0;
+    }
 
-/* ── 顶栏 HUD ── */
+    /* ── 顶栏 HUD ── */
 
-.lm-hud-level {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: #9fe8d0;
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-}
+    .lm-hud-level {
+        font-size: 13.5px;
+        font-weight: 800;
+        color: #9fe8d0;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+    }
 
-.lm-flip-box {
-    display: flex;
-    align-items: baseline;
-    gap: 5px;
-    background: rgb(0, 0, 0, 0.35);
-    border: 1px solid rgb(255, 255, 255, 0.09);
-    border-radius: 11px;
-    padding: 6px 12px;
-}
+    .lm-flip-box {
+        display: flex;
+        align-items: baseline;
+        gap: 5px;
+        background: rgb(0, 0, 0, 0.35);
+        border: 1px solid rgb(255, 255, 255, 0.09);
+        border-radius: 11px;
+        padding: 6px 12px;
+    }
 
-.lm-flip-value {
-    font-size: 19px;
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    color: var(--tok-text);
-    min-width: 1.4ch;
-    text-align: center;
-}
+    .lm-flip-value {
+        font-size: 19px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--tok-text);
+        min-width: 1.4ch;
+        text-align: center;
+    }
 
-/* ── 舞台 ── */
+    /* ── 舞台 ── */
 
-.lm-stage {
-    min-width: 280px;
-}
+    .lm-stage {
+        min-width: 280px;
+    }
 
-#lm-canvas {
-    display: block;
-    width: 100%;
-    border-radius: 18px;
-    border: 1px solid rgb(125, 250, 208, 0.16);
-    box-shadow: 0 18px 50px rgb(0, 0, 0, 0.5), 0 0 46px rgb(90, 123, 255, 0.14);
-    touch-action: manipulation;
-    cursor: pointer;
-}
+    #lm-canvas {
+        display: block;
+        width: 100%;
+        border-radius: 18px;
+        border: 1px solid rgb(125, 250, 208, 0.16);
+        box-shadow: 0 18px 50px rgb(0, 0, 0, 0.5), 0 0 46px rgb(90, 123, 255, 0.14);
+        touch-action: manipulation;
+        cursor: pointer;
+    }
 
-/* ── 提示 ── */
+    /* ── 提示 ── */
 
-.lm-toast {
-    top: 14px;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--tok-on-accent);
-    background: linear-gradient(120deg, #7dfad0, var(--tok-cyan));
-    padding: 7px 18px;
-    box-shadow: 0 8px 24px rgb(125, 250, 208, 0.35);
-    animation: lm-toast-in 0.22s ease-out;
-}
+    .lm-toast {
+        top: 14px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--tok-on-accent);
+        background: linear-gradient(120deg, #7dfad0, var(--tok-cyan));
+        padding: 7px 18px;
+        box-shadow: 0 8px 24px rgb(125, 250, 208, 0.35);
+        animation: lm-toast-in 0.22s ease-out;
+    }
 
-.lm-toast.warn {
-    background: linear-gradient(120deg, var(--tok-gold), #ff8a5c);
-    box-shadow: 0 8px 24px rgb(255, 138, 92, 0.35);
-}
+    .lm-toast.warn {
+        background: linear-gradient(120deg, var(--tok-gold), #ff8a5c);
+        box-shadow: 0 8px 24px rgb(255, 138, 92, 0.35);
+    }
 
-@keyframes lm-toast-in {
-    from { transform: translateX(-50%) translateY(-10px); opacity: 0; }
-    to { transform: translateX(-50%) translateY(0); opacity: 1; }
-}
+    @keyframes lm-toast-in {
+        from { transform: translateX(-50%) translateY(-10px); opacity: 0; }
+        to { transform: translateX(-50%) translateY(0); opacity: 1; }
+    }
 
-/* ── 覆盖层 ── */
+    /* ── 覆盖层 ── */
 
-.lm-overlay {
-    background: rgb(7, 11, 34, 0.92);
-    text-align: center;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-}
+    .lm-overlay {
+        background: rgb(7, 11, 34, 0.92);
+        text-align: center;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
 
-.lm-overlay-dim { background: rgb(7, 11, 34, 0.72); }
+    .lm-overlay-dim { background: rgb(7, 11, 34, 0.72); }
 
-.lm-title { background-image: linear-gradient(120deg, #7dfad0, #5a7bff 55%, #a78bfa); }
+    .lm-title { background-image: linear-gradient(120deg, #7dfad0, #5a7bff 55%, #a78bfa); }
 
-.lm-hero {
-    font-size: 46px;
-    line-height: 1;
-    animation: lm-bob 2.1s ease-in-out infinite;
-    filter: drop-shadow(0 0 18px rgb(125, 250, 208, 0.35));
-}
+    .lm-hero {
+        font-size: 46px;
+        line-height: 1;
+        animation: lm-bob 2.1s ease-in-out infinite;
+        filter: drop-shadow(0 0 18px rgb(125, 250, 208, 0.35));
+    }
 
-@keyframes lm-bob {
-    0%, 100% { transform: translateY(0) rotate(-4deg); }
-    50% { transform: translateY(-8px) rotate(5deg); }
-}
+    @keyframes lm-bob {
+        0%, 100% { transform: translateY(0) rotate(-4deg); }
+        50% { transform: translateY(-8px) rotate(5deg); }
+    }
 
-.lm-mode-daily {
-    background: linear-gradient(120deg, var(--tok-success), var(--tok-cyan));
-    box-shadow: 0 8px 24px rgb(52, 211, 153, 0.35);
-}
+    .lm-mode-daily {
+        background: linear-gradient(120deg, var(--tok-success), var(--tok-cyan));
+        box-shadow: 0 8px 24px rgb(52, 211, 153, 0.35);
+    }
 
-.lm-daily-best { color: #9fe8d0; }
+    .lm-daily-best { color: #9fe8d0; }
 
-/* 选关：一章一行，章节色只染边框与编号（几何归 game-start-level-chip） */
-.lm-level-chip { --lm-chapter: #7dfad0; border-color: color-mix(in srgb, var(--lm-chapter) 38%, transparent); }
-.lm-level-chip .lm-chip-num { color: var(--lm-chapter); }
-.lm-level-chip[data-chapter="1"] { --lm-chapter: #b9a2ff; }
-.lm-level-chip[data-chapter="2"] { --lm-chapter: #ffb547; }
-.lm-level-chip[data-chapter="3"] { --lm-chapter: #ffd98a; }
-.lm-level-chip[data-chapter="4"] { --lm-chapter: #ff7eb6; }
+    /* 选关：一章一行，章节色只染边框与编号（几何归 game-start-level-chip） */
+    .lm-level-chip { --lm-chapter: #7dfad0; border-color: color-mix(in srgb, var(--lm-chapter) 38%, transparent); }
+    .lm-level-chip .lm-chip-num { color: var(--lm-chapter); }
+    .lm-level-chip[data-chapter="1"] { --lm-chapter: #b9a2ff; }
+    .lm-level-chip[data-chapter="2"] { --lm-chapter: #ffb547; }
+    .lm-level-chip[data-chapter="3"] { --lm-chapter: #ffd98a; }
+    .lm-level-chip[data-chapter="4"] { --lm-chapter: #ff7eb6; }
 
-/* 侧栏元件图例：色块模仿画布上的实物 */
-.lm-gloss { margin-top: 8px; }
-.lm-gloss-icon { border-radius: 2px; }
-.lm-gloss-crystal { background: #eafff6; box-shadow: 0 0 8px #7dfad0; transform: rotate(45deg) scale(0.8); }
-.lm-gloss-shadow { background: rgb(16, 8, 30); border: 2px solid #a078ff; transform: rotate(45deg) scale(0.8); }
-.lm-gloss-link { border-radius: 50%; background: transparent; border: 2px solid #ffb547; }
-.lm-gloss-split { height: 5px; background: rgb(255, 210, 120, 0.45); border-top: 1px solid #ffd98a; border-bottom: 1px solid #ffd98a; transform: rotate(-45deg); }
+    /* 侧栏元件图例：色块模仿画布上的实物 */
+    .lm-gloss { margin-top: 8px; }
+    .lm-gloss-icon { border-radius: 2px; }
+    .lm-gloss-crystal { background: #eafff6; box-shadow: 0 0 8px #7dfad0; transform: rotate(45deg) scale(0.8); }
+    .lm-gloss-shadow { background: rgb(16, 8, 30); border: 2px solid #a078ff; transform: rotate(45deg) scale(0.8); }
+    .lm-gloss-link { border-radius: 50%; background: transparent; border: 2px solid #ffb547; }
+    .lm-gloss-split { height: 5px; background: rgb(255, 210, 120, 0.45); border-top: 1px solid #ffd98a; border-bottom: 1px solid #ffd98a; transform: rotate(-45deg); }
 
-/* ── 过关卡片 ── */
+    /* ── 过关卡片 ── */
 
-.lm-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 9px;
-    background: rgb(13, 17, 42, 0.96);
-    border: 1px solid rgb(255, 255, 255, 0.12);
-    border-radius: 20px;
-    padding: 20px 22px;
-    box-shadow: 0 24px 70px rgb(0, 0, 0, 0.6);
-    animation: lm-card-in 0.26s ease-out;
-}
+    .lm-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 9px;
+        background: rgb(13, 17, 42, 0.96);
+        border: 1px solid rgb(255, 255, 255, 0.12);
+        border-radius: 20px;
+        padding: 20px 22px;
+        box-shadow: 0 24px 70px rgb(0, 0, 0, 0.6);
+        animation: lm-card-in 0.26s ease-out;
+    }
 
-@keyframes lm-card-in {
-    from { transform: scale(0.9) translateY(14px); opacity: 0; }
-    to { transform: scale(1) translateY(0); opacity: 1; }
-}
+    @keyframes lm-card-in {
+        from { transform: scale(0.9) translateY(14px); opacity: 0; }
+        to { transform: scale(1) translateY(0); opacity: 1; }
+    }
 
-.lm-overlay-title { font-size: 26px; font-weight: 800; }
+    .lm-overlay-title { font-size: 26px; font-weight: 800; }
 
-/* ── 排行榜 ── */
+    /* ── 排行榜 ── */
 
-.lm-lb {
-    background: rgb(255, 255, 255, 0.045);
-    border: 1px solid rgb(255, 255, 255, 0.1);
-}
+    .lm-lb {
+        background: rgb(255, 255, 255, 0.045);
+        border: 1px solid rgb(255, 255, 255, 0.1);
+    }
 
-.lm-lb-row.lm-lb-top1 { background: rgb(252, 211, 77, 0.14); }
-.lm-lb-row.lm-lb-top2 { background: rgb(203, 213, 225, 0.10); }
-.lm-lb-row.lm-lb-top3 { background: rgb(125, 250, 208, 0.12); }
+    .lm-lb-row.lm-lb-top1 { background: rgb(252, 211, 77, 0.14); }
+    .lm-lb-row.lm-lb-top2 { background: rgb(203, 213, 225, 0.10); }
+    .lm-lb-row.lm-lb-top3 { background: rgb(125, 250, 208, 0.12); }
 
-.lm-username {
-    background: rgb(255, 255, 255, 0.07);
-    border: 1px solid rgb(255, 255, 255, 0.14);
-}
+    .lm-username {
+        background: rgb(255, 255, 255, 0.07);
+        border: 1px solid rgb(255, 255, 255, 0.14);
+    }
 
-.lm-username:focus { border-color: rgb(125, 250, 208, 0.5); }
+    .lm-username:focus { border-color: rgb(125, 250, 208, 0.5); }
 
-/* ── 侧栏：每日记录行 ── */
+    /* ── 侧栏：每日记录行 ── */
 
-/* ── 响应式 ── */
+    /* ── 响应式 ── */
 
-@media (width <= 480px) {
-    .lm-hud-level { font-size: 12px; }
-    .lm-flip-value { font-size: 16px; }
+    @media (width <= 480px) {
+        .lm-hud-level { font-size: 12px; }
+        .lm-flip-value { font-size: 16px; }
 
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .lm-btn, .lm-icon-btn, .lm-mode, .lm-level-chip { transition: none; }
+    }
+
+    /* ── 统一骨架参数（默认值与公共骨架见 css/layout.css） ──
+       560×560 正方形逻辑场 → --frame-ratio: 1；
+       舞台宽由「可用高度 × 画幅比」推导，见 layout.css 桌面 media 注释 */
+    .lm-shell {
+        --frame-max-wide: 940px;
+        --frame-stage: 560px;
+        --frame-side: 300px;
+        --frame-side-gap: 14px;
+        --frame-ratio: 1;
+        --frame-stage-h: 960px;
+        --frame-shell-max: calc(var(--stage-w) + var(--frame-main-gap) + var(--frame-side) + 24px);
+        --frame-stage-cap: min(var(--stage-w), calc(100% - var(--frame-main-gap) - var(--frame-side)));
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     @layer accessibility {
         .lm-hero, .lm-toast, .lm-card { animation: none !important; }
     }
-    .lm-btn, .lm-icon-btn, .lm-mode, .lm-level-chip { transition: none; }
-}
-
-/* ── 统一骨架参数（默认值与公共骨架见 css/layout.css） ──
-   560×560 正方形逻辑场 → --frame-ratio: 1；
-   舞台宽由「可用高度 × 画幅比」推导，见 layout.css 桌面 media 注释 */
-.lm-shell {
-    --frame-max-wide: 940px;
-    --frame-stage: 560px;
-    --frame-side: 300px;
-    --frame-side-gap: 14px;
-    --frame-ratio: 1;
-    --frame-stage-h: 960px;
-    --frame-shell-max: calc(var(--stage-w) + var(--frame-main-gap) + var(--frame-side) + 24px);
-    --frame-stage-cap: min(var(--stage-w), calc(100% - var(--frame-main-gap) - var(--frame-side)));
 }

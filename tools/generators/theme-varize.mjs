@@ -50,7 +50,7 @@ function stripRegion(begin, end) {
     const bi = src.indexOf(begin);
     if (bi < 0) return;
     const ei = src.indexOf(end, bi) + end.length;
-    src = src.slice(0, bi) + src.slice(ei).replace(/^\n*/, '');
+    src = src.slice(0, bi).replace(/[ \t]+$/, '') + src.slice(ei).replace(/^\n*/, '');
 }
 stripRegion(BEGIN_DARK, END_DARK);
 stripRegion(BEGIN_LIGHT, END_LIGHT);
@@ -206,13 +206,16 @@ for (const [name, v] of existingDark) {
     light.set(name, existingLight.get(name) ?? lightValue(v, propFromName(name)));
 }
 
-const pad = '    ';
-const darkBlock = `${BEGIN_DARK}\n:root {\n${[...vars].map(([n, v]) => `${pad}${n}: ${v};`).join('\n')}\n}\n${END_DARK}\n`;
-const lightBlock = `${BEGIN_LIGHT}\n:root[data-theme="light"] {\n${[...light].map(([n, v]) => `${pad}${n}: ${v};`).join('\n')}\n}\n${END_LIGHT}\n`;
-
-// 区域插在文件头注释之后
+// 区域插在文件头注释之后；整页已包进 @layer pages 的文件插进层内（留在层外会变成未分层规则，压过共享契约）
 const headerEnd = out.startsWith('/*') ? out.indexOf('*/') + 2 : 0;
-const result = out.slice(0, headerEnd) + (headerEnd ? '\n\n' : '') + darkBlock + '\n' + lightBlock + '\n' + out.slice(headerEnd).replace(/^\n+/, '');
+const layerOpen = out.slice(headerEnd).match(/^\s*@layer pages \{\n/);
+const insertAt = headerEnd + (layerOpen ? layerOpen[0].length : 0);
+const base = layerOpen ? '    ' : '';
+// 只缩进自己生成的行；多行取值的续行原样保留，否则每跑一次就多缩进一层
+const block = (begin, selector, map, end) => `${base}${begin}\n${base}${selector} {\n${[...map].map(([n, v]) => `${base}    ${n}: ${v};`).join('\n')}\n${base}}\n${base}${end}\n`;
+const darkBlock = block(BEGIN_DARK, ':root', vars, END_DARK);
+const lightBlock = block(BEGIN_LIGHT, ':root[data-theme="light"]', light, END_LIGHT);
+const result = out.slice(0, insertAt) + (headerEnd && !layerOpen ? '\n\n' : '') + darkBlock + '\n' + lightBlock + '\n' + out.slice(insertAt).replace(/^\n+/, '');
 
 const newVars = [...vars.keys()].filter(n => !existingDark.has(n)).length;
 console.log(`${file}: 收编 ${replaced} 处声明，变量 ${vars.size} 个（新增 ${newVars}）${DRY ? '（--dry，未写盘）' : ''}`);

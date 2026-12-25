@@ -14,6 +14,7 @@ export function installMathRainStyle(key) {
     const style = document.createElement('style');
     style.dataset.mathRainStyle = key;
     if (Object.hasOwn(ELEMENT_IDS, key)) style.id = ELEMENT_IDS[key];
-    style.textContent = STYLE_SOURCES[key];
+    // Same layer as css/math-rain/*.css, so source order and specificity still decide between them.
+    style.textContent = `@layer pages {\n${STYLE_SOURCES[key]}\n}`;
     document.head.appendChild(style);
 }

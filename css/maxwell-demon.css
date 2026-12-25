@@ -4,435 +4,433 @@
    门 / 预算用萤光琥珀 --tok-gold
    ───────────────────────────────────────────── */
 
-/* theme:begin vars — 由 tools/generators/theme-varize.mjs 生成：深色 = 原值；浅色在下一块，需人工校准 */
-:root {
-    --md-body-bg: radial-gradient(ellipse 62% 40% at 18% 8%, rgb(255, 138, 92, 0.10), transparent),
-        radial-gradient(ellipse 62% 40% at 84% 92%, rgb(111, 216, 255, 0.10), transparent),
-        linear-gradient(165deg, #05070f 0%, var(--tok-bg-2) 55%, #0d1330 100%);
-    --md-hud-level-text: #a8c4ff;
-    --game-cut-surface: rgb(0, 0, 0, 0.4);
-    --game-cut-stroke-color: rgb(168, 184, 255, 0.18);
-    --md-canvas-border: 1px solid rgb(168, 184, 255, 0.18);
-    --md-canvas-shadow: 0 18px 50px rgb(0, 0, 0, 0.6), 0 0 46px rgb(127, 168, 255, 0.1);
-    --md-action-btn-border: 1px solid rgb(255, 255, 255, 0.35);
-    --md-scan-btn-text: #050810;
-    --md-scan-btn-bg: radial-gradient(circle at 32% 30%, #b9e7ff, #6fd8ff 62%);
-    --md-scan-btn-shadow: 0 10px 26px rgb(0, 0, 0, 0.5), 0 0 24px rgb(111, 216, 255, 0.45);
-    --md-gate-btn-text: #2a1a05;
-    --md-gate-btn-bg: radial-gradient(circle at 32% 30%, #ffe6a8, var(--tok-gold) 62%);
-    --md-gate-btn-shadow: 0 10px 26px rgb(0, 0, 0, 0.5), 0 0 24px rgb(255, 211, 77, 0.45);
-    --md-scan-btn-active-shadow: 0 6px 18px rgb(0, 0, 0, 0.5), 0 0 34px rgb(111, 216, 255, 0.7);
-    --md-gate-btn-active-shadow: 0 6px 18px rgb(0, 0, 0, 0.5), 0 0 34px rgb(255, 211, 77, 0.7);
-    --md-toast-bg: linear-gradient(120deg, #ffe6a8, var(--tok-gold));
-    --md-toast-shadow: 0 8px 24px rgb(255, 211, 77, 0.35);
-    --md-overlay-bg: rgb(5, 7, 15, 0.92);
-    --md-overlay-dim-bg: rgb(5, 7, 15, 0.72);
-    --md-title-bg: linear-gradient(120deg, #7fa8ff, var(--tok-gold) 55%, #ff8a5c);
-    --md-mode-daily-bg: linear-gradient(120deg, #7fa8ff, #ff8a5c);
-    --md-mode-daily-shadow: 0 8px 24px rgb(127, 168, 255, 0.35);
-    --md-chip-is-done-bg: rgb(127, 168, 255, 0.12);
-    --md-chip-is-done-border: rgb(127, 168, 255, 0.38);
-    --md-daily-best-text: #a8c4ff;
-    --md-card-bg: rgb(9, 12, 26, 0.96);
-    --md-card-border: 1px solid rgb(255, 255, 255, 0.12);
-    --md-card-shadow: 0 24px 70px rgb(0, 0, 0, 0.6);
-    --game-over-glow-hue: rgb(255, 211, 77);
-    --md-lb-bg: rgb(255, 255, 255, 0.045);
-    --md-lb-border: 1px solid rgb(255, 255, 255, 0.1);
-    --md-lb-row-lb-top1-bg: rgb(252, 211, 77, 0.14);
-    --md-lb-row-lb-top2-bg: rgb(203, 213, 225, 0.10);
-    --md-lb-row-lb-top3-bg: rgb(111, 216, 255, 0.12);
-    --md-username-bg: rgb(255, 255, 255, 0.07);
-    --md-username-border: 1px solid rgb(255, 255, 255, 0.14);
-    --md-username-focus-border: rgb(127, 168, 255, 0.5);
-    --md-legend-fast-bg: #ff8a5c;
-    --md-legend-fast-shadow: 0 0 8px rgb(255, 138, 92, 0.55);
-    --md-legend-slow-bg: #6fd8ff;
-    --md-legend-slow-shadow: 0 0 8px rgb(111, 216, 255, 0.55);
-    --md-legend-blind-bg: #7d86ad;
-    --md-legend-gate-bg: #e3aa70;
-    --md-legend-band-bg: linear-gradient(90deg, #ff8a5c, var(--tok-gold) 50%, #6fd8ff);
-}
-/* theme:end vars */
-
-/* theme:begin light */
-:root[data-theme="light"] {
-    --md-body-bg: radial-gradient(ellipse 62% 40% at 18% 8%, rgb(255, 138, 92, 0.1), transparent),
-        radial-gradient(ellipse 62% 40% at 84% 92%, rgb(111, 216, 255, 0.1), transparent),
-        linear-gradient(165deg, #f8f9fb 0%, var(--tok-bg-2) 55%, #e9ebf3 100%);
-    --md-hud-level-text: #0f172a;
-    --game-cut-surface: rgb(15, 23, 42, 0.1);
-    --md-canvas-shadow: 0 18px 50px rgb(15, 23, 42, 0.2), 0 0 46px rgb(15, 23, 42, 0.04);
-    --md-action-btn-border: 1px solid rgb(15, 23, 42, 0.2);
-    --md-scan-btn-shadow: 0 10px 26px rgb(15, 23, 42, 0.175), 0 0 24px rgb(15, 23, 42, 0.158);
-    --md-gate-btn-shadow: 0 10px 26px rgb(15, 23, 42, 0.175), 0 0 24px rgb(15, 23, 42, 0.158);
-    --md-scan-btn-active-shadow: 0 6px 18px rgb(15, 23, 42, 0.175), 0 0 34px rgb(15, 23, 42, 0.2);
-    --md-gate-btn-active-shadow: 0 6px 18px rgb(15, 23, 42, 0.175), 0 0 34px rgb(15, 23, 42, 0.2);
-    --md-toast-shadow: 0 8px 24px rgb(15, 23, 42, 0.122);
-    --md-overlay-bg: rgb(255, 255, 255, 0.98);
-    --md-overlay-dim-bg: rgb(15, 23, 42, 0.32);
-    --md-mode-daily-shadow: 0 8px 24px rgb(15, 23, 42, 0.122);
-    --md-daily-best-text: #0f172a;
-    --md-card-bg: rgb(255, 255, 255, 0.98);
-    --md-card-border: 1px solid rgb(15, 23, 42, 0.132);
-    --md-card-shadow: 0 24px 70px rgb(15, 23, 42, 0.2);
-    --game-over-glow-hue: transparent;
-    --md-lb-bg: rgb(255, 255, 255, 0.685);
-    --md-lb-border: 1px solid rgb(15, 23, 42, 0.11);
-    --md-lb-row-lb-top2-bg: rgb(203, 213, 225, 0.1);
-    --md-username-bg: rgb(255, 255, 255, 0.76);
-    --md-username-border: 1px solid rgb(15, 23, 42, 0.154);
-    --md-legend-fast-shadow: 0 0 8px rgb(15, 23, 42, 0.193);
-    --md-legend-slow-shadow: 0 0 8px rgb(15, 23, 42, 0.193);
-}
-/* theme:end light */
-
-body {
-    background:
-        var(--md-body-bg);
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    color: var(--tok-text);
-
-    --tok-accent: #7fa8ff;
-    --tok-accent-2: #ff8a5c;
-}
-
-/* ── 顶栏 HUD ── */
-
-.md-hud-level {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: var(--md-hud-level-text);
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-}
-
-/* ── 舞台：Immersive Stage（docs/contracts/layout.md §7）──
-   顶栏以下整块视口归场景。容器是 560×640 的固定逻辑场（模型几何不随屏幕变），
-   runtime.js 的 fitScene() 把它等比放进 #md-field 并写入整数 CSS 尺寸；
-   两颗动作钮默认排在容器下方，.is-side（宽矮屏 / 横屏）时分列容器两侧。 */
-
-.md-scene {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    grid-template:
-        "field field" minmax(0, 1fr)
-        "scan  gate"  auto
-        / 1fr 1fr;
-    padding: 8px max(8px, env(safe-area-inset-right, 0px)) 14px max(8px, env(safe-area-inset-left, 0px));
-    gap: 10px 0;
-}
-
-.md-scene.is-side {
-    grid-template:
-        "scan field gate" minmax(0, 1fr)
-        / auto minmax(0, 1fr) auto;
-    gap: 0 12px;
-}
-
-.md-field {
-    grid-area: field;
-    min-width: 0;
-    min-height: 0;
-    display: flex;
-    /* 窄高屏宽度受限，多出的高度留在容器与动作钮之间：容器贴顶、钮沉到拇指区 */
-    align-items: flex-start;
-    justify-content: center;
-    overflow: hidden;
-}
-
-.md-scene.is-side .md-field { align-items: center; }
-
-/* 钮是网格项本身：外层行只负责一起显隐（visibility 会继承） */
-.md-action-row { display: contents; }
-
-/* 非 playing 态只隐身不收起：保留网格行高，菜单 ↔ 对局切换时容器尺寸不跳 */
-.md-action-row.is-hidden { visibility: hidden; }
-
-.md-scan-btn { grid-area: scan; justify-self: start; margin-left: 4px; }
-.md-gate-btn { grid-area: gate; justify-self: end; margin-right: 4px; }
-
-/* 两侧排列时钮落在拇指自然停放的下半段 */
-.md-scene.is-side .md-action-btn { align-self: end; margin-bottom: 18%; }
-
-#md-canvas {
-    display: block;
-    flex: none;
-    border-radius: 18px;
-    border: var(--md-canvas-border);
-    box-shadow: var(--md-canvas-shadow);
-    /* 主要输入是两颗动作钮；允许页面手势会让移动浏览器
-       在 pointer stream 归属明确前把它交给滚动容器。 */
-    touch-action: none;
-    cursor: pointer;
-}
-
-/* ── 两个动作钮：观测（左）/ 开门（右） ── */
-
-.md-action-btn {
-    position: relative;
-    /* 高屏多出的高度给拇指：钮随视口高度放大，矮屏不小于 64px */
-    width: clamp(64px, 8.5dvh, 84px);
-    height: clamp(64px, 8.5dvh, 84px);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: var(--md-action-btn-border);
-    cursor: pointer;
-    z-index: 15;
-    pointer-events: auto;
-    transition: opacity 0.25s, transform 0.1s, box-shadow 0.15s;
-}
-
-.md-scan-btn {
-    color: var(--md-scan-btn-text);
-    background: var(--md-scan-btn-bg);
-    box-shadow: var(--md-scan-btn-shadow);
-}
-
-.md-gate-btn {
-    color: var(--md-gate-btn-text);
-    background: var(--md-gate-btn-bg);
-    box-shadow: var(--md-gate-btn-shadow);
-}
-
-.md-action-btn:active {
-    transform: scale(0.9);
-}
-
-.md-scan-btn:active { box-shadow: var(--md-scan-btn-active-shadow); }
-.md-gate-btn:active { box-shadow: var(--md-gate-btn-active-shadow); }
-
-/* 预算不足：钮变灰（JS 加 .is-broke） */
-.md-action-btn.is-broke {
-    filter: grayscale(0.7);
-    opacity: 0.55;
-}
-
-/* 非 playing 态（菜单/结算）整体隐藏：z-index 15 > overlay 10，
-   不藏起来会浮在菜单关卡 chips 上把「1」挡住（移动端实测）。 */
-.md-action-btn.is-dimmed {
-    opacity: 0;
-    pointer-events: none;
-}
-
-/* ── 提示 ── */
-
-.md-toast {
-    top: 14px;
-    /* 开局提示是整句：用满舞台宽再换行（只靠 left:50% 时最宽半个舞台，挤成三行胶囊） */
-    width: max-content;
-    max-width: calc(100% - 32px);
-    text-align: center;
-    line-height: 1.45;
-    border-radius: 16px;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--tok-on-accent);
-    background: var(--md-toast-bg);
-    padding: 7px 18px;
-    box-shadow: var(--md-toast-shadow);
-    opacity: 0;
-    transition: opacity 0.2s;
-}
-
-.md-toast.is-on { opacity: 1; }
-
-/* ── 覆盖层 ── */
-
-.md-overlay {
-    background: var(--md-overlay-bg);
-    text-align: center;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-}
-
-.md-overlay-dim { background: var(--md-overlay-dim-bg); }
-
-.md-title { background-image: var(--md-title-bg); }
-
-.md-hero {
-    line-height: 1;
-    animation: md-bob 2.4s ease-in-out infinite;
-    filter: drop-shadow(0 0 18px rgb(127, 168, 255, 0.35));
-}
-
-@keyframes md-bob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-}
-
-.md-mode-daily {
-    background: var(--md-mode-daily-bg);
-    box-shadow: var(--md-mode-daily-shadow);
-}
-
-/* ⚠️ 类名必须与 src/games/maxwell-demon/runtime.js 的 renderLevelGrid() 一致：那里写的是
-   `'md-chip' + (is-done)`。类名错位会让整块容器规则静默失效，
-   芯片失去颜色来源 → 继承到开始覆盖层的黑色文字 → fg-audit「纯黑」。 */
-
-.md-chip.is-done {
-    background: var(--md-chip-is-done-bg);
-    border-color: var(--md-chip-is-done-border);
-}
-
-.md-chip-num { color: inherit; }
-
-.md-chip-stars { color: var(--tok-gold); }
-
-.md-daily-best { color: var(--md-daily-best-text); }
-
-/* ── 过关卡片 ── */
-
-.md-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 9px;
-    background: var(--md-card-bg);
-    border: var(--md-card-border);
-    border-radius: 20px;
-    padding: 20px 22px;
-    box-shadow: var(--md-card-shadow);
-    animation: md-card-in 0.26s ease-out;
-}
-
-@keyframes md-card-in {
-    from { transform: scale(0.9) translateY(14px); opacity: 0; }
-    to { transform: scale(1) translateY(0); opacity: 1; }
-}
-
-.md-card-title {
-    color: var(--tok-gold);
-}
-
-.md-overlay-title { font-size: 26px; font-weight: 800; }
-
-/* ── 排行榜 ── */
-
-.md-lb {
-    background: var(--md-lb-bg);
-    border: var(--md-lb-border);
-}
-
-.md-lb-row.md-lb-top1 { background: var(--md-lb-row-lb-top1-bg); }
-.md-lb-row.md-lb-top2 { background: var(--md-lb-row-lb-top2-bg); }
-.md-lb-row.md-lb-top3 { background: var(--md-lb-row-lb-top3-bg); }
-
-.md-username {
-    background: var(--md-username-bg);
-    border: var(--md-username-border);
-}
-
-.md-username:focus { border-color: var(--md-username-focus-border); }
-
-/* ── 开始界面：战绩行 + 原理与图例（原侧栏内容；沉浸布局没有侧栏） ── */
-
-.md-records {
-    margin: 0;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--md-hud-level-text);
-    font-variant-numeric: tabular-nums;
-}
-
-.md-learn {
-    width: min(100%, 380px);
-    margin: 0 auto;
-    text-align: left;
-    font-size: 13px;
-    line-height: 1.55;
-}
-
-.md-learn-summary {
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    font-weight: 700;
-    color: var(--md-hud-level-text);
-}
-
-.md-learn-text { margin: 0 0 8px; }
-
-/* 图例颜色必须与 src/games/maxwell-demon/runtime.js 渲染层的语义色一一对应：
-   快分子 --tok-hot / 慢分子 --tok-cold / 未观测灰 / 门 --tok-gold / 温差 = 光谱带 */
-.md-legend {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    gap: 6px;
-}
-
-.md-legend-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-}
-
-.md-legend-dot {
-    flex: none;
-    width: 10px;
-    height: 10px;
-    margin-top: 5px;
-    border-radius: 50%;
-}
-
-.md-legend-fast { background: var(--md-legend-fast-bg); box-shadow: var(--md-legend-fast-shadow); }
-.md-legend-slow { background: var(--md-legend-slow-bg); box-shadow: var(--md-legend-slow-shadow); }
-.md-legend-blind { background: var(--md-legend-blind-bg); }
-.md-legend-gate { background: var(--md-legend-gate-bg); box-shadow: none; }  /* = 画布门洞色 */
-
-/* 「温差」用光谱渐变条表示：不是单色语义，而是冷热两端之间的连续量 */
-.md-legend-band {
-    width: 12px;
-    height: 10px;
-    border-radius: 3px;
-    background: var(--md-legend-band-bg);
-}
-
-/* ── 响应式 ── */
-
-@media (width <= 480px) {
-    .md-hud-level { font-size: 12px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    @layer accessibility {
-        .md-hero, .md-card { animation: none !important; }
-    }
-    .md-toast { transition: none; }
-    .md-btn, .md-icon-btn, .md-mode, .md-chip, .md-action-btn { transition: none; }
-}
-
-/* ── 画布调色板（src/games/maxwell-demon/runtime.js 经 bindPalette 读取；docs/contracts/theme.md §2.4）──
-   深色 = 迁移前 JS 里的字面量，逐字不变；浅色在下方覆盖 */
-:root {
-    --md-cv-backdrop: #0b1721;
-    --md-cv-strata: rgb(126,160,163,0.08);
-    --md-cv-bar-track: rgb(255,255,255,0.06);
-    --md-cv-gap-hit: #ffd34d;
-    --md-cv-gap-text: #e8ecff;
-    --md-cv-budget-text: #c9d6ff;
-}
-
-:root[data-theme="light"] {
-    --md-cv-backdrop: #eef3f5;
-    --md-cv-strata: rgb(40,80,90,0.08);
-    --md-cv-bar-track: rgb(20,40,60,0.1);
-    --md-cv-gap-hit: #9a6200;
-    --md-cv-gap-text: #13222b;
-    --md-cv-budget-text: #2c4050;
-}
-
-/* 沉浸舞台整块 touch-action:none；每日结算带排行榜与用户名，手机矮屏上会超出舞台，
-   这两层自身是滚动容器，必须放行纵向手势才能用手指滚到底部按钮 */
 @layer pages {
+    /* theme:begin vars — 由 tools/generators/theme-varize.mjs 生成：深色 = 原值；浅色在下一块，需人工校准 */
+    :root {
+        --md-body-bg: radial-gradient(ellipse 62% 40% at 18% 8%, rgb(255, 138, 92, 0.10), transparent),
+            radial-gradient(ellipse 62% 40% at 84% 92%, rgb(111, 216, 255, 0.10), transparent),
+            linear-gradient(165deg, #05070f 0%, var(--tok-bg-2) 55%, #0d1330 100%);
+        --md-hud-level-text: #a8c4ff;
+        --game-cut-surface: rgb(0, 0, 0, 0.4);
+        --game-cut-stroke-color: rgb(168, 184, 255, 0.18);
+        --md-canvas-border: 1px solid rgb(168, 184, 255, 0.18);
+        --md-canvas-shadow: 0 18px 50px rgb(0, 0, 0, 0.6), 0 0 46px rgb(127, 168, 255, 0.1);
+        --md-action-btn-border: 1px solid rgb(255, 255, 255, 0.35);
+        --md-scan-btn-text: #050810;
+        --md-scan-btn-bg: radial-gradient(circle at 32% 30%, #b9e7ff, #6fd8ff 62%);
+        --md-scan-btn-shadow: 0 10px 26px rgb(0, 0, 0, 0.5), 0 0 24px rgb(111, 216, 255, 0.45);
+        --md-gate-btn-text: #2a1a05;
+        --md-gate-btn-bg: radial-gradient(circle at 32% 30%, #ffe6a8, var(--tok-gold) 62%);
+        --md-gate-btn-shadow: 0 10px 26px rgb(0, 0, 0, 0.5), 0 0 24px rgb(255, 211, 77, 0.45);
+        --md-scan-btn-active-shadow: 0 6px 18px rgb(0, 0, 0, 0.5), 0 0 34px rgb(111, 216, 255, 0.7);
+        --md-gate-btn-active-shadow: 0 6px 18px rgb(0, 0, 0, 0.5), 0 0 34px rgb(255, 211, 77, 0.7);
+        --md-toast-bg: linear-gradient(120deg, #ffe6a8, var(--tok-gold));
+        --md-toast-shadow: 0 8px 24px rgb(255, 211, 77, 0.35);
+        --md-overlay-bg: rgb(5, 7, 15, 0.92);
+        --md-overlay-dim-bg: rgb(5, 7, 15, 0.72);
+        --md-title-bg: linear-gradient(120deg, #7fa8ff, var(--tok-gold) 55%, #ff8a5c);
+        --md-mode-daily-bg: linear-gradient(120deg, #7fa8ff, #ff8a5c);
+        --md-mode-daily-shadow: 0 8px 24px rgb(127, 168, 255, 0.35);
+        --md-chip-is-done-bg: rgb(127, 168, 255, 0.12);
+        --md-chip-is-done-border: rgb(127, 168, 255, 0.38);
+        --md-daily-best-text: #a8c4ff;
+        --md-card-bg: rgb(9, 12, 26, 0.96);
+        --md-card-border: 1px solid rgb(255, 255, 255, 0.12);
+        --md-card-shadow: 0 24px 70px rgb(0, 0, 0, 0.6);
+        --game-over-glow-hue: rgb(255, 211, 77);
+        --md-lb-bg: rgb(255, 255, 255, 0.045);
+        --md-lb-border: 1px solid rgb(255, 255, 255, 0.1);
+        --md-lb-row-lb-top1-bg: rgb(252, 211, 77, 0.14);
+        --md-lb-row-lb-top2-bg: rgb(203, 213, 225, 0.10);
+        --md-lb-row-lb-top3-bg: rgb(111, 216, 255, 0.12);
+        --md-username-bg: rgb(255, 255, 255, 0.07);
+        --md-username-border: 1px solid rgb(255, 255, 255, 0.14);
+        --md-username-focus-border: rgb(127, 168, 255, 0.5);
+        --md-legend-fast-bg: #ff8a5c;
+        --md-legend-fast-shadow: 0 0 8px rgb(255, 138, 92, 0.55);
+        --md-legend-slow-bg: #6fd8ff;
+        --md-legend-slow-shadow: 0 0 8px rgb(111, 216, 255, 0.55);
+        --md-legend-blind-bg: #7d86ad;
+        --md-legend-gate-bg: #e3aa70;
+        --md-legend-band-bg: linear-gradient(90deg, #ff8a5c, var(--tok-gold) 50%, #6fd8ff);
+    }
+    /* theme:end vars */
+
+    /* theme:begin light */
+    :root[data-theme="light"] {
+        --md-body-bg: radial-gradient(ellipse 62% 40% at 18% 8%, rgb(255, 138, 92, 0.1), transparent),
+            radial-gradient(ellipse 62% 40% at 84% 92%, rgb(111, 216, 255, 0.1), transparent),
+            linear-gradient(165deg, #f8f9fb 0%, var(--tok-bg-2) 55%, #e9ebf3 100%);
+        --md-hud-level-text: #0f172a;
+        --game-cut-surface: rgb(15, 23, 42, 0.1);
+        --md-canvas-shadow: 0 18px 50px rgb(15, 23, 42, 0.2), 0 0 46px rgb(15, 23, 42, 0.04);
+        --md-action-btn-border: 1px solid rgb(15, 23, 42, 0.2);
+        --md-scan-btn-shadow: 0 10px 26px rgb(15, 23, 42, 0.175), 0 0 24px rgb(15, 23, 42, 0.158);
+        --md-gate-btn-shadow: 0 10px 26px rgb(15, 23, 42, 0.175), 0 0 24px rgb(15, 23, 42, 0.158);
+        --md-scan-btn-active-shadow: 0 6px 18px rgb(15, 23, 42, 0.175), 0 0 34px rgb(15, 23, 42, 0.2);
+        --md-gate-btn-active-shadow: 0 6px 18px rgb(15, 23, 42, 0.175), 0 0 34px rgb(15, 23, 42, 0.2);
+        --md-toast-shadow: 0 8px 24px rgb(15, 23, 42, 0.122);
+        --md-overlay-bg: rgb(255, 255, 255, 0.98);
+        --md-overlay-dim-bg: rgb(15, 23, 42, 0.32);
+        --md-mode-daily-shadow: 0 8px 24px rgb(15, 23, 42, 0.122);
+        --md-daily-best-text: #0f172a;
+        --md-card-bg: rgb(255, 255, 255, 0.98);
+        --md-card-border: 1px solid rgb(15, 23, 42, 0.132);
+        --md-card-shadow: 0 24px 70px rgb(15, 23, 42, 0.2);
+        --game-over-glow-hue: transparent;
+        --md-lb-bg: rgb(255, 255, 255, 0.685);
+        --md-lb-border: 1px solid rgb(15, 23, 42, 0.11);
+        --md-lb-row-lb-top2-bg: rgb(203, 213, 225, 0.1);
+        --md-username-bg: rgb(255, 255, 255, 0.76);
+        --md-username-border: 1px solid rgb(15, 23, 42, 0.154);
+        --md-legend-fast-shadow: 0 0 8px rgb(15, 23, 42, 0.193);
+        --md-legend-slow-shadow: 0 0 8px rgb(15, 23, 42, 0.193);
+    }
+    /* theme:end light */
+
+    body {
+        background:
+            var(--md-body-bg);
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        color: var(--tok-text);
+
+        --tok-accent: #7fa8ff;
+        --tok-accent-2: #ff8a5c;
+    }
+
+    /* ── 顶栏 HUD ── */
+
+    .md-hud-level {
+        font-size: 13.5px;
+        font-weight: 800;
+        color: var(--md-hud-level-text);
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* ── 舞台：Immersive Stage（docs/contracts/layout.md §7）──
+       顶栏以下整块视口归场景。容器是 560×640 的固定逻辑场（模型几何不随屏幕变），
+       runtime.js 的 fitScene() 把它等比放进 #md-field 并写入整数 CSS 尺寸；
+       两颗动作钮默认排在容器下方，.is-side（宽矮屏 / 横屏）时分列容器两侧。 */
+
+    .md-scene {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template:
+            "field field" minmax(0, 1fr)
+            "scan  gate"  auto
+            / 1fr 1fr;
+        padding: 8px max(8px, env(safe-area-inset-right, 0px)) 14px max(8px, env(safe-area-inset-left, 0px));
+        gap: 10px 0;
+    }
+
+    .md-scene.is-side {
+        grid-template:
+            "scan field gate" minmax(0, 1fr)
+            / auto minmax(0, 1fr) auto;
+        gap: 0 12px;
+    }
+
+    .md-field {
+        grid-area: field;
+        min-width: 0;
+        min-height: 0;
+        display: flex;
+        /* 窄高屏宽度受限，多出的高度留在容器与动作钮之间：容器贴顶、钮沉到拇指区 */
+        align-items: flex-start;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .md-scene.is-side .md-field { align-items: center; }
+
+    /* 钮是网格项本身：外层行只负责一起显隐（visibility 会继承） */
+    .md-action-row { display: contents; }
+
+    /* 非 playing 态只隐身不收起：保留网格行高，菜单 ↔ 对局切换时容器尺寸不跳 */
+    .md-action-row.is-hidden { visibility: hidden; }
+
+    .md-scan-btn { grid-area: scan; justify-self: start; margin-left: 4px; }
+    .md-gate-btn { grid-area: gate; justify-self: end; margin-right: 4px; }
+
+    /* 两侧排列时钮落在拇指自然停放的下半段 */
+    .md-scene.is-side .md-action-btn { align-self: end; margin-bottom: 18%; }
+
+    #md-canvas {
+        display: block;
+        flex: none;
+        border-radius: 18px;
+        border: var(--md-canvas-border);
+        box-shadow: var(--md-canvas-shadow);
+        /* 主要输入是两颗动作钮；允许页面手势会让移动浏览器
+           在 pointer stream 归属明确前把它交给滚动容器。 */
+        touch-action: none;
+        cursor: pointer;
+    }
+
+    /* ── 两个动作钮：观测（左）/ 开门（右） ── */
+
+    .md-action-btn {
+        position: relative;
+        /* 高屏多出的高度给拇指：钮随视口高度放大，矮屏不小于 64px */
+        width: clamp(64px, 8.5dvh, 84px);
+        height: clamp(64px, 8.5dvh, 84px);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: var(--md-action-btn-border);
+        cursor: pointer;
+        z-index: 15;
+        pointer-events: auto;
+        transition: opacity 0.25s, transform 0.1s, box-shadow 0.15s;
+    }
+
+    .md-scan-btn {
+        color: var(--md-scan-btn-text);
+        background: var(--md-scan-btn-bg);
+        box-shadow: var(--md-scan-btn-shadow);
+    }
+
+    .md-gate-btn {
+        color: var(--md-gate-btn-text);
+        background: var(--md-gate-btn-bg);
+        box-shadow: var(--md-gate-btn-shadow);
+    }
+
+    .md-action-btn:active {
+        transform: scale(0.9);
+    }
+
+    .md-scan-btn:active { box-shadow: var(--md-scan-btn-active-shadow); }
+    .md-gate-btn:active { box-shadow: var(--md-gate-btn-active-shadow); }
+
+    /* 预算不足：钮变灰（JS 加 .is-broke） */
+    .md-action-btn.is-broke {
+        filter: grayscale(0.7);
+        opacity: 0.55;
+    }
+
+    /* 非 playing 态（菜单/结算）整体隐藏：z-index 15 > overlay 10，
+       不藏起来会浮在菜单关卡 chips 上把「1」挡住（移动端实测）。 */
+    .md-action-btn.is-dimmed {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    /* ── 提示 ── */
+
+    .md-toast {
+        top: 14px;
+        /* 开局提示是整句：用满舞台宽再换行（只靠 left:50% 时最宽半个舞台，挤成三行胶囊） */
+        width: max-content;
+        max-width: calc(100% - 32px);
+        text-align: center;
+        line-height: 1.45;
+        border-radius: 16px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--tok-on-accent);
+        background: var(--md-toast-bg);
+        padding: 7px 18px;
+        box-shadow: var(--md-toast-shadow);
+        opacity: 0;
+        transition: opacity 0.2s;
+    }
+
+    .md-toast.is-on { opacity: 1; }
+
+    /* ── 覆盖层 ── */
+
+    .md-overlay {
+        background: var(--md-overlay-bg);
+        text-align: center;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+
+    .md-overlay-dim { background: var(--md-overlay-dim-bg); }
+
+    .md-title { background-image: var(--md-title-bg); }
+
+    .md-hero {
+        line-height: 1;
+        animation: md-bob 2.4s ease-in-out infinite;
+        filter: drop-shadow(0 0 18px rgb(127, 168, 255, 0.35));
+    }
+
+    @keyframes md-bob {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
+
+    .md-mode-daily {
+        background: var(--md-mode-daily-bg);
+        box-shadow: var(--md-mode-daily-shadow);
+    }
+
+    /* ⚠️ 类名必须与 src/games/maxwell-demon/runtime.js 的 renderLevelGrid() 一致：那里写的是
+       `'md-chip' + (is-done)`。类名错位会让整块容器规则静默失效，
+       芯片失去颜色来源 → 继承到开始覆盖层的黑色文字 → fg-audit「纯黑」。 */
+
+    .md-chip.is-done {
+        background: var(--md-chip-is-done-bg);
+        border-color: var(--md-chip-is-done-border);
+    }
+
+    .md-chip-num { color: inherit; }
+
+    .md-chip-stars { color: var(--tok-gold); }
+
+    .md-daily-best { color: var(--md-daily-best-text); }
+
+    /* ── 过关卡片 ── */
+
+    .md-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 9px;
+        background: var(--md-card-bg);
+        border: var(--md-card-border);
+        border-radius: 20px;
+        padding: 20px 22px;
+        box-shadow: var(--md-card-shadow);
+        animation: md-card-in 0.26s ease-out;
+    }
+
+    @keyframes md-card-in {
+        from { transform: scale(0.9) translateY(14px); opacity: 0; }
+        to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .md-card-title {
+        color: var(--tok-gold);
+    }
+
+    .md-overlay-title { font-size: 26px; font-weight: 800; }
+
+    /* ── 排行榜 ── */
+
+    .md-lb {
+        background: var(--md-lb-bg);
+        border: var(--md-lb-border);
+    }
+
+    .md-lb-row.md-lb-top1 { background: var(--md-lb-row-lb-top1-bg); }
+    .md-lb-row.md-lb-top2 { background: var(--md-lb-row-lb-top2-bg); }
+    .md-lb-row.md-lb-top3 { background: var(--md-lb-row-lb-top3-bg); }
+
+    .md-username {
+        background: var(--md-username-bg);
+        border: var(--md-username-border);
+    }
+
+    .md-username:focus { border-color: var(--md-username-focus-border); }
+
+    /* ── 开始界面：战绩行 + 原理与图例（原侧栏内容；沉浸布局没有侧栏） ── */
+
+    .md-records {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--md-hud-level-text);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .md-learn {
+        width: min(100%, 380px);
+        margin: 0 auto;
+        text-align: left;
+        font-size: 13px;
+        line-height: 1.55;
+    }
+
+    .md-learn-summary {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-weight: 700;
+        color: var(--md-hud-level-text);
+    }
+
+    .md-learn-text { margin: 0 0 8px; }
+
+    /* 图例颜色必须与 src/games/maxwell-demon/runtime.js 渲染层的语义色一一对应：
+       快分子 --tok-hot / 慢分子 --tok-cold / 未观测灰 / 门 --tok-gold / 温差 = 光谱带 */
+    .md-legend {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 6px;
+    }
+
+    .md-legend-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .md-legend-dot {
+        flex: none;
+        width: 10px;
+        height: 10px;
+        margin-top: 5px;
+        border-radius: 50%;
+    }
+
+    .md-legend-fast { background: var(--md-legend-fast-bg); box-shadow: var(--md-legend-fast-shadow); }
+    .md-legend-slow { background: var(--md-legend-slow-bg); box-shadow: var(--md-legend-slow-shadow); }
+    .md-legend-blind { background: var(--md-legend-blind-bg); }
+    .md-legend-gate { background: var(--md-legend-gate-bg); box-shadow: none; } /* = 画布门洞色 */
+
+    /* 「温差」用光谱渐变条表示：不是单色语义，而是冷热两端之间的连续量 */
+    .md-legend-band {
+        width: 12px;
+        height: 10px;
+        border-radius: 3px;
+        background: var(--md-legend-band-bg);
+    }
+
+    /* ── 响应式 ── */
+
+    @media (width <= 480px) {
+        .md-hud-level { font-size: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .md-toast { transition: none; }
+        .md-btn, .md-icon-btn, .md-mode, .md-chip, .md-action-btn { transition: none; }
+    }
+
+    /* ── 画布调色板（src/games/maxwell-demon/runtime.js 经 bindPalette 读取；docs/contracts/theme.md §2.4）──
+       深色 = 迁移前 JS 里的字面量，逐字不变；浅色在下方覆盖 */
+    :root {
+        --md-cv-backdrop: #0b1721;
+        --md-cv-strata: rgb(126,160,163,0.08);
+        --md-cv-bar-track: rgb(255,255,255,0.06);
+        --md-cv-gap-hit: #ffd34d;
+        --md-cv-gap-text: #e8ecff;
+        --md-cv-budget-text: #c9d6ff;
+    }
+
+    :root[data-theme="light"] {
+        --md-cv-backdrop: #eef3f5;
+        --md-cv-strata: rgb(40,80,90,0.08);
+        --md-cv-bar-track: rgb(20,40,60,0.1);
+        --md-cv-gap-hit: #9a6200;
+        --md-cv-gap-text: #13222b;
+        --md-cv-budget-text: #2c4050;
+    }
+
+    /* 沉浸舞台整块 touch-action:none；每日结算带排行榜与用户名，手机矮屏上会超出舞台，
+       这两层自身是滚动容器，必须放行纵向手势才能用手指滚到底部按钮 */
+
     .md-overlay:not(.game-overlay--menu) {
         overflow-y: auto;
         overscroll-behavior: contain;
@@ -440,12 +438,18 @@ body {
     }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    @layer accessibility {
+        .md-hero, .md-card { animation: none !important; }
+    }
+}
+
 /* 局内状态归舞台：本页对 stage-status.css 共享骨架的补充（docs/contracts/chrome.md §1.1）。
-   必须留在 @layer contracts：要压过本页未分层的声明，且让位给后加载的 mobile-fit.css。 */
+   必须留在 @layer contracts：要压过本页 @layer pages 的声明，且让位给后加载的 mobile-fit.css。 */
 @layer contracts {
     /* 麦克斯韦妖是沉浸式舞台：高度 = 视口 − 顶栏，场景 .md-scene 绝对铺满舞台。
        状态行改为绝对定位贴舞台顶边，场景从它下面开始；runtime.js 的 fitScene()
-       按 #md-field 的实测尺寸等比放容器，自动让出这一行。inset 是页面的 unlayered 声明，所以用 !important。 */
+       按 #md-field 的实测尺寸等比放容器，自动让出这一行。inset 写在本页 @layer pages。 */
     .md-stage > .game-stage-status {
         position: absolute;
         top: 8px;

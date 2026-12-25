@@ -2,391 +2,393 @@
    Planet Merge 星球合成 — deep-space theme
    ───────────────────────────────────────────── */
 
-html, body {
-    height: 100%;
-}
+@layer pages {
+    html, body {
+        height: 100%;
+    }
 
-body {
-    background:
-        radial-gradient(ellipse 80% 50% at 70% -10%, rgb(99, 102, 241, 0.18), transparent),
-        radial-gradient(ellipse 60% 40% at 15% 110%, rgb(52, 211, 153, 0.10), transparent),
-        linear-gradient(160deg, var(--tok-bg) 0%, var(--tok-bg-2) 55%, #120e2b 100%);
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    color: var(--tok-text);
-}
+    body {
+        background:
+            radial-gradient(ellipse 80% 50% at 70% -10%, rgb(99, 102, 241, 0.18), transparent),
+            radial-gradient(ellipse 60% 40% at 15% 110%, rgb(52, 211, 153, 0.10), transparent),
+            linear-gradient(160deg, var(--tok-bg) 0%, var(--tok-bg-2) 55%, #120e2b 100%);
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        color: var(--tok-text);
+    }
 
-/* ── 顶栏 HUD ── */
+    /* ── 顶栏 HUD ── */
 
-/* 中槽对齐参考页（lumen 模式）：单行并排 —— 左侧小文本（Best · 模式），
-   右侧数值胶囊（SCORE 标签 + 分值）；order 只是视觉调序，DOM/i18n 不动。
-   窄屏放不下时整体折行（wrap），不硬裁。 */
-.pm-scores {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 4px 10px;
-}
+    /* 中槽对齐参考页（lumen 模式）：单行并排 —— 左侧小文本（Best · 模式），
+       右侧数值胶囊（SCORE 标签 + 分值）；order 只是视觉调序，DOM/i18n 不动。
+       窄屏放不下时整体折行（wrap），不硬裁。 */
+    .pm-scores {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 4px 10px;
+    }
 
-.pm-score-main {
-    display: flex;
-    align-items: baseline;
-    justify-content: center;
-    gap: 8px;
-    background: rgb(0, 0, 0, 0.35);
-    border: 1px solid rgb(255, 255, 255, 0.09);
-    border-radius: 11px;
-    padding: 5px 12px;
-}
+    .pm-score-main {
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 8px;
+        background: rgb(0, 0, 0, 0.35);
+        border: 1px solid rgb(255, 255, 255, 0.09);
+        border-radius: 11px;
+        padding: 5px 12px;
+    }
 
-.pm-score-label {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #8fa0d8;
-}
+    .pm-score-label {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #8fa0d8;
+    }
 
-.pm-score-value {
-    font-size: 20px;
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    line-height: 1;
-    text-shadow: 0 0 18px rgb(148, 163, 255, 0.45);
-}
+    .pm-score-value {
+        font-size: 20px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+        text-shadow: 0 0 18px rgb(148, 163, 255, 0.45);
+    }
 
-.pm-score-sub {
-    order: -1;
-    margin: 0;
-    font-size: 12.5px;
-    color: #aab6e6;
-    font-variant-numeric: tabular-nums;
-}
+    .pm-score-sub {
+        order: -1;
+        margin: 0;
+        font-size: 12.5px;
+        color: #aab6e6;
+        font-variant-numeric: tabular-nums;
+    }
 
-/* ── 游戏区 ── */
+    /* ── 游戏区 ── */
 
-#pm-canvas {
-    display: block;
-    width: 100%;
-    border-radius: 18px;
-    border: 1px solid rgb(148, 163, 255, 0.16);
-    box-shadow: 0 18px 50px rgb(0, 0, 0, 0.45), 0 0 40px rgb(99, 102, 241, 0.12);
-    touch-action: none;
-    cursor: pointer;
-}
+    #pm-canvas {
+        display: block;
+        width: 100%;
+        border-radius: 18px;
+        border: 1px solid rgb(148, 163, 255, 0.16);
+        box-shadow: 0 18px 50px rgb(0, 0, 0, 0.45), 0 0 40px rgb(99, 102, 241, 0.12);
+        touch-action: none;
+        cursor: pointer;
+    }
 
-.pm-next-box {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    background: rgb(10, 14, 36, 0.72);
-    border: 1px solid rgb(255, 255, 255, 0.12);
-    border-radius: 12px;
-    padding: 6px 12px;
-    pointer-events: none;
-    backdrop-filter: blur(6px);
-}
+    .pm-next-box {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        background: rgb(10, 14, 36, 0.72);
+        border: 1px solid rgb(255, 255, 255, 0.12);
+        border-radius: 12px;
+        padding: 6px 12px;
+        pointer-events: none;
+        backdrop-filter: blur(6px);
+    }
 
-.pm-next-label {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #8fa0d8;
-}
+    .pm-next-label {
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #8fa0d8;
+    }
 
-.pm-next-emoji {
-    font-size: 24px;
-    line-height: 1.1;
-}
+    .pm-next-emoji {
+        font-size: 24px;
+        line-height: 1.1;
+    }
 
-/* ── 覆盖层通用 ── */
+    /* ── 覆盖层通用 ── */
 
-.pm-overlay {
-    background: rgb(8, 10, 26, 0.88);
-    text-align: center;
-}
+    .pm-overlay {
+        background: rgb(8, 10, 26, 0.88);
+        text-align: center;
+    }
 
-.pm-overlay.hidden { display: none; }
+    .pm-overlay.hidden { display: none; }
 
-.pm-title {
-    font-size: 38px;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    background: linear-gradient(120deg, #a5b4fc, #f0abfc 55%, #fcd34d);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    text-shadow: none;
-}
+    .pm-title {
+        font-size: 38px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        background: linear-gradient(120deg, #a5b4fc, #f0abfc 55%, #fcd34d);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: none;
+    }
 
-.pm-subtitle {
-    font-size: 14px;
-    color: #8fa0d8;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    margin-top: -6px;
-}
+    .pm-subtitle {
+        font-size: 14px;
+        color: #8fa0d8;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin-top: -6px;
+    }
 
-.pm-chain {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin: 4px 0;
-}
+    .pm-chain {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin: 4px 0;
+    }
 
-.pm-chain-item { font-size: 22px; line-height: 1.2; }
+    .pm-chain-item { font-size: 22px; line-height: 1.2; }
 
-.pm-chain-arrow {
-    font-size: 12px;
-    color: #5b689f;
-    margin: 0 1px;
-}
+    .pm-chain-arrow {
+        font-size: 12px;
+        color: #5b689f;
+        margin: 0 1px;
+    }
 
-/* ── 皮肤选择器 ── */
+    /* ── 皮肤选择器 ── */
 
-.pm-skin-row {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    justify-content: center;
-}
+    .pm-skin-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
 
-.pm-skin-btn {
-    font-family: inherit;
-    font-size: 12.5px;
-    font-weight: 700;
-    color: #aab6e6;
-    background: rgb(255, 255, 255, 0.05);
-    border: 1px solid rgb(255, 255, 255, 0.12);
-    border-radius: 99px;
-    padding: 6px 14px;
-    cursor: pointer;
-    transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
-}
+    .pm-skin-btn {
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #aab6e6;
+        background: rgb(255, 255, 255, 0.05);
+        border: 1px solid rgb(255, 255, 255, 0.12);
+        border-radius: 99px;
+        padding: 6px 14px;
+        cursor: pointer;
+        transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
+    }
 
-.pm-skin-btn:hover { background: rgb(255, 255, 255, 0.11); color: #fff; }
-.pm-skin-btn:active { transform: scale(0.95); }
+    .pm-skin-btn:hover { background: rgb(255, 255, 255, 0.11); color: #fff; }
+    .pm-skin-btn:active { transform: scale(0.95); }
 
-.pm-skin-btn.selected {
-    color: #fff;
-    background: rgb(99, 102, 241, 0.4);
-    border-color: rgb(148, 163, 255, 0.6);
-}
+    .pm-skin-btn.selected {
+        color: #fff;
+        background: rgb(99, 102, 241, 0.4);
+        border-color: rgb(148, 163, 255, 0.6);
+    }
 
-.pm-howto {
-    font-size: 13.5px;
-    line-height: 1.65;
-    color: #aab6e6;
-    max-width: 320px;
-}
+    .pm-howto {
+        font-size: 13.5px;
+        line-height: 1.65;
+        color: #aab6e6;
+        max-width: 320px;
+    }
 
-.pm-btn-col {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    width: 100%;
-    max-width: 280px;
-}
+    .pm-btn-col {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        max-width: 280px;
+    }
 
-.pm-btn-daily {
-    background: linear-gradient(120deg, #0ea5e9, #6366f1);
-    border: none;
-    box-shadow: 0 8px 24px rgb(14, 165, 233, 0.35);
-}
+    .pm-btn-daily {
+        background: linear-gradient(120deg, #0ea5e9, #6366f1);
+        border: none;
+        box-shadow: 0 8px 24px rgb(14, 165, 233, 0.35);
+    }
 
-.pm-daily-note {
-    font-size: 12px;
-    color: var(--tok-text-faint);
-}
+    .pm-daily-note {
+        font-size: 12px;
+        color: var(--tok-text-faint);
+    }
 
-.pm-stat-line {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--tok-text);
-    font-variant-numeric: tabular-nums;
-}
-
-.pm-stat-line.pm-daily-best { color: #93c5fd; font-size: 13.5px; }
-
-/* ── 暂停 ── */
-
-.pm-overlay-title {
-    font-size: 30px;
-    font-weight: 800;
-}
-
-/* ── 结算 ── */
-
-.pm-newbest {
-    min-height: 24px;
-    font-size: 17px;
-    font-weight: 800;
-    color: #fcd34d;
-    text-shadow: 0 0 16px rgb(252, 211, 77, 0.6);
-}
-
-.pm-newbest.show { animation: pm-pop 0.5s ease-out; }
-
-@keyframes pm-pop {
-    0% { transform: scale(0.4); opacity: 0; }
-    70% { transform: scale(1.15); }
-    100% { transform: scale(1); opacity: 1; }
-}
-
-.pm-over-score {
-    font-size: 56px;
-    font-weight: 800;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-    text-shadow: 0 0 30px rgb(148, 163, 255, 0.55);
-}
-
-.pm-over-best {
-    font-size: 15px;
-    color: #8fa0d8;
-    font-variant-numeric: tabular-nums;
-}
-
-.pm-over-stats {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: 14px;
-    color: var(--tok-text-soft);
-}
-
-.pm-lb {
-    background: rgb(255, 255, 255, 0.045);
-    border: 1px solid rgb(255, 255, 255, 0.1);
-}
-
-.pm-lb-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.pm-lb-tabs { display: flex; gap: 6px; }
-
-.pm-lb-tab {
-    font-family: inherit;
-    font-size: 11.5px;
-    font-weight: 600;
-    color: #8fa0d8;
-    background: transparent;
-    border: 1px solid rgb(255, 255, 255, 0.14);
-    border-radius: 99px;
-    padding: 3px 10px;
-    cursor: pointer;
-}
-
-.pm-lb-tab.active {
-    color: #fff;
-    background: rgb(99, 102, 241, 0.45);
-    border-color: transparent;
-}
-
-.pm-lb-row.pm-lb-top1 { background: rgb(252, 211, 77, 0.14); }
-.pm-lb-row.pm-lb-top2 { background: rgb(203, 213, 225, 0.10); }
-.pm-lb-row.pm-lb-top3 { background: rgb(205, 127, 50, 0.12); }
-
-.pm-lb-rank {
-    color: #8fa0d8;
-}
-
-.pm-lb-empty {
-    color: var(--tok-text-faint);
-}
-
-.pm-lb-status {
-    color: var(--tok-text-faint);
-}
-
-.pm-username-label {
-    color: #8fa0d8;
-}
-
-.pm-username {
-    background: rgb(255, 255, 255, 0.07);
-    border: 1px solid rgb(255, 255, 255, 0.14);
-}
-
-.pm-username:focus { border-color: rgb(148, 163, 255, 0.5); }
-
-/* ── 响应式 ── */
-
-@media (height <= 760px) {
-    .pm-shell { padding-top: 6px; }
-}
-
-@media (width <= 480px) {
-    .pm-title { font-size: 31px; }
-    .pm-over-score { font-size: 46px; }
-    .pm-howto { font-size: 12.5px; }
-}
-
-/* 减少动态效果偏好：关掉结算弹窗弹跳动画 */
-@media (prefers-reduced-motion: reduce) {
-    .pm-newbest.show { animation: none; }
-    .pm-btn, .pm-icon-btn { transition: none; }
-}
-
-/* 覆盖层滚动条隐藏（滚轮/触摸仍可滚动） */
-
-/* ── 桌面大屏（≥1024px）：舞台 + 信息侧栏 ── */
-
-@media (width >= 1024px) {
-    .pm-side-row b {
+    .pm-stat-line {
+        font-size: 15px;
+        font-weight: 600;
         color: var(--tok-text);
         font-variant-numeric: tabular-nums;
     }
-}
 
-/* Touch hit-area expansion: keep visual size, guarantee >=44px tap target */
+    .pm-stat-line.pm-daily-best { color: #93c5fd; font-size: 13.5px; }
 
-/* Toast 提示（榜单提交失败等） */
-.pm-toast {
-    bottom: 32px;
-    max-width: min(90vw, 360px);
-    padding: 10px 18px;
-    background: rgb(15, 23, 42, 0.92);
-    color: #e2e8f0;
-    font-size: 14px;
-    text-align: center;
-    opacity: 0;
-    transition: opacity 0.25s, transform 0.25s;
-}
+    /* ── 暂停 ── */
 
-.pm-toast.show {
-    opacity: 1;
-    transform: translate(-50%, 0);
-}
+    .pm-overlay-title {
+        font-size: 30px;
+        font-weight: 800;
+    }
 
-/* ── 统一骨架参数（默认值与公共骨架见 css/layout.css） ── */
-.pm-shell {
-    --frame-max-wide: 940px;
-    --frame-stage: 440px;
-    --frame-side: 300px;
-    --frame-side-gap: 14px;
-    /* 桌面纵向预算（2026-09-19）：420×640 逻辑场 → 0.65625 画幅 */
-    --frame-ratio: 0.65625;
-    --frame-stage-h: 960px;
-    --frame-shell-max: calc(var(--stage-w) + var(--frame-main-gap) + var(--frame-side) + 24px);
-    --frame-stage-cap: min(var(--stage-w), calc(100% - var(--frame-main-gap) - var(--frame-side)));
+    /* ── 结算 ── */
+
+    .pm-newbest {
+        min-height: 24px;
+        font-size: 17px;
+        font-weight: 800;
+        color: #fcd34d;
+        text-shadow: 0 0 16px rgb(252, 211, 77, 0.6);
+    }
+
+    .pm-newbest.show { animation: pm-pop 0.5s ease-out; }
+
+    @keyframes pm-pop {
+        0% { transform: scale(0.4); opacity: 0; }
+        70% { transform: scale(1.15); }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    .pm-over-score {
+        font-size: 56px;
+        font-weight: 800;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+        text-shadow: 0 0 30px rgb(148, 163, 255, 0.55);
+    }
+
+    .pm-over-best {
+        font-size: 15px;
+        color: #8fa0d8;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .pm-over-stats {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 14px;
+        color: var(--tok-text-soft);
+    }
+
+    .pm-lb {
+        background: rgb(255, 255, 255, 0.045);
+        border: 1px solid rgb(255, 255, 255, 0.1);
+    }
+
+    .pm-lb-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .pm-lb-tabs { display: flex; gap: 6px; }
+
+    .pm-lb-tab {
+        font-family: inherit;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #8fa0d8;
+        background: transparent;
+        border: 1px solid rgb(255, 255, 255, 0.14);
+        border-radius: 99px;
+        padding: 3px 10px;
+        cursor: pointer;
+    }
+
+    .pm-lb-tab.active {
+        color: #fff;
+        background: rgb(99, 102, 241, 0.45);
+        border-color: transparent;
+    }
+
+    .pm-lb-row.pm-lb-top1 { background: rgb(252, 211, 77, 0.14); }
+    .pm-lb-row.pm-lb-top2 { background: rgb(203, 213, 225, 0.10); }
+    .pm-lb-row.pm-lb-top3 { background: rgb(205, 127, 50, 0.12); }
+
+    .pm-lb-rank {
+        color: #8fa0d8;
+    }
+
+    .pm-lb-empty {
+        color: var(--tok-text-faint);
+    }
+
+    .pm-lb-status {
+        color: var(--tok-text-faint);
+    }
+
+    .pm-username-label {
+        color: #8fa0d8;
+    }
+
+    .pm-username {
+        background: rgb(255, 255, 255, 0.07);
+        border: 1px solid rgb(255, 255, 255, 0.14);
+    }
+
+    .pm-username:focus { border-color: rgb(148, 163, 255, 0.5); }
+
+    /* ── 响应式 ── */
+
+    @media (height <= 760px) {
+        .pm-shell { padding-top: 6px; }
+    }
+
+    @media (width <= 480px) {
+        .pm-title { font-size: 31px; }
+        .pm-over-score { font-size: 46px; }
+        .pm-howto { font-size: 12.5px; }
+    }
+
+    /* 减少动态效果偏好：关掉结算弹窗弹跳动画 */
+    @media (prefers-reduced-motion: reduce) {
+        .pm-newbest.show { animation: none; }
+        .pm-btn, .pm-icon-btn { transition: none; }
+    }
+
+    /* 覆盖层滚动条隐藏（滚轮/触摸仍可滚动） */
+
+    /* ── 桌面大屏（≥1024px）：舞台 + 信息侧栏 ── */
+
+    @media (width >= 1024px) {
+        .pm-side-row b {
+            color: var(--tok-text);
+            font-variant-numeric: tabular-nums;
+        }
+    }
+
+    /* Touch hit-area expansion: keep visual size, guarantee >=44px tap target */
+
+    /* Toast 提示（榜单提交失败等） */
+    .pm-toast {
+        bottom: 32px;
+        max-width: min(90vw, 360px);
+        padding: 10px 18px;
+        background: rgb(15, 23, 42, 0.92);
+        color: #e2e8f0;
+        font-size: 14px;
+        text-align: center;
+        opacity: 0;
+        transition: opacity 0.25s, transform 0.25s;
+    }
+
+    .pm-toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+
+    /* ── 统一骨架参数（默认值与公共骨架见 css/layout.css） ── */
+    .pm-shell {
+        --frame-max-wide: 940px;
+        --frame-stage: 440px;
+        --frame-side: 300px;
+        --frame-side-gap: 14px;
+        /* 桌面纵向预算（2026-09-19）：420×640 逻辑场 → 0.65625 画幅 */
+        --frame-ratio: 0.65625;
+        --frame-stage-h: 960px;
+        --frame-shell-max: calc(var(--stage-w) + var(--frame-main-gap) + var(--frame-side) + 24px);
+        --frame-stage-cap: min(var(--stage-w), calc(100% - var(--frame-main-gap) - var(--frame-side)));
+    }
 }
 
 /* 局内状态归舞台：本页对 stage-status.css 共享骨架的补充（docs/contracts/chrome.md §1.1）。
-   必须留在 @layer contracts：要压过本页未分层的声明，且让位给后加载的 mobile-fit.css。 */
+   必须留在 @layer contracts：要压过本页 @layer pages 的声明，且让位给后加载的 mobile-fit.css。 */
 @layer contracts {
     /* 星球合成：投放中的星球沿画布整条顶边左右移动，悬浮胶囊放在哪都会挡住它 ——
        状态行随流排在画布上方（stage-status.css 的随流写法）。舞台改成「状态行 / 画布」两行网格，右上角「下一个」

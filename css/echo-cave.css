@@ -4,250 +4,253 @@
    紫罗兰 = 出口嗡鸣 / 荆棘红 --tok-danger = 尖鸣警示
    ───────────────────────────────────────────── */
 
-body {
-    background:
-        radial-gradient(ellipse 70% 42% at 50% -8%, rgb(111, 216, 255, 0.09), transparent),
-        radial-gradient(ellipse 50% 30% at 85% 110%, rgb(167, 139, 250, 0.07), transparent),
-        linear-gradient(165deg, #050810 0%, var(--tok-bg-2) 55%, #0a1024 100%);
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    color: var(--tok-text);
+@layer pages {
+    body {
+        background:
+            radial-gradient(ellipse 70% 42% at 50% -8%, rgb(111, 216, 255, 0.09), transparent),
+            radial-gradient(ellipse 50% 30% at 85% 110%, rgb(167, 139, 250, 0.07), transparent),
+            linear-gradient(165deg, #050810 0%, var(--tok-bg-2) 55%, #0a1024 100%);
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        color: var(--tok-text);
 
-    --game-cut-value-color: var(--tok-text);
-    --game-cut-stroke-color: rgb(111, 216, 255, 0.16);
-    --game-over-glow-hue: rgb(255, 211, 77);
-    --tok-accent: #6fd8ff;
-    --tok-accent-2: #ffd34d;
-}
+        --game-cut-value-color: var(--tok-text);
+        --game-cut-stroke-color: rgb(111, 216, 255, 0.16);
+        --game-over-glow-hue: rgb(255, 211, 77);
+        --tok-accent: #6fd8ff;
+        --tok-accent-2: #ffd34d;
+    }
 
-/* ── 顶栏 HUD ── */
+    /* ── 顶栏 HUD ── */
 
-.ec-hud-level {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: #9fdcff;
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-}
+    .ec-hud-level {
+        font-size: 13.5px;
+        font-weight: 800;
+        color: #9fdcff;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+    }
 
-/* ── 舞台 ── */
+    /* ── 舞台 ── */
 
-.ec-stage {
-    min-width: 280px;
-}
-
-.ec-action-row {
-    position: absolute;
-    inset: auto 16px 16px;
-    display: flex;
-    justify-content: flex-end;
-    z-index: 15;
-    pointer-events: none;
-}
-
-.ec-action-row.is-hidden { display: none; }
-
-#ec-canvas {
-    display: block;
-    width: 100%;
-    border-radius: 18px;
-    border: 1px solid rgb(111, 216, 255, 0.18);
-    box-shadow: 0 18px 50px rgb(0, 0, 0, 0.6), 0 0 46px rgb(111, 216, 255, 0.1);
-    /* 核心输入是拖摇杆 / 轻点即脉冲；允许页面手势会让移动浏览器
-       在 pointer stream 归属明确前把它交给滚动容器。 */
-    touch-action: none;
-    cursor: pointer;
-}
-
-/* ── 手动脉冲钮（摇杆 / 轻点之外的第三条脉冲通道） ── */
-
-.ec-pulse-btn {
-    position: relative;
-    right: auto;
-    bottom: auto;
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #050810;
-    background: radial-gradient(circle at 32% 30%, #a8e6ff, #6fd8ff 62%);
-    border: 1px solid rgb(255, 255, 255, 0.35);
-    box-shadow: 0 10px 26px rgb(0, 0, 0, 0.5), 0 0 24px rgb(111, 216, 255, 0.45);
-    cursor: pointer;
-    pointer-events: auto;
-    transition: transform 0.1s, box-shadow 0.15s;
-}
-
-.ec-pulse-btn:active {
-    transform: scale(0.9);
-    box-shadow: 0 6px 18px rgb(0, 0, 0, 0.5), 0 0 34px rgb(111, 216, 255, 0.7);
-}
-
-/* ── 提示 ── */
-
-.ec-toast {
-    top: 14px;
-    /* 开局提示是整句：用满舞台宽再换行（只靠 left:50% 时最宽半个舞台，挤成三行胶囊） */
-    width: max-content;
-    max-width: calc(100% - 32px);
-    text-align: center;
-    line-height: 1.45;
-    border-radius: 16px;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--tok-on-accent);
-    background: linear-gradient(120deg, #a8e6ff, var(--tok-cyan));
-    padding: 7px 18px;
-    box-shadow: 0 8px 24px rgb(111, 216, 255, 0.35);
-    opacity: 0;
-    transition: opacity 0.2s;
-}
-
-.ec-toast.is-on { opacity: 1; }
-
-/* ── 覆盖层 ── */
-
-.ec-overlay {
-    background: rgb(5, 8, 16, 0.92);
-    text-align: center;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-}
-
-.ec-overlay-dim { background: rgb(5, 8, 16, 0.72); }
-
-.ec-title { background-image: linear-gradient(120deg, #6fd8ff, var(--tok-gold) 55%, #a78bfa); }
-
-.ec-hero {
-    line-height: 1;
-    animation: ec-bob 2.4s ease-in-out infinite;
-    filter: drop-shadow(0 0 18px rgb(111, 216, 255, 0.35));
-}
-
-@keyframes ec-bob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-}
-
-.ec-mode-daily {
-    background: linear-gradient(120deg, #6fd8ff, #a78bfa);
-    box-shadow: 0 8px 24px rgb(167, 139, 250, 0.35);
-}
-
-/* ⚠️ 类名必须与 src/games/echo-cave/runtime.js 的 renderLevelGrid() 一致：那里写的是
-   `'ec-chip' + (is-done)`。类名错位会让整块容器规则静默失效，
-   芯片失去颜色来源 → 继承到开始覆盖层的黑色文字 → fg-audit「纯黑」。 */
-
-.ec-chip.is-done {
-    background: rgb(111, 216, 255, 0.12);
-    border-color: rgb(111, 216, 255, 0.38);
-}
-
-.ec-chip-num { color: inherit; }
-
-.ec-chip-stars { color: var(--tok-gold); }
-
-.ec-daily-best { color: #9fdcff; }
-
-/* ── 过关卡片 ── */
-
-.ec-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 9px;
-    background: rgb(8, 13, 26, 0.96);
-    border: 1px solid rgb(255, 255, 255, 0.12);
-    border-radius: 20px;
-    padding: 20px 22px;
-    box-shadow: 0 24px 70px rgb(0, 0, 0, 0.6);
-    animation: ec-card-in 0.26s ease-out;
-}
-
-@keyframes ec-card-in {
-    from { transform: scale(0.9) translateY(14px); opacity: 0; }
-    to { transform: scale(1) translateY(0); opacity: 1; }
-}
-
-.ec-card-title {
-    color: var(--tok-gold);
-}
-
-.ec-overlay-title { font-size: 26px; font-weight: 800; }
-
-/* ── 排行榜 ── */
-
-.ec-lb {
-    background: rgb(255, 255, 255, 0.045);
-    border: 1px solid rgb(255, 255, 255, 0.1);
-}
-
-.ec-username {
-    background: rgb(255, 255, 255, 0.07);
-    border: 1px solid rgb(255, 255, 255, 0.14);
-}
-
-.ec-username:focus { border-color: rgb(111, 216, 255, 0.5); }
-
-/* ── 侧栏：记录行 ── */
-
-/* ── 侧栏：声学图例 ──
-   颜色必须与 src/games/echo-cave/runtime.js 渲染层的语义色一一对应：
-   岩壁 / 苔藓 / 声晶 --tok-gold / 出口 / 荆棘 --tok-danger / 法则 = 青色波环 */
-
-.ec-legend-wall { background: #8ea0b8; }
-.ec-legend-moss { background: #7fe0b0; }
-.ec-legend-crystal { background: #c29355; box-shadow: none; }  /* = 画布晶体主面色 */
-.ec-legend-exit { background: #a78bfa; box-shadow: 0 0 8px rgb(167, 139, 250, 0.55); }
-.ec-legend-thorn { background: #bc7770; }  /* = 画布荆棘描边色 */
-
-/* 「法则」用空心波环表示：不被单色语义绑定的通用声学行为 */
-.ec-legend-law {
-    background: transparent;
-    border: 2px solid #6fd8ff;
-    box-shadow: 0 0 8px rgb(111, 216, 255, 0.4);
-}
-
-/* ── 响应式 ── */
-
-@media (width <= 480px) {
-    .ec-hud-level { font-size: 12px; }
-
-    @layer pages {
-        .ec-stage { flex-direction: column; align-items: stretch; }
+    .ec-stage {
+        min-width: 280px;
     }
 
     .ec-action-row {
-        position: relative;
-        inset: auto;
-        width: 100%;
-        min-height: 82px;
-        padding: 12px;
-        margin-top: 2px;
+        position: absolute;
+        inset: auto 16px 16px;
+        display: flex;
+        justify-content: flex-end;
+        z-index: 15;
+        pointer-events: none;
     }
-    .ec-pulse-btn { width: 58px; height: 58px; }
+
+    .ec-action-row.is-hidden { display: none; }
+
+    #ec-canvas {
+        display: block;
+        width: 100%;
+        border-radius: 18px;
+        border: 1px solid rgb(111, 216, 255, 0.18);
+        box-shadow: 0 18px 50px rgb(0, 0, 0, 0.6), 0 0 46px rgb(111, 216, 255, 0.1);
+        /* 核心输入是拖摇杆 / 轻点即脉冲；允许页面手势会让移动浏览器
+           在 pointer stream 归属明确前把它交给滚动容器。 */
+        touch-action: none;
+        cursor: pointer;
+    }
+
+    /* ── 手动脉冲钮（摇杆 / 轻点之外的第三条脉冲通道） ── */
+
+    .ec-pulse-btn {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #050810;
+        background: radial-gradient(circle at 32% 30%, #a8e6ff, #6fd8ff 62%);
+        border: 1px solid rgb(255, 255, 255, 0.35);
+        box-shadow: 0 10px 26px rgb(0, 0, 0, 0.5), 0 0 24px rgb(111, 216, 255, 0.45);
+        cursor: pointer;
+        pointer-events: auto;
+        transition: transform 0.1s, box-shadow 0.15s;
+    }
+
+    .ec-pulse-btn:active {
+        transform: scale(0.9);
+        box-shadow: 0 6px 18px rgb(0, 0, 0, 0.5), 0 0 34px rgb(111, 216, 255, 0.7);
+    }
+
+    /* ── 提示 ── */
+
+    .ec-toast {
+        top: 14px;
+        /* 开局提示是整句：用满舞台宽再换行（只靠 left:50% 时最宽半个舞台，挤成三行胶囊） */
+        width: max-content;
+        max-width: calc(100% - 32px);
+        text-align: center;
+        line-height: 1.45;
+        border-radius: 16px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--tok-on-accent);
+        background: linear-gradient(120deg, #a8e6ff, var(--tok-cyan));
+        padding: 7px 18px;
+        box-shadow: 0 8px 24px rgb(111, 216, 255, 0.35);
+        opacity: 0;
+        transition: opacity 0.2s;
+    }
+
+    .ec-toast.is-on { opacity: 1; }
+
+    /* ── 覆盖层 ── */
+
+    .ec-overlay {
+        background: rgb(5, 8, 16, 0.92);
+        text-align: center;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+
+    .ec-overlay-dim { background: rgb(5, 8, 16, 0.72); }
+
+    .ec-title { background-image: linear-gradient(120deg, #6fd8ff, var(--tok-gold) 55%, #a78bfa); }
+
+    .ec-hero {
+        line-height: 1;
+        animation: ec-bob 2.4s ease-in-out infinite;
+        filter: drop-shadow(0 0 18px rgb(111, 216, 255, 0.35));
+    }
+
+    @keyframes ec-bob {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
+
+    .ec-mode-daily {
+        background: linear-gradient(120deg, #6fd8ff, #a78bfa);
+        box-shadow: 0 8px 24px rgb(167, 139, 250, 0.35);
+    }
+
+    /* ⚠️ 类名必须与 src/games/echo-cave/runtime.js 的 renderLevelGrid() 一致：那里写的是
+       `'ec-chip' + (is-done)`。类名错位会让整块容器规则静默失效，
+       芯片失去颜色来源 → 继承到开始覆盖层的黑色文字 → fg-audit「纯黑」。 */
+
+    .ec-chip.is-done {
+        background: rgb(111, 216, 255, 0.12);
+        border-color: rgb(111, 216, 255, 0.38);
+    }
+
+    .ec-chip-num { color: inherit; }
+
+    .ec-chip-stars { color: var(--tok-gold); }
+
+    .ec-daily-best { color: #9fdcff; }
+
+    /* ── 过关卡片 ── */
+
+    .ec-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 9px;
+        background: rgb(8, 13, 26, 0.96);
+        border: 1px solid rgb(255, 255, 255, 0.12);
+        border-radius: 20px;
+        padding: 20px 22px;
+        box-shadow: 0 24px 70px rgb(0, 0, 0, 0.6);
+        animation: ec-card-in 0.26s ease-out;
+    }
+
+    @keyframes ec-card-in {
+        from { transform: scale(0.9) translateY(14px); opacity: 0; }
+        to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .ec-card-title {
+        color: var(--tok-gold);
+    }
+
+    .ec-overlay-title { font-size: 26px; font-weight: 800; }
+
+    /* ── 排行榜 ── */
+
+    .ec-lb {
+        background: rgb(255, 255, 255, 0.045);
+        border: 1px solid rgb(255, 255, 255, 0.1);
+    }
+
+    .ec-username {
+        background: rgb(255, 255, 255, 0.07);
+        border: 1px solid rgb(255, 255, 255, 0.14);
+    }
+
+    .ec-username:focus { border-color: rgb(111, 216, 255, 0.5); }
+
+    /* ── 侧栏：记录行 ── */
+
+    /* ── 侧栏：声学图例 ──
+       颜色必须与 src/games/echo-cave/runtime.js 渲染层的语义色一一对应：
+       岩壁 / 苔藓 / 声晶 --tok-gold / 出口 / 荆棘 --tok-danger / 法则 = 青色波环 */
+
+    .ec-legend-wall { background: #8ea0b8; }
+    .ec-legend-moss { background: #7fe0b0; }
+    .ec-legend-crystal { background: #c29355; box-shadow: none; } /* = 画布晶体主面色 */
+    .ec-legend-exit { background: #a78bfa; box-shadow: 0 0 8px rgb(167, 139, 250, 0.55); }
+    .ec-legend-thorn { background: #bc7770; } /* = 画布荆棘描边色 */
+
+    /* 「法则」用空心波环表示：不被单色语义绑定的通用声学行为 */
+    .ec-legend-law {
+        background: transparent;
+        border: 2px solid #6fd8ff;
+        box-shadow: 0 0 8px rgb(111, 216, 255, 0.4);
+    }
+
+    /* ── 响应式 ── */
+
+    @media (width <= 480px) {
+        .ec-hud-level { font-size: 12px; }
+
+        .ec-stage { flex-direction: column; align-items: stretch; }
+
+        .ec-action-row {
+            position: relative;
+            inset: auto;
+            width: 100%;
+            min-height: 82px;
+            padding: 12px;
+            margin-top: 2px;
+        }
+        .ec-pulse-btn { width: 58px; height: 58px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .ec-toast { transition: none; }
+        .ec-btn, .ec-icon-btn, .ec-mode, .ec-chip, .ec-pulse-btn { transition: none; }
+    }
+
+    /* ── 统一骨架参数（默认值与公共骨架见 css/layout.css） ──
+       480×640 竖版逻辑场 → --frame-ratio: 0.75；
+       舞台宽由「可用高度 × 画幅比」推导，见 layout.css 桌面 media 注释 */
+    .ec-shell {
+        --frame-max-wide: 940px;
+        --frame-stage: 480px;
+        --frame-side: 300px;
+        --frame-side-gap: 14px;
+        --frame-ratio: 0.75;
+        --frame-stage-h: 960px;
+        --frame-shell-max: calc(var(--stage-w) + var(--frame-main-gap) + var(--frame-side) + 24px);
+        --frame-stage-cap: min(var(--stage-w), calc(100% - var(--frame-main-gap) - var(--frame-side)));
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     @layer accessibility {
         .ec-hero, .ec-card { animation: none !important; }
     }
-    .ec-toast { transition: none; }
-    .ec-btn, .ec-icon-btn, .ec-mode, .ec-chip, .ec-pulse-btn { transition: none; }
-}
-
-/* ── 统一骨架参数（默认值与公共骨架见 css/layout.css） ──
-   480×640 竖版逻辑场 → --frame-ratio: 0.75；
-   舞台宽由「可用高度 × 画幅比」推导，见 layout.css 桌面 media 注释 */
-.ec-shell {
-    --frame-max-wide: 940px;
-    --frame-stage: 480px;
-    --frame-side: 300px;
-    --frame-side-gap: 14px;
-    --frame-ratio: 0.75;
-    --frame-stage-h: 960px;
-    --frame-shell-max: calc(var(--stage-w) + var(--frame-main-gap) + var(--frame-side) + 24px);
-    --frame-stage-cap: min(var(--stage-w), calc(100% - var(--frame-main-gap) - var(--frame-side)));
 }

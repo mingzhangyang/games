@@ -1,700 +1,702 @@
-:root {
-    /* tank-battle 唯一主色：翠绿，供 tokens 焦点环与控件复用 */
-    --tok-accent: #10b981;
-    --tok-accent-2: #34d399;
-    /* 小地图尺寸变量：回首页按钮相对其定位 */
-    --tb-minimap-right: 15px;
-    --tb-minimap-w: 120px;
-    /* HUD 文字两级层级 */
-    --tb-hud-label: #9fe8c6;
-    --tb-hud-value: #eafff5;
-}
+@layer pages {
+    :root {
+        /* tank-battle 唯一主色：翠绿，供 tokens 焦点环与控件复用 */
+        --tok-accent: #10b981;
+        --tok-accent-2: #34d399;
+        /* 小地图尺寸变量：回首页按钮相对其定位 */
+        --tb-minimap-right: 15px;
+        --tb-minimap-w: 120px;
+        /* HUD 文字两级层级 */
+        --tb-hud-label: #9fe8c6;
+        --tb-hud-value: #eafff5;
+    }
 
-body {
-    background: #101a16;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    font-family: 'Courier New', monospace;
-    overflow: hidden;
-    color: #fff;
-}
-
-/* P4-2 接骨架：main 语义容器布局透传（body flex 居中不受影响） */
-.tb-main {
-    display: contents;
-}
-
-#gameContainer {
-    position: relative;
-    border: 4px solid #314b3b;
-    background: #14221b;
-    border-radius: 8px;
-    box-shadow: 0 14px 35px rgb(0 0 0 / 45%);
-}
-
-#gameCanvas {
-    background: #2b4334;
-    display: block;
-    border-radius: 4px;
-}
-
-/* 小屏/窄窗口时等比缩放画布，避免被 overflow:hidden 直接裁掉 */
-#gameCanvas {
-    max-width: calc(100vw - 24px);
-    max-height: calc(100vh - 24px);
-    width: auto;
-    height: auto;
-}
-
-#gameUI {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    pointer-events: none;
-    z-index: 10;
-}
-
-/* 回首页按钮：#gameUI 为纯显示层（pointer-events:none），按钮单独恢复可点 */
-.tb-home-btn {
-    pointer-events: auto;
-}
-
-#gameInfo {
-    position: absolute;
-    top: 15px;
-    left: 15px;
-    background: rgb(16 29 23 / 86%);
-    padding: 10px;
-    border-radius: 8px;
-    border: 1px solid rgb(131 170 141 / 36%);
-    color: var(--tb-hud-label);
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-#miniMap {
-    position: absolute;
-    top: 15px;
-    right: var(--tb-minimap-right);
-    width: var(--tb-minimap-w);
-    height: 90px;
-    background: #17251f;
-    background-image: url('../assets/tank-battle/ui/minimap-frame.svg');
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    border: 1px solid rgb(131 170 141 / 36%);
-    border-radius: 8px;
-}
-
-#controls {
-    position: absolute;
-    bottom: 15px;
-    left: 15px;
-    background: rgb(16 29 23 / 86%);
-    padding: 8px;
-    border-radius: 8px;
-    font-size: 12px;
-    color: var(--tb-hud-label);
-    border: 1px solid rgb(131 170 141 / 36%);
-}
-
-#weaponInfo {
-    position: absolute;
-    bottom: 15px;
-    right: 15px;
-    background: rgb(16 29 23 / 86%);
-    padding: 8px;
-    border-radius: 8px;
-    color: var(--tb-hud-label);
-    font-size: 13px;
-    line-height: 1.5;
-    border: 1px solid rgb(131 170 141 / 36%);
-}
-
-/* HUD 数值（二级层级：更亮更粗） */
-#lives, #score, #level, #enemies, #currentWeapon, #ammo {
-    color: var(--tb-hud-value);
-    font-weight: 700;
-}
-
-/* HUD 图标基线对齐 */
-.tb-hud-ico { vertical-align: -2px; }
-
-.tb-weapon-icon {
-    display: inline-block;
-    width: 15px;
-    height: 15px;
-    vertical-align: -3px;
-    background-repeat: no-repeat;
-    background-size: 60px 15px;
-}
-
-.tb-weapon-icon[data-tb-weapon-icon="fallback"]::before {
-    content: '•';
-    display: block;
-    color: currentcolor;
-    font-size: 15px;
-    line-height: 15px;
-    text-align: center;
-}
-
-.victory h2 { color: var(--tok-success); }
-.paused h2 { color: #9fe8c6; }
-
-/* 回首页按钮（小地图左侧，相对小地图容器定位） */
-.tb-home-btn {
-    position: absolute;
-    top: 15px;
-    right: calc(var(--tb-minimap-right) + var(--tb-minimap-w) + 13px);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    color: var(--tb-hud-label);
-    background: rgb(0, 0, 0, 0.55);
-    border: 1px solid rgb(131 170 141 / 48%);
-    border-radius: var(--tok-radius-btn, 12px);
-    cursor: pointer;
-    z-index: 10;
-}
-
-.tb-home-btn:hover {
-    background: rgb(105 164 125 / 18%);
-    border-color: #9fe8c6;
-}
-
-/* ==========================================================================
-   移动端与横屏掌机模式适配 (Mobile & Landscape Arcade Adaptation)
-   ========================================================================== */
-
-html, body {
-    touch-action: manipulation;
-    -webkit-touch-callout: none;
-    user-select: none;
-    -webkit-user-select: none;
-}
-
-/* 移动端与小屏横屏模式适配 */
-@media (height <= 550px) and (orientation: landscape),
-       (hover: none) and (pointer: coarse) and (orientation: landscape) {
     body {
-        margin: 0;
-        padding: 0;
-        height: 100dvh;
-        width: 100vw;
-        overflow: hidden;
+        background: #101a16;
         display: flex;
         justify-content: center;
         align-items: center;
+        min-height: 100vh;
+        font-family: 'Courier New', monospace;
+        overflow: hidden;
+        color: #fff;
+    }
+
+    /* P4-2 接骨架：main 语义容器布局透传（body flex 居中不受影响） */
+    .tb-main {
+        display: contents;
     }
 
     #gameContainer {
-        border-width: 2px;
+        position: relative;
+        border: 4px solid #314b3b;
+        background: #14221b;
+        border-radius: 8px;
+        box-shadow: 0 14px 35px rgb(0 0 0 / 45%);
+    }
+
+    #gameCanvas {
+        background: #2b4334;
+        display: block;
         border-radius: 4px;
-        box-shadow: 0 0 15px rgb(0, 255, 0, 0.2);
-        max-height: 100dvh;
-        max-width: 100vw;
+    }
+
+    /* 小屏/窄窗口时等比缩放画布，避免被 overflow:hidden 直接裁掉 */
+    #gameCanvas {
+        max-width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+        width: auto;
+        height: auto;
+    }
+
+    #gameUI {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        pointer-events: none;
+        z-index: 10;
+    }
+
+    /* 回首页按钮：#gameUI 为纯显示层（pointer-events:none），按钮单独恢复可点 */
+    .tb-home-btn {
+        pointer-events: auto;
+    }
+
+    #gameInfo {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        background: rgb(16 29 23 / 86%);
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid rgb(131 170 141 / 36%);
+        color: var(--tb-hud-label);
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    #miniMap {
+        position: absolute;
+        top: 15px;
+        right: var(--tb-minimap-right);
+        width: var(--tb-minimap-w);
+        height: 90px;
+        background: #17251f;
+        background-image: url('../assets/tank-battle/ui/minimap-frame.svg');
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+        border: 1px solid rgb(131 170 141 / 36%);
+        border-radius: 8px;
+    }
+
+    #controls {
+        position: absolute;
+        bottom: 15px;
+        left: 15px;
+        background: rgb(16 29 23 / 86%);
+        padding: 8px;
+        border-radius: 8px;
+        font-size: 12px;
+        color: var(--tb-hud-label);
+        border: 1px solid rgb(131 170 141 / 36%);
+    }
+
+    #weaponInfo {
+        position: absolute;
+        bottom: 15px;
+        right: 15px;
+        background: rgb(16 29 23 / 86%);
+        padding: 8px;
+        border-radius: 8px;
+        color: var(--tb-hud-label);
+        font-size: 13px;
+        line-height: 1.5;
+        border: 1px solid rgb(131 170 141 / 36%);
+    }
+
+    /* HUD 数值（二级层级：更亮更粗） */
+    #lives, #score, #level, #enemies, #currentWeapon, #ammo {
+        color: var(--tb-hud-value);
+        font-weight: 700;
+    }
+
+    /* HUD 图标基线对齐 */
+    .tb-hud-ico { vertical-align: -2px; }
+
+    .tb-weapon-icon {
+        display: inline-block;
+        width: 15px;
+        height: 15px;
+        vertical-align: -3px;
+        background-repeat: no-repeat;
+        background-size: 60px 15px;
+    }
+
+    .tb-weapon-icon[data-tb-weapon-icon="fallback"]::before {
+        content: '•';
+        display: block;
+        color: currentcolor;
+        font-size: 15px;
+        line-height: 15px;
+        text-align: center;
+    }
+
+    .victory h2 { color: var(--tok-success); }
+    .paused h2 { color: #9fe8c6; }
+
+    /* 回首页按钮（小地图左侧，相对小地图容器定位） */
+    .tb-home-btn {
+        position: absolute;
+        top: 15px;
+        right: calc(var(--tb-minimap-right) + var(--tb-minimap-w) + 13px);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        color: var(--tb-hud-label);
+        background: rgb(0, 0, 0, 0.55);
+        border: 1px solid rgb(131 170 141 / 48%);
+        border-radius: var(--tok-radius-btn, 12px);
+        cursor: pointer;
+        z-index: 10;
+    }
+
+    .tb-home-btn:hover {
+        background: rgb(105 164 125 / 18%);
+        border-color: #9fe8c6;
+    }
+
+    /* ==========================================================================
+       移动端与横屏掌机模式适配 (Mobile & Landscape Arcade Adaptation)
+       ========================================================================== */
+
+    html, body {
+        touch-action: manipulation;
+        -webkit-touch-callout: none;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    /* 移动端与小屏横屏模式适配 */
+    @media (height <= 550px) and (orientation: landscape),
+           (hover: none) and (pointer: coarse) and (orientation: landscape) {
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100dvh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #gameContainer {
+            border-width: 2px;
+            border-radius: 4px;
+            box-shadow: 0 0 15px rgb(0, 255, 0, 0.2);
+            max-height: 100dvh;
+            max-width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #gameCanvas {
+            max-height: calc(100dvh - 8px);
+            max-width: calc(100vw - 16px);
+            height: calc(100dvh - 8px);
+            width: auto;
+            aspect-ratio: 4 / 3;
+        }
+
+        /* 紧凑化 HUD 界面 */
+        #gameInfo {
+            top: 6px;
+            left: max(8px, env(safe-area-inset-left));
+            font-size: 11px;
+            line-height: 1.35;
+            padding: 4px 8px;
+            background: rgb(0, 0, 0, 0.75);
+            border-color: rgb(255, 255, 255, 0.15);
+        }
+
+        :root {
+            --tb-minimap-right: max(8px, env(safe-area-inset-right));
+            --tb-minimap-w: 72px;
+        }
+
+        #miniMap {
+            top: 6px;
+            right: var(--tb-minimap-right);
+            width: var(--tb-minimap-w);
+            height: 54px;
+            border-color: rgb(131 170 141 / 36%);
+        }
+
+        .tb-home-btn {
+            top: 6px;
+            width: 32px;
+            height: 32px;
+            padding: 0;
+        }
+
+        .tb-home-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        #weaponInfo {
+            bottom: 6px;
+            right: auto;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+            padding: 3px 10px;
+            white-space: nowrap;
+            background: rgb(0, 0, 0, 0.75);
+            border-color: rgb(255, 255, 255, 0.15);
+        }
+
+        /* 移动端隐藏桌面端 WASD 键盘说明 */
+        #controls {
+            display: none !important;
+        }
+    }
+
+    /* 虚拟控制器层 */
+    .virtual-controller {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        pointer-events: none;
+        z-index: 100;
+    }
+
+    @media (hover: none) and (pointer: coarse) and (orientation: landscape),
+           (height <= 550px) and (orientation: landscape) {
+        .virtual-controller {
+            display: block;
+        }
+    }
+
+    /* 左侧 D-Pad 十字键 */
+    .v-dpad {
+        position: absolute;
+        bottom: max(12px, env(safe-area-inset-bottom, 12px));
+        left: max(14px, env(safe-area-inset-left, 14px));
+        width: 140px;
+        height: 140px;
+        pointer-events: auto;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .dpad-cross {
+        position: relative;
+        width: 100%;
+        height: 100%;
+    }
+
+    .dpad-btn {
+        position: absolute;
+        background: rgb(20 38 30 / 82%);
+        border: 2px solid rgb(131 170 141 / 52%);
+        color: #b7e8c9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 5px 10px rgb(0 0 0 / 45%), inset 0 1px 2px rgb(255 255 255 / 10%);
+        -webkit-tap-highlight-color: transparent;
+        transition: background 0.08s, border-color 0.08s, transform 0.08s;
+    }
+
+    .dpad-btn.active, .dpad-btn:active {
+        background: rgb(78 143 103 / 80%);
+        border-color: #d6c17b;
+        color: #fff;
+        box-shadow: inset 0 2px 4px rgb(0 0 0 / 30%);
+    }
+
+    .dpad-up {
+        top: 0;
+        left: 47px;
+        width: 46px;
+        height: 48px;
+        border-bottom: none;
+        border-radius: 10px 10px 0 0;
+    }
+
+    .dpad-down {
+        bottom: 0;
+        left: 47px;
+        width: 46px;
+        height: 48px;
+        border-top: none;
+        border-radius: 0 0 10px 10px;
+    }
+
+    .dpad-left {
+        top: 47px;
+        left: 0;
+        width: 48px;
+        height: 46px;
+        border-right: none;
+        border-radius: 10px 0 0 10px;
+    }
+
+    .dpad-right {
+        top: 47px;
+        right: 0;
+        width: 48px;
+        height: 46px;
+        border-left: none;
+        border-radius: 0 10px 10px 0;
+    }
+
+    .dpad-center {
+        position: absolute;
+        top: 47px;
+        left: 47px;
+        width: 46px;
+        height: 46px;
+        background: rgb(10, 16, 28, 0.7);
+        border: 1px solid rgb(16, 185, 129, 0.3);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    /* 右侧动作按键区 */
+    .v-actions {
+        position: absolute;
+        bottom: max(12px, env(safe-area-inset-bottom, 12px));
+        right: max(14px, env(safe-area-inset-right, 14px));
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 12px;
+        pointer-events: auto;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .v-aux-row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .v-aux-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgb(25 45 35 / 78%);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        border: 1.5px solid rgb(255, 255, 255, 0.25);
+        color: #cbd5e1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgb(0, 0, 0, 0.4);
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.08s, background 0.08s;
+    }
+
+    .v-aux-btn:active {
+        transform: scale(0.92);
+        background: rgb(255, 255, 255, 0.25);
+        color: #fff;
+    }
+
+    .v-weapon-btn {
+        position: relative;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: rgb(29 76 55 / 86%);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        border: 2px solid #83bd98;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgb(0 0 0 / 42%);
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.08s;
+    }
+
+    .v-weapon-icon {
+        line-height: 1;
+    }
+
+    .v-weapon-badge {
+        position: absolute;
+        bottom: -2px;
+        right: -2px;
+        background: #3f8f67;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 800;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1.5px solid #fff;
+    }
+
+    .v-weapon-btn:active {
+        transform: scale(0.92);
+        background: #3f8f67;
+    }
+
+    .v-fire-btn {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: #b77a31;
+        border: 3px solid #e0b46a;
+        color: #1a1205;
+        font-weight: 900;
+        font-size: 15px;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 6px 15px rgb(0 0 0 / 42%), inset 0 2px 4px rgb(255 255 255 / 24%);
+        transition: transform 0.08s, box-shadow 0.08s, background 0.08s;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .v-fire-btn.active, .v-fire-btn:active {
+        transform: scale(0.92);
+        background: #8b5d27;
+        color: #fff;
+        box-shadow: inset 0 3px 6px rgb(0 0 0 / 50%);
+    }
+
+    /* 移动端竖屏旋转提示浮层 */
+    .orientation-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgb(10 25 19 / 97%);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        z-index: 99999;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 24px;
+    }
+
+    /* 仅触屏设备竖屏时提示旋转；桌面窄窗口不触发 */
+    @media ((hover: none) and (pointer: coarse) and (orientation: portrait)),
+           ((width <= 900px) and (orientation: portrait) and (pointer: coarse)) {
+        .orientation-overlay {
+            display: flex;
+        }
+    }
+
+    .orientation-modal {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        max-width: 320px;
+    }
+
+    .rotate-device-anim {
+        width: 160px;
+        height: 120px;
+        margin-bottom: 20px;
         display: flex;
         align-items: center;
         justify-content: center;
     }
 
-    #gameCanvas {
-        max-height: calc(100dvh - 8px);
-        max-width: calc(100vw - 16px);
-        height: calc(100dvh - 8px);
-        width: auto;
-        aspect-ratio: 4 / 3;
-    }
-
-    /* 紧凑化 HUD 界面 */
-    #gameInfo {
-        top: 6px;
-        left: max(8px, env(safe-area-inset-left));
-        font-size: 11px;
-        line-height: 1.35;
-        padding: 4px 8px;
-        background: rgb(0, 0, 0, 0.75);
-        border-color: rgb(255, 255, 255, 0.15);
-    }
-
-    :root {
-        --tb-minimap-right: max(8px, env(safe-area-inset-right));
-        --tb-minimap-w: 72px;
-    }
-
-    #miniMap {
-        top: 6px;
-        right: var(--tb-minimap-right);
-        width: var(--tb-minimap-w);
-        height: 54px;
-        border-color: rgb(131 170 141 / 36%);
-    }
-
-    .tb-home-btn {
-        top: 6px;
-        width: 32px;
-        height: 32px;
-        padding: 0;
-    }
-
-    .tb-home-btn svg {
-        width: 16px;
-        height: 16px;
-    }
-
-    #weaponInfo {
-        bottom: 6px;
-        right: auto;
-        left: 50%;
-        transform: translateX(-50%);
-        font-size: 11px;
-        padding: 3px 10px;
-        white-space: nowrap;
-        background: rgb(0, 0, 0, 0.75);
-        border-color: rgb(255, 255, 255, 0.15);
-    }
-
-    /* 移动端隐藏桌面端 WASD 键盘说明 */
-    #controls {
-        display: none !important;
-    }
-}
-
-/* 虚拟控制器层 */
-.virtual-controller {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    pointer-events: none;
-    z-index: 100;
-}
-
-@media (hover: none) and (pointer: coarse) and (orientation: landscape),
-       (height <= 550px) and (orientation: landscape) {
-    .virtual-controller {
+    .rotate-device-illustration {
         display: block;
+        width: 160px;
+        height: 120px;
+        object-fit: contain;
+        filter: drop-shadow(0 10px 20px rgb(0 0 0 / 35%));
     }
-}
 
-/* 左侧 D-Pad 十字键 */
-.v-dpad {
-    position: absolute;
-    bottom: max(12px, env(safe-area-inset-bottom, 12px));
-    left: max(14px, env(safe-area-inset-left, 14px));
-    width: 140px;
-    height: 140px;
-    pointer-events: auto;
-    touch-action: none;
-    user-select: none;
-    -webkit-user-select: none;
-}
-
-.dpad-cross {
-    position: relative;
-    width: 100%;
-    height: 100%;
-}
-
-.dpad-btn {
-    position: absolute;
-    background: rgb(20 38 30 / 82%);
-    border: 2px solid rgb(131 170 141 / 52%);
-    color: #b7e8c9;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 5px 10px rgb(0 0 0 / 45%), inset 0 1px 2px rgb(255 255 255 / 10%);
-    -webkit-tap-highlight-color: transparent;
-    transition: background 0.08s, border-color 0.08s, transform 0.08s;
-}
-
-.dpad-btn.active, .dpad-btn:active {
-    background: rgb(78 143 103 / 80%);
-    border-color: #d6c17b;
-    color: #fff;
-    box-shadow: inset 0 2px 4px rgb(0 0 0 / 30%);
-}
-
-.dpad-up {
-    top: 0;
-    left: 47px;
-    width: 46px;
-    height: 48px;
-    border-bottom: none;
-    border-radius: 10px 10px 0 0;
-}
-
-.dpad-down {
-    bottom: 0;
-    left: 47px;
-    width: 46px;
-    height: 48px;
-    border-top: none;
-    border-radius: 0 0 10px 10px;
-}
-
-.dpad-left {
-    top: 47px;
-    left: 0;
-    width: 48px;
-    height: 46px;
-    border-right: none;
-    border-radius: 10px 0 0 10px;
-}
-
-.dpad-right {
-    top: 47px;
-    right: 0;
-    width: 48px;
-    height: 46px;
-    border-left: none;
-    border-radius: 0 10px 10px 0;
-}
-
-.dpad-center {
-    position: absolute;
-    top: 47px;
-    left: 47px;
-    width: 46px;
-    height: 46px;
-    background: rgb(10, 16, 28, 0.7);
-    border: 1px solid rgb(16, 185, 129, 0.3);
-    border-radius: 50%;
-    pointer-events: none;
-}
-
-/* 右侧动作按键区 */
-.v-actions {
-    position: absolute;
-    bottom: max(12px, env(safe-area-inset-bottom, 12px));
-    right: max(14px, env(safe-area-inset-right, 14px));
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 12px;
-    pointer-events: auto;
-    touch-action: none;
-    user-select: none;
-    -webkit-user-select: none;
-}
-
-.v-aux-row {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-}
-
-.v-aux-btn {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: rgb(25 45 35 / 78%);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    border: 1.5px solid rgb(255, 255, 255, 0.25);
-    color: #cbd5e1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 2px 8px rgb(0, 0, 0, 0.4);
-    -webkit-tap-highlight-color: transparent;
-    transition: transform 0.08s, background 0.08s;
-}
-
-.v-aux-btn:active {
-    transform: scale(0.92);
-    background: rgb(255, 255, 255, 0.25);
-    color: #fff;
-}
-
-.v-weapon-btn {
-    position: relative;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: rgb(29 76 55 / 86%);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    border: 2px solid #83bd98;
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgb(0 0 0 / 42%);
-    -webkit-tap-highlight-color: transparent;
-    transition: transform 0.08s;
-}
-
-.v-weapon-icon {
-    line-height: 1;
-}
-
-.v-weapon-badge {
-    position: absolute;
-    bottom: -2px;
-    right: -2px;
-    background: #3f8f67;
-    color: #fff;
-    font-size: 11px;
-    font-weight: 800;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1.5px solid #fff;
-}
-
-.v-weapon-btn:active {
-    transform: scale(0.92);
-    background: #3f8f67;
-}
-
-.v-fire-btn {
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    background: #b77a31;
-    border: 3px solid #e0b46a;
-    color: #1a1205;
-    font-weight: 900;
-    font-size: 15px;
-    letter-spacing: 1px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 6px 15px rgb(0 0 0 / 42%), inset 0 2px 4px rgb(255 255 255 / 24%);
-    transition: transform 0.08s, box-shadow 0.08s, background 0.08s;
-    -webkit-tap-highlight-color: transparent;
-}
-
-.v-fire-btn.active, .v-fire-btn:active {
-    transform: scale(0.92);
-    background: #8b5d27;
-    color: #fff;
-    box-shadow: inset 0 3px 6px rgb(0 0 0 / 50%);
-}
-
-/* 移动端竖屏旋转提示浮层 */
-.orientation-overlay {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgb(10 25 19 / 97%);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    z-index: 99999;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 24px;
-}
-
-/* 仅触屏设备竖屏时提示旋转；桌面窄窗口不触发 */
-@media ((hover: none) and (pointer: coarse) and (orientation: portrait)),
-       ((width <= 900px) and (orientation: portrait) and (pointer: coarse)) {
-    .orientation-overlay {
+    .rotate-device-fallback {
+        width: 132px;
+        height: 88px;
         display: flex;
-    }
-}
-
-.orientation-modal {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    max-width: 320px;
-}
-
-.rotate-device-anim {
-    width: 160px;
-    height: 120px;
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.rotate-device-illustration {
-    display: block;
-    width: 160px;
-    height: 120px;
-    object-fit: contain;
-    filter: drop-shadow(0 10px 20px rgb(0 0 0 / 35%));
-}
-
-.rotate-device-fallback {
-    width: 132px;
-    height: 88px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    color: #d6c17b;
-    border: 2px solid #d6c17b;
-    border-radius: 12px;
-    background: #17251f;
-    box-shadow: 0 10px 20px rgb(0 0 0 / 35%);
-}
-
-.rotate-device-fallback[hidden] {
-    display: none;
-}
-
-.rotate-device-fallback-icon {
-    position: relative;
-    z-index: 1;
-    font-size: 38px;
-    line-height: 1;
-}
-
-.rotate-device-fallback-label {
-    position: relative;
-    z-index: 1;
-    color: #e7f4ea;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-}
-
-.orientation-modal h2 {
-    font-size: 20px;
-    color: #f1f5f9;
-    margin-bottom: 8px;
-    font-weight: 700;
-}
-
-.orientation-modal p {
-    color: #94a3b8;
-    font-size: 14px;
-    margin: 4px 0;
-}
-
-.orientation-modal .orient-en {
-    color: #64748b;
-    font-size: 12px;
-    margin-bottom: 24px;
-}
-
-.orient-back-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 22px;
-    background: rgb(25 45 35 / 92%);
-    border: 1px solid #557467;
-    color: #e7f4ea;
-    border-radius: 8px;
-    font-size: 14px;
-    cursor: pointer;
-    text-decoration: none;
-    box-shadow: 0 4px 12px rgb(0, 0, 0, 0.4);
-    -webkit-tap-highlight-color: transparent;
-    transition: background 0.15s, border-color 0.15s;
-}
-
-.orient-back-btn:active {
-    background: #294636;
-    border-color: #64748b;
-}
-
-/* 窄横屏（小屏手机横握）：压缩虚拟控件尺寸，减少对棋盘的遮挡 */
-@media (width <= 740px) and (orientation: landscape) {
-    .v-dpad {
-        width: 118px;
-        height: 118px;
-        left: max(8px, env(safe-area-inset-left, 8px));
-        bottom: max(8px, env(safe-area-inset-bottom, 8px));
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        color: #d6c17b;
+        border: 2px solid #d6c17b;
+        border-radius: 12px;
+        background: #17251f;
+        box-shadow: 0 10px 20px rgb(0 0 0 / 35%);
     }
 
-    .dpad-up, .dpad-down {
-        left: 39px;
-        width: 40px;
-        height: 41px;
+    .rotate-device-fallback[hidden] {
+        display: none;
     }
 
-    .dpad-left, .dpad-right {
-        top: 39px;
-        height: 40px;
-        width: 41px;
+    .rotate-device-fallback-icon {
+        position: relative;
+        z-index: 1;
+        font-size: 38px;
+        line-height: 1;
     }
 
-    .dpad-center {
-        top: 39px;
-        left: 39px;
-        width: 40px;
-        height: 40px;
+    .rotate-device-fallback-label {
+        position: relative;
+        z-index: 1;
+        color: #e7f4ea;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
     }
 
-    .dpad-btn svg {
-        width: 18px;
-        height: 18px;
+    .orientation-modal h2 {
+        font-size: 20px;
+        color: #f1f5f9;
+        margin-bottom: 8px;
+        font-weight: 700;
     }
 
-    .v-actions {
-        right: max(8px, env(safe-area-inset-right, 8px));
-        bottom: max(8px, env(safe-area-inset-bottom, 8px));
-        gap: 10px;
+    .orientation-modal p {
+        color: #94a3b8;
+        font-size: 14px;
+        margin: 4px 0;
     }
 
-    .v-aux-row {
+    .orientation-modal .orient-en {
+        color: #64748b;
+        font-size: 12px;
+        margin-bottom: 24px;
+    }
+
+    .orient-back-btn {
+        display: inline-flex;
+        align-items: center;
         gap: 8px;
+        padding: 10px 22px;
+        background: rgb(25 45 35 / 92%);
+        border: 1px solid #557467;
+        color: #e7f4ea;
+        border-radius: 8px;
+        font-size: 14px;
+        cursor: pointer;
+        text-decoration: none;
+        box-shadow: 0 4px 12px rgb(0, 0, 0, 0.4);
+        -webkit-tap-highlight-color: transparent;
+        transition: background 0.15s, border-color 0.15s;
     }
 
-    .v-aux-btn {
-        width: 32px;
-        height: 32px;
+    .orient-back-btn:active {
+        background: #294636;
+        border-color: #64748b;
     }
 
-    .v-aux-btn svg {
-        width: 14px;
-        height: 14px;
+    /* 窄横屏（小屏手机横握）：压缩虚拟控件尺寸，减少对棋盘的遮挡 */
+    @media (width <= 740px) and (orientation: landscape) {
+        .v-dpad {
+            width: 118px;
+            height: 118px;
+            left: max(8px, env(safe-area-inset-left, 8px));
+            bottom: max(8px, env(safe-area-inset-bottom, 8px));
+        }
+
+        .dpad-up, .dpad-down {
+            left: 39px;
+            width: 40px;
+            height: 41px;
+        }
+
+        .dpad-left, .dpad-right {
+            top: 39px;
+            height: 40px;
+            width: 41px;
+        }
+
+        .dpad-center {
+            top: 39px;
+            left: 39px;
+            width: 40px;
+            height: 40px;
+        }
+
+        .dpad-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .v-actions {
+            right: max(8px, env(safe-area-inset-right, 8px));
+            bottom: max(8px, env(safe-area-inset-bottom, 8px));
+            gap: 10px;
+        }
+
+        .v-aux-row {
+            gap: 8px;
+        }
+
+        .v-aux-btn {
+            width: 32px;
+            height: 32px;
+        }
+
+        .v-aux-btn svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .v-weapon-btn {
+            width: 40px;
+            height: 40px;
+        }
+
+        .v-weapon-badge {
+            width: 16px;
+            height: 16px;
+            font-size: 10px;
+        }
+
+        .v-fire-btn {
+            width: 68px;
+            height: 68px;
+            font-size: 13px;
+        }
     }
 
-    .v-weapon-btn {
-        width: 40px;
-        height: 40px;
+    /* Touch hit-area expansion: keep visual size, guarantee >=44px tap target */
+    .v-aux-btn, .v-weapon-btn { position: relative; }
+    .v-aux-btn::after, .v-weapon-btn::after, .tb-home-btn::after { content: ''; position: absolute; inset: -6px; border-radius: inherit; }
+
+    /* ── Accessibility baseline: keyboard focus + reduced motion ── */
+    :focus-visible {
+        outline: 2px solid #9fe8c6;
+        outline-offset: 2px;
     }
-
-    .v-weapon-badge {
-        width: 16px;
-        height: 16px;
-        font-size: 10px;
-    }
-
-    .v-fire-btn {
-        width: 68px;
-        height: 68px;
-        font-size: 13px;
-    }
-}
-
-/* Touch hit-area expansion: keep visual size, guarantee >=44px tap target */
-.v-aux-btn, .v-weapon-btn { position: relative; }
-.v-aux-btn::after, .v-weapon-btn::after, .tb-home-btn::after { content: ''; position: absolute; inset: -6px; border-radius: inherit; }
-
-/* ── Accessibility baseline: keyboard focus + reduced motion ── */
-:focus-visible {
-    outline: 2px solid #9fe8c6;
-    outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
