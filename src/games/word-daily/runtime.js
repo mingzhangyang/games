@@ -16,16 +16,20 @@ import { storageGet, storageSet } from '../../platform/safe-storage.js';
 import { track } from '../../platform/analytics.js';
 import { hashString, todayKeyDisplay, msUntilNextDay } from '../../platform/daily.js';
 import { LANGUAGES } from './i18n.js';
+import { STATS_URL, globalReportMode } from './global-report.js';
+import { copyResultText } from '../../platform/result-clipboard.js';
 import { createSfxEngine } from '../../platform/game-sfx.js';
 import { touchCopy } from '../../platform/i18n/touch-copy.js';
 import {
     loadWordDailyHistory,
     loadWordDailyLangMode,
+    loadWordDailyProgress,
     loadWordDailySeenHelp,
     loadWordDailyStats,
     loadWordDailyWordLength,
     saveWordDailyHistory,
     saveWordDailyLangMode,
+    saveWordDailyProgress,
     saveWordDailySeenHelp,
     saveWordDailyStats,
     saveWordDailyWordLength,
@@ -150,7 +154,6 @@ const Sfx = {
 
 /* ────────────────────────── game ────────────────────────── */
 
-const STATS_URL = 'https://word-daily-stats.orangely.workers.dev';
 
 export class WordDailyGame {
     constructor() {
@@ -349,7 +352,11 @@ export class WordDailyGame {
             this.rows = saved.rows;
             this.status = saved.status;
         } else {
-            this.rows = [];
+            // 中途刷新 / 标签页被系统回收：接着猜，而不是送一次重来的机会
+            this.rows = loadWordDailyProgress(this.langMode, this.wordLength, this.day)
+                .filter(word => word.length === this.wordLen())
+                .slice(0, MAX_GUESSES)
+                .map(word => ({ word, states: evaluateGuess(word, this.answer) }));
             this.status = 'playing';
         }
         this.current = '';
@@ -358,6 +365,13 @@ export class WordDailyGame {
         this.renderRows();
         this.updateModeUi();
         this.updateDiffUi();
+        // 最后一手已提交、但页面在翻牌动画结束前关掉了：补上结算
+        if (this.status === 'playing' && this.isDecided()) this.finish(this.rows.at(-1).word === this.answer);
+    }
+
+    /** 已猜中，或次数用完 */
+    isDecided() {
+        return this.rows.length >= MAX_GUESSES || this.rows.at(-1)?.word === this.answer;
     }
 
     startPractice() {
@@ -411,10 +425,12 @@ export class WordDailyGame {
     }
 
     updateDiffUi() {
-        const row = this.el['diff-row'];
-        if (!row) return;
+        const picker = this.el['diff-dd'];
+        if (!picker) return;
         const isEn = this.langMode === 'en';
-        row.classList.toggle('hidden', !isEn);
+        // 只藏字母数选择器，不藏整行：「切换模式」「练习」与它同在 #wd-diff-row 里，
+        // 藏整行等于进了成语模式就再也切不回来（模式会存盘，刷新也没用）
+        picker.classList.toggle('hidden', !isEn);
         if (!isEn) {
             this.closeDiffMenu();
             return;
@@ -985,14 +1001,17 @@ export class WordDailyGame {
         const rowIndex = this.rows.length;
         // A genuine puzzle begins at the first valid committed guess, not on page load.
         if (rowIndex === 0) track('word-daily', 'play');
-        this.rows.push({ word: guess, states });
+        const run = this.rows;
+        run.push({ word: guess, states });
+        if (this.mode === 'daily') {
+            saveWordDailyProgress(this.langMode, this.wordLength, this.day, run.map(row => row.word));
+        }
         this.revealing = true;
         this.animateReveal(rowIndex, states, () => {
             this.revealing = false;
-            if (guess === this.answer) {
-                this.finish(true);
-            } else if (this.rows.length >= MAX_GUESSES) {
-                this.finish(false);
+            if (this.rows !== run) return; // 翻牌期间换了题：这一局由 startDaily 从进度里恢复
+            if (this.isDecided()) {
+                this.finish(guess === this.answer);
             } else {
                 this.renderRows();
                 this.updateInputUi();
@@ -1102,10 +1121,10 @@ export class WordDailyGame {
         const hist = loadWordDailyHistory(this.langMode, this.wordLength);
         if (!hist || typeof hist !== 'object') return 0;
         let streak = 0;
-        const d = new Date();
+        let at = Date.now();
         // 今天没玩（或刚输）不影响此前连胜的展示；从最近一天往前数
         for (;;) {
-            const key = todayKeyDisplay(d.getTime());
+            const key = todayKeyDisplay(at);
             const v = hist[key];
             if (typeof v === 'number' && v > 0) {
                 streak++;
@@ -1114,7 +1133,7 @@ export class WordDailyGame {
             } else {
                 break;
             }
-            d.setDate(d.getDate() - 1);
+            at -= 24 * 3600 * 1000; // 按 UTC+8 的整天回退；本地 setDate 跨夏令时会漏一天或重数一天
             if (streak > 365) break;
         }
         return streak;
@@ -1126,7 +1145,7 @@ export class WordDailyGame {
         try {
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), 3000);
-            const mode = this.langMode === 'zh' ? 'zh' : `en-${this.wordLength}`;
+            const mode = globalReportMode(this.langMode, this.wordLength);
             await fetch(`${STATS_URL}/stats`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -1147,7 +1166,7 @@ export class WordDailyGame {
         try {
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), 3000);
-            const mode = this.langMode === 'zh' ? 'zh' : `en-${this.wordLength}`;
+            const mode = globalReportMode(this.langMode, this.wordLength);
             const res = await fetch(`${STATS_URL}/stats?day=${this.day}&mode=${mode}`, {
                 signal: controller.signal,
                 mode: 'cors'
@@ -1181,7 +1200,7 @@ export class WordDailyGame {
                 ? `${Math.round((stats.wins / stats.played) * 100)}%`
                 : '—';
         }
-        if (this.el['st-cur']) this.el['st-cur'].textContent = String(stats.curStreak);
+        if (this.el['st-cur']) this.el['st-cur'].textContent = String(this.computeStreak()); // 存档值是上次完赛时的，断签后不会自己归零
         if (this.el['st-max']) this.el['st-max'].textContent = String(stats.maxStreak);
         this.renderDistribution(stats);
 
@@ -1307,23 +1326,7 @@ export class WordDailyGame {
             // 用户取消则不复制
             return;
         }
-        try {
-            await navigator.clipboard.writeText(text);
-            this.showToast(this.TEXT.copied);
-        } catch (e) {
-            try {
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                ta.style.cssText = 'position:fixed;opacity:0;left:-999px;top:-999px;';
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand('copy');
-                ta.remove();
-                this.showToast(this.TEXT.copied);
-            } catch (e2) {
-                // 复制失败
-            }
-        }
+        if (await copyResultText(text)) this.showToast(this.TEXT.copied);
     }
 
     /* ── toast ── */

@@ -50,7 +50,7 @@ const DIST_SUITE = new Set([
     'verify-sidebar-family',
     'verify-chrome', 'verify-theme', 'verify-desktop-frame', 'verify-stats-drawer', 'verify-immersive',
     'verify-start-menus', 'smoke-index', 'smoke-carrot-pull', 'smoke-needle-awn', 'smoke-tower-defense',
-    'smoke-sword-flight', 'verify-topbar-overflow', 'verify-contextual-restart', 'verify-scoreboard-results',
+    'smoke-sword-flight', 'smoke-reversi', 'verify-topbar-overflow', 'verify-contextual-restart', 'verify-scoreboard-results',
     'smoke-scoreboard-dialog', 'verify-scoreboard-embedded-batch', 'verify-scoreboard-daily-batch',
     'verify-scoreboard-classic-batch', 'verify-result-overlays-browser', 'verify-star-level-grid-browser',
 ]);
@@ -99,7 +99,7 @@ export function discover() {
                 name,
                 script,
                 args: [],
-                needsServer: /puppeteer-core|\.\/lib\/(?:browser|game-test)\.mjs/.test(source),
+                needsServer: /puppeteer-core|\.\/lib\/(?:browser|game-test|smoke-page)\.mjs/.test(source),
                 pages: /\.\/lib\/page-filter\.mjs/.test(source),
                 games: inferGames(name),
                 ...(budget ? { timeoutMs: Number(budget[1]) } : {}),

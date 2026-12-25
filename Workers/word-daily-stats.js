@@ -1,7 +1,8 @@
 // Cloudflare Worker for Word Daily — global daily battle report (aggregate only)
 // KV Namespace binding: WORD_STATS
 // POST /stats {day, mode, win, rows}  -> increments counters
-// GET  /stats?day=YYYY-MM-DD&mode=en|zh -> { p, w, d: [n1..n6] }
+// GET  /stats?day=YYYY-MM-DD&mode=<mode> -> { p, w, d: [n1..n6] }
+// mode: zh | en-4 | en-5 | en-6（英文按字长分三题，各记各的）；en 只为旧客户端保留
 // Deploy separately: npx wrangler deploy -c Workers/wrangler-word-daily.jsonc
 
 const ALLOWED_ORIGINS = [
@@ -10,6 +11,9 @@ const ALLOWED_ORIGINS = [
 ];
 
 const MAX_GUESSES = 6;
+// ⚠ 必须覆盖客户端 globalReportMode() 能产出的每一个值 —— 两边曾经对不上，
+//   英文战报的读写全部 400（tests/verify-word-daily-stats.mjs 锁住这件事）
+const MODES = new Set(['zh', 'en', 'en-4', 'en-5', 'en-6']);
 
 function getOrigin(request) {
   return request.headers.get('Origin') || '';
@@ -31,7 +35,7 @@ function isValidDay(day) {
 }
 
 function isValidMode(mode) {
-  return mode === 'en' || mode === 'zh';
+  return MODES.has(mode);
 }
 
 async function readStats(env, key) {
@@ -77,7 +81,7 @@ export default {
         }
         const isWin = win === true;
         const rowsUsed = Number(rows);
-        if (!Number.isFinite(rowsUsed) || rowsUsed < 1 || rowsUsed > MAX_GUESSES) {
+        if (!Number.isInteger(rowsUsed) || rowsUsed < 1 || rowsUsed > MAX_GUESSES) {
           return new Response('Invalid', { status: 400, headers: cors });
         }
 
@@ -98,10 +102,9 @@ export default {
     }
 
     if (request.method === 'GET' && url.pathname === '/stats') {
-      let day = url.searchParams.get('day') || '';
+      const day = url.searchParams.get('day') || '';
       const mode = url.searchParams.get('mode') || 'en';
-      if (!isValidDay(day)) day = '';
-      if (!isValidMode(mode)) {
+      if (!isValidDay(day) || !isValidMode(mode)) {
         return new Response('Invalid', { status: 400, headers: cors });
       }
       const key = `d-${day}-${mode}`;
