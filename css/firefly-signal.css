@@ -464,3 +464,39 @@ body.fs-body {
 
     .fs-result { animation: none; }
 }
+
+/* 局内状态归舞台：本页对 stage-status.css 共享骨架的补充（docs/contracts/chrome.md §1.1）。
+   必须留在 @layer contracts：要压过本页未分层的声明，且让位给后加载的 mobile-fit.css。 */
+@layer contracts {
+    /* 萤火信号：固定的游戏名在顶栏，变化的关卡标签是天空 HUD 的第三列。
+       用真实左圆环 / 右信号组的固有宽度分配中间剩余空间，避免依赖固定
+       bottom / max-width 常数：第三关八颗信号点与英文关卡名也不会相压。 */
+    .fs-stage .fs-hud:not(.hidden) {
+        display: grid !important;
+        grid-template-columns: max-content minmax(0, 1fr) max-content;
+        align-items: start;
+        column-gap: 8px;
+    }
+
+    .fs-hud > #fs-level-pill {
+        min-width: 0;
+        max-width: 100%;
+        justify-self: center;
+        align-self: start;
+        margin-top: 3px;
+        padding: 5px 9px;
+        border: 1px solid var(--fs-glass-line);
+        border-radius: 999px;
+        background: var(--fs-glass);
+        backdrop-filter: blur(8px);
+        text-align: center;
+        pointer-events: none;
+    }
+
+    @media (width <= 420px) {
+        .fs-hud > #fs-level-pill {
+            font-size: 11px !important;
+            letter-spacing: 0.02em !important;
+        }
+    }
+}

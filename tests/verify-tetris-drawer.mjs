@@ -189,7 +189,7 @@ for (const vp of VIEWPORTS) {
             && t.display === 'flex'
             && t.flexDirection === 'row'
             // 2026-10-21 局内状态归舞台：分数胶囊从顶栏中槽搬到棋盘上方的状态行，
-            // 改为不折行（css/stage-status.css ⑦：长高会把棋盘推到固定底栏下面）
+            // 改为不折行（css/tetris.css：长高会把棋盘推到固定底栏下面）
             && t.flexWrap === 'nowrap'
             && t.alignItems === 'center'
             && t.rowGap === '2px'

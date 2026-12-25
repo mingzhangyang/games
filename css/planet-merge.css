@@ -384,3 +384,35 @@ body {
     --frame-shell-max: calc(var(--stage-w) + var(--frame-main-gap) + var(--frame-side) + 24px);
     --frame-stage-cap: min(var(--stage-w), calc(100% - var(--frame-main-gap) - var(--frame-side)));
 }
+
+/* 局内状态归舞台：本页对 stage-status.css 共享骨架的补充（docs/contracts/chrome.md §1.1）。
+   必须留在 @layer contracts：要压过本页未分层的声明，且让位给后加载的 mobile-fit.css。 */
+@layer contracts {
+    /* 星球合成：投放中的星球沿画布整条顶边左右移动，悬浮胶囊放在哪都会挡住它 ——
+       状态行随流排在画布上方（stage-status.css 的随流写法）。舞台改成「状态行 / 画布」两行网格，右上角「下一个」
+       (.pm-next-box, 页面里 top/right:10px 的绝对定位) 放进画布那一格，以网格区域为包含块，
+       天然贴着画布顶边，不靠写死的偏移量。状态行因此可以按需折行长高（320px 宽、七位数分数时
+       一行放不下），bindFrame 的 ResizeObserver 实测它的高度计入桌面预算。 */
+    .pm-stage:has(> .pm-stage-status) {
+        display: grid;
+        grid-template-columns: 100%;
+        align-content: start;
+        justify-items: center;
+    }
+
+    .pm-stage:has(> .pm-stage-status) > #pm-canvas,
+    .pm-stage:has(> .pm-stage-status) > .pm-next-box {
+        grid-row: 2;
+        grid-column: 1;
+    }
+
+    /* 移动/平板开始菜单使用 layout.css 的单格网格：画布、Next、状态和菜单都在
+       1/1，格高取菜单与画布较大值，不能让对局态的第二行定位在菜单期间生效。
+       只有菜单可见时回到共享契约；开局/返回菜单自动切换，无需 JS 调布局。 */
+    @media (width < 1024px) {
+        .pm-stage:has(> .game-overlay--menu:not(.hidden)) > #pm-canvas,
+        .pm-stage:has(> .game-overlay--menu:not(.hidden)) > .pm-next-box {
+            grid-area: 1 / 1;
+        }
+    }
+}
