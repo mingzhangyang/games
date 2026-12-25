@@ -3,74 +3,74 @@
    Cyber-Ink Martial Precision Action Game
    ───────────────────────────────────────────── */
 
-:root {
-    --color-border: rgb(135, 190, 199, 0.26);
-    --color-needle: #9bdce6;
-    --color-needle-light: #e4fbff;
-    --color-awn: #e2b35c;
-    --color-awn-light: #ffedb1;
-    --color-text: #edf5f3;
-    --color-text-muted: #9eb3b5;
-    --color-gold: #e6bd70;
-}
-
-body {
-    background: linear-gradient(160deg, #07131b 0%, #0b2028 52%, #101b22 100%);
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    color: var(--color-text);
-}
-
-/* ── 顶栏 HUD ── */
-
-@media (hover: hover) {
-    .na-icon-btn:hover {
-        background: rgb(255, 255, 255, 0.14);
-        border-color: rgb(56, 189, 248, 0.4);
-    }
-}
-
-.na-stage-label {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: var(--color-needle);
-    letter-spacing: 0.05em;
-    white-space: nowrap;
-}
-
-.na-mode-badge {
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--color-text-muted);
-}
-
-.na-hud-box {
-    background: rgb(8, 24, 31, 0.9);
-    border: 1px solid var(--color-border);
-    box-shadow: inset 0 1px rgb(255, 255, 255, 0.05);
-}
-
-.na-score-val {
-    font-size: 19px;
-    font-weight: 900;
-    font-variant-numeric: tabular-nums;
-    color: #fff;
-    min-width: 3ch;
-    text-align: right;
-    letter-spacing: 0.5px;
-}
-
-.na-combo-val {
-    font-size: 11.5px;
-    font-weight: 800;
-    color: var(--color-awn);
-    font-variant-numeric: tabular-nums;
-}
-
-/* ── 游戏主舞台 ── */
-
 @layer pages {
+    :root {
+        --color-border: rgb(135, 190, 199, 0.26);
+        --color-needle: #9bdce6;
+        --color-needle-light: #e4fbff;
+        --color-awn: #e2b35c;
+        --color-awn-light: #ffedb1;
+        --color-text: #edf5f3;
+        --color-text-muted: #9eb3b5;
+        --color-gold: #e6bd70;
+    }
+
+    body {
+        background: linear-gradient(160deg, #07131b 0%, #0b2028 52%, #101b22 100%);
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        color: var(--color-text);
+    }
+
+    /* ── 顶栏 HUD ── */
+
+    @media (hover: hover) {
+        .na-icon-btn:hover {
+            background: rgb(255, 255, 255, 0.14);
+            border-color: rgb(56, 189, 248, 0.4);
+        }
+    }
+
+    .na-stage-label {
+        font-size: 13.5px;
+        font-weight: 800;
+        color: var(--color-needle);
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+    }
+
+    .na-mode-badge {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--color-text-muted);
+    }
+
+    .na-hud-box {
+        background: rgb(8, 24, 31, 0.9);
+        border: 1px solid var(--color-border);
+        box-shadow: inset 0 1px rgb(255, 255, 255, 0.05);
+    }
+
+    .na-score-val {
+        font-size: 19px;
+        font-weight: 900;
+        font-variant-numeric: tabular-nums;
+        color: #fff;
+        min-width: 3ch;
+        text-align: right;
+        letter-spacing: 0.5px;
+    }
+
+    .na-combo-val {
+        font-size: 11.5px;
+        font-weight: 800;
+        color: var(--color-awn);
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* ── 游戏主舞台 ── */
+
     .na-stage {
         position: relative;
         aspect-ratio: var(--frame-ratio);
@@ -80,40 +80,38 @@ body {
         box-shadow: 0 16px 40px rgb(0, 0, 0, 0.58), 0 0 0 1px rgb(143, 196, 202, 0.08);
         border: 1.5px solid rgb(143, 196, 202, 0.22);
     }
-}
 
-.na-stage[data-art-state="loading"]::after {
-    content: "";
-    position: absolute;
-    right: 14px;
-    bottom: 14px;
-    width: 14px;
-    height: 14px;
-    box-sizing: border-box;
-    border: 1px solid rgb(224, 251, 255, 0.22);
-    border-top-color: rgb(224, 251, 255, 0.82);
-    border-radius: 50%;
-    background: rgb(4, 15, 21, 0.72);
-    pointer-events: none;
-    z-index: 8;
-    animation: na-art-loading-spin 0.8s linear infinite;
-}
-
-@keyframes na-art-loading-spin {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
     .na-stage[data-art-state="loading"]::after {
-        animation-duration: 1.6s;
+        content: "";
+        position: absolute;
+        right: 14px;
+        bottom: 14px;
+        width: 14px;
+        height: 14px;
+        box-sizing: border-box;
+        border: 1px solid rgb(224, 251, 255, 0.22);
+        border-top-color: rgb(224, 251, 255, 0.82);
+        border-radius: 50%;
+        background: rgb(4, 15, 21, 0.72);
+        pointer-events: none;
+        z-index: 8;
+        animation: na-art-loading-spin 0.8s linear infinite;
     }
-}
 
-/* 手机横屏：改为按视口高度定尺寸，避免画布纵向溢出、边玩边滚 */
-@media (orientation: landscape) and (height <= 640px) {
-    @layer pages {
+    @keyframes na-art-loading-spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .na-stage[data-art-state="loading"]::after {
+            animation-duration: 1.6s;
+        }
+    }
+
+    /* 手机横屏：改为按视口高度定尺寸，避免画布纵向溢出、边玩边滚 */
+    @media (orientation: landscape) and (height <= 640px) {
         .na-stage {
             height: min(640px, calc(100vh - 72px));
             /* ⚠️ width:auto 不能省。.game-stage 给的是 width:100%，这里再给 height，
@@ -124,625 +122,666 @@ body {
             max-width: 100%;
         }
     }
-}
 
-@layer pages {
     #na-canvas {
         display: block;
         width: 100%;
         height: 100%;
         touch-action: none;
     }
-}
 
-/* 舞台内部 HUD (血量、充能槽、姿态指示) */
-.na-in-hud {
-    position: absolute;
-    top: 10px;
-    left: 12px;
-    right: 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    pointer-events: none;
-    z-index: 5;
-}
+    /* 舞台内部 HUD (血量、充能槽、姿态指示) */
+    .na-in-hud {
+        position: absolute;
+        top: 10px;
+        left: 12px;
+        right: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        pointer-events: none;
+        z-index: 5;
+    }
 
-.na-lives-wrap {
-    display: flex;
-    gap: 4px;
-    align-items: center;
-}
+    .na-lives-wrap {
+        display: flex;
+        gap: 4px;
+        align-items: center;
+    }
 
-.na-heart {
-    width: 22px;
-    height: 22px;
-    transition: transform 0.2s, opacity 0.2s;
-}
+    .na-heart {
+        width: 22px;
+        height: 22px;
+        transition: transform 0.2s, opacity 0.2s;
+    }
 
-.na-life-icon {
-    display: block;
-    width: 100%;
-    height: 100%;
-}
+    .na-life-icon {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
 
-.na-heart.lost {
-    opacity: 0.25;
-    filter: grayscale(1);
-    transform: scale(0.85);
-}
+    .na-heart.lost {
+        opacity: 0.25;
+        filter: grayscale(1);
+        transform: scale(0.85);
+    }
 
-.na-ult-bar-wrap {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    background: rgb(0, 0, 0, 0.55);
-    border: 1px solid rgb(255, 255, 255, 0.15);
-    border-radius: 99px;
-    padding: 3px 8px 3px 6px;
-}
+    .na-ult-bar-wrap {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: rgb(0, 0, 0, 0.55);
+        border: 1px solid rgb(255, 255, 255, 0.15);
+        border-radius: 99px;
+        padding: 3px 8px 3px 6px;
+    }
 
-.na-ult-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    font-size: 10px;
-    font-weight: 800;
-    color: var(--color-awn);
-    letter-spacing: 0.5px;
-}
+    .na-ult-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        font-size: 10px;
+        font-weight: 800;
+        color: var(--color-awn);
+        letter-spacing: 0.5px;
+    }
 
-.na-lotus-icon,
-.na-stance-icon,
-.btn-icon-img {
-    display: block;
-    object-fit: contain;
-}
+    .na-lotus-icon,
+    .na-stance-icon,
+    .btn-icon-img {
+        display: block;
+        object-fit: contain;
+    }
 
-.na-lotus-icon { width: 18px; height: 18px; }
-.na-stance-icon { width: 20px; height: 20px; }
-.btn-icon-img { width: 22px; height: 22px; margin-bottom: 2px; }
+    .na-lotus-icon { width: 18px; height: 18px; }
+    .na-stance-icon { width: 20px; height: 20px; }
+    .btn-icon-img { width: 22px; height: 22px; margin-bottom: 2px; }
 
-.na-ult-bar-track {
-    width: 65px;
-    height: 6px;
-    background: rgb(255, 255, 255, 0.12);
-    border-radius: 99px;
-    overflow: hidden;
-}
+    .na-ult-bar-track {
+        width: 65px;
+        height: 6px;
+        background: rgb(255, 255, 255, 0.12);
+        border-radius: 99px;
+        overflow: hidden;
+    }
 
-.na-ult-bar-fill {
-    width: 0%;
-    height: 100%;
-    background: linear-gradient(90deg, #80c9d5, #d5a653, #f7e19c);
-    border-radius: 99px;
-    transition: width 0.15s ease-out;
-}
+    .na-ult-bar-fill {
+        width: 0%;
+        height: 100%;
+        background: linear-gradient(90deg, #80c9d5, #d5a653, #f7e19c);
+        border-radius: 99px;
+        transition: width 0.15s ease-out;
+    }
 
-.na-ult-bar-fill.ready {
-    animation: ultGlow 0.8s infinite alternate;
-}
+    .na-ult-bar-fill.ready {
+        animation: ultGlow 0.8s infinite alternate;
+    }
 
-@keyframes ultGlow {
-    from { box-shadow: 0 0 2px #d5a653; }
-    to { box-shadow: 0 0 8px #f7e19c; }
-}
+    @keyframes ultGlow {
+        from { box-shadow: 0 0 2px #d5a653; }
+        to { box-shadow: 0 0 8px #f7e19c; }
+    }
 
-.na-stance-chip {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    padding: 3px 8px;
-    border-radius: 99px;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-    border: 1px solid;
-    pointer-events: auto;
-    cursor: pointer;
-    backdrop-filter: blur(4px);
-    transition: background 0.15s, transform 0.1s;
-}
-.na-stance-chip:active { transform: scale(0.92); }
+    .na-stance-chip {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 8px;
+        border-radius: 99px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        border: 1px solid;
+        pointer-events: auto;
+        cursor: pointer;
+        backdrop-filter: blur(4px);
+        transition: background 0.15s, transform 0.1s;
+    }
+    .na-stance-chip:active { transform: scale(0.92); }
 
-.na-stance-chip.needle {
-    background: rgb(87, 160, 174, 0.17);
-    border-color: var(--color-needle);
-    color: var(--color-needle-light);
-    box-shadow: inset 0 1px rgb(255, 255, 255, 0.08);
-}
+    .na-stance-chip.needle {
+        background: rgb(87, 160, 174, 0.17);
+        border-color: var(--color-needle);
+        color: var(--color-needle-light);
+        box-shadow: inset 0 1px rgb(255, 255, 255, 0.08);
+    }
 
-.na-stance-chip.awn {
-    background: rgb(170, 123, 48, 0.18);
-    border-color: var(--color-awn);
-    color: var(--color-awn-light);
-    box-shadow: inset 0 1px rgb(255, 255, 255, 0.08);
-}
+    .na-stance-chip.awn {
+        background: rgb(170, 123, 48, 0.18);
+        border-color: var(--color-awn);
+        color: var(--color-awn-light);
+        box-shadow: inset 0 1px rgb(255, 255, 255, 0.08);
+    }
 
-/* 舞台浮动控制按钮 (移动端与触屏操作)；桌面精确指针设备无触控意义，隐藏 */
-.na-touch-controls {
-    position: absolute;
-    bottom: 14px;
-    left: 12px;
-    right: 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    pointer-events: none;
-    z-index: 6;
-}
-
-@media (hover: hover) and (pointer: fine) {
+    /* 舞台浮动控制按钮 (移动端与触屏操作)；桌面精确指针设备无触控意义，隐藏 */
     .na-touch-controls {
-        display: none;
+        position: absolute;
+        bottom: 14px;
+        left: 12px;
+        right: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        pointer-events: none;
+        z-index: 6;
     }
-}
 
-.na-touch-btn {
-    pointer-events: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 62px;
-    height: 62px;
-    border-radius: 50%;
-    background: rgb(8, 25, 32, 0.88);
-    border: 1.5px solid rgb(255, 255, 255, 0.2);
-    color: #fff;
-    font-family: inherit;
-    font-size: 10.5px;
-    font-weight: 800;
-    box-shadow: 0 6px 16px rgb(0, 0, 0, 0.45);
-    backdrop-filter: blur(6px);
-    cursor: pointer;
-    touch-action: manipulation;
-    transition: transform 0.08s, background 0.15s, border-color 0.15s;
-}
+    @media (hover: hover) and (pointer: fine) {
+        .na-touch-controls {
+            display: none;
+        }
+    }
 
-.na-touch-btn:active {
-    transform: scale(0.92);
-}
+    .na-touch-btn {
+        pointer-events: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 62px;
+        height: 62px;
+        border-radius: 50%;
+        background: rgb(8, 25, 32, 0.88);
+        border: 1.5px solid rgb(255, 255, 255, 0.2);
+        color: #fff;
+        font-family: inherit;
+        font-size: 10.5px;
+        font-weight: 800;
+        box-shadow: 0 6px 16px rgb(0, 0, 0, 0.45);
+        backdrop-filter: blur(6px);
+        cursor: pointer;
+        touch-action: manipulation;
+        transition: transform 0.08s, background 0.15s, border-color 0.15s;
+    }
 
-.na-touch-btn--dash {
-    border-color: var(--color-needle);
-    box-shadow: inset 0 1px rgb(255, 255, 255, 0.08);
-    background: rgb(74, 145, 159, 0.24);
-}
+    .na-touch-btn:active {
+        transform: scale(0.92);
+    }
 
-.na-touch-btn--stance {
-    border-color: var(--color-awn);
-    box-shadow: inset 0 1px rgb(255, 255, 255, 0.08);
-    background: rgb(167, 122, 53, 0.24);
-}
+    .na-touch-btn--dash {
+        border-color: var(--color-needle);
+        box-shadow: inset 0 1px rgb(255, 255, 255, 0.08);
+        background: rgb(74, 145, 159, 0.24);
+    }
 
-.na-touch-btn--ult {
-    width: 54px;
-    height: 54px;
-    border-color: #a855f7;
-    opacity: 0.45;
-    pointer-events: none;
-    transition: opacity 0.2s, box-shadow 0.2s, transform 0.1s;
-}
+    .na-touch-btn--stance {
+        border-color: var(--color-awn);
+        box-shadow: inset 0 1px rgb(255, 255, 255, 0.08);
+        background: rgb(167, 122, 53, 0.24);
+    }
 
-.na-touch-btn--ult.active {
-    opacity: 1;
-    pointer-events: auto;
-    border-color: #fef08a;
-    box-shadow: 0 0 12px rgb(254, 240, 138, 0.32);
-    background: rgb(167, 122, 53, 0.34);
-    animation: ultPulse 1s infinite alternate;
-}
+    .na-touch-btn--ult {
+        width: 54px;
+        height: 54px;
+        border-color: #a855f7;
+        opacity: 0.45;
+        pointer-events: none;
+        transition: opacity 0.2s, box-shadow 0.2s, transform 0.1s;
+    }
 
-@keyframes ultPulse {
-    from { transform: scale(1); }
-    to { transform: scale(1.08); }
-}
+    .na-touch-btn--ult.active {
+        opacity: 1;
+        pointer-events: auto;
+        border-color: #fef08a;
+        box-shadow: 0 0 12px rgb(254, 240, 138, 0.32);
+        background: rgb(167, 122, 53, 0.34);
+        animation: ultPulse 1s infinite alternate;
+    }
 
-/* ── 覆盖层 / 弹窗 (Start, Over, Levels, 1v1) ── */
-.na-overlay {
-    background: rgb(5, 16, 22, 0.78);
-    text-align: center;
-    transition: opacity 0.2s ease;
-}
+    @keyframes ultPulse {
+        from { transform: scale(1); }
+        to { transform: scale(1.08); }
+    }
 
-.na-overlay::-webkit-scrollbar-thumb {
-    background: rgb(255, 255, 255, 0.15);
-    border-radius: 2px;
-}
+    /* ── 覆盖层 / 弹窗 (Start, Over, Levels, 1v1) ── */
+    .na-overlay {
+        background: rgb(5, 16, 22, 0.78);
+        text-align: center;
+        transition: opacity 0.2s ease;
+    }
 
-.na-badge {
-    font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    padding: 4px 12px;
-    border-radius: 99px;
-    background: rgb(82, 145, 153, 0.12);
-    border: 1px solid rgb(143, 196, 202, 0.35);
-    color: var(--color-needle);
-    margin-bottom: 8px;
-    display: inline-block;
-}
+    .na-overlay::-webkit-scrollbar-thumb {
+        background: rgb(255, 255, 255, 0.15);
+        border-radius: 2px;
+    }
 
-.na-title {
-    font-size: 32px;
-    font-weight: 900;
-    color: #fff;
-    letter-spacing: 0.5px;
-    margin-bottom: 4px;
-}
-
-.na-subtitle {
-    font-size: 13px;
-    color: var(--color-text-muted);
-    letter-spacing: 1px;
-    margin-bottom: 14px;
-}
-
-.na-hero-art {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    margin-bottom: 12px;
-    animation: heroFloat 3s ease-in-out infinite alternate;
-}
-
-.na-hero-art img {
-    width: 56px;
-    height: 56px;
-    object-fit: contain;
-}
-
-@keyframes heroFloat {
-    from { transform: translateY(0); }
-    to { transform: translateY(-4px); }
-}
-
-.na-hero-divider {
-    font-size: 18px;
-    color: var(--color-gold);
-    font-weight: 900;
-}
-
-.na-howto-box {
-    background: rgb(255, 255, 255, 0.04);
-    border: 1px solid rgb(255, 255, 255, 0.08);
-    border-radius: 12px;
-    padding: 10px 14px;
-    font-size: 12px;
-    line-height: 1.6;
-    color: #cbd5e1;
-    margin-bottom: 16px;
-    text-align: left;
-}
-
-.na-howto-box b {
-    color: var(--color-awn-light);
-}
-
-.na-mode-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    width: 100%;
-    margin-bottom: 14px;
-}
-
-.na-mode-btn {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    padding: 12px 10px;
-    border-radius: 14px;
-    background: rgb(11, 31, 38, 0.82);
-    border: 1px solid rgb(143, 196, 202, 0.18);
-    color: #fff;
-    cursor: pointer;
-    font-family: inherit;
-    font-weight: 700;
-    font-size: 13.5px;
-    transition: all 0.15s ease;
-}
-
-.na-mode-btn .mode-icon {
-    font-size: 22px;
-}
-
-.na-mode-btn .mode-sub {
-    font-size: 10.5px;
-    color: var(--color-text-muted);
-    font-weight: normal;
-}
-
-.na-mode-btn:hover {
-    background: rgb(76, 139, 148, 0.18);
-    border-color: rgb(143, 196, 202, 0.42);
-    transform: translateY(-2px);
-}
-.na-mode-btn:active { transform: scale(0.97); }
-
-.na-mode-btn.highlight {
-    background: rgb(102, 127, 99, 0.22);
-    border-color: rgb(226, 179, 92, 0.45);
-}
-
-.na-mode-btn:disabled,
-.na-btn:disabled {
-    cursor: wait;
-    opacity: 0.52;
-    transform: none;
-}
-
-/* 关卡选择栅格 */
-.na-level-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 8px;
-    width: 100%;
-    margin: 10px 0 16px;
-}
-
-.na-level-chip {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 8px 4px;
-    background: rgb(255, 255, 255, 0.05);
-    border: 1px solid rgb(255, 255, 255, 0.1);
-    border-radius: 10px;
-    color: var(--color-text);
-    font-weight: 800;
-    font-size: 13px;
-    cursor: pointer;
-    transition: all 0.12s;
-}
-
-.na-level-chip.locked {
-    opacity: 0.35;
-    cursor: not-allowed;
-    border-color: transparent;
-}
-
-.na-level-chip.unlocked:hover {
-    background: rgb(56, 189, 248, 0.2);
-    border-color: var(--color-needle);
-    transform: scale(1.05);
-}
-
-.na-level-stars {
-    font-size: 9px;
-    margin-top: 2px;
-    color: #fbbf24;
-}
-
-/* 1v1 对决配置面板 */
-.na-duel-panel {
-    width: 100%;
-    background: rgb(255, 255, 255, 0.04);
-    border: 1px solid rgb(255, 255, 255, 0.1);
-    border-radius: 14px;
-    padding: 14px;
-    margin-bottom: 16px;
-    text-align: left;
-}
-
-.na-duel-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-}
-
-.na-duel-label {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--color-text-muted);
-}
-
-.na-diff-options {
-    display: flex;
-    gap: 6px;
-}
-
-.na-diff-btn {
-    padding: 4px 10px;
-    border-radius: 8px;
-    background: rgb(255, 255, 255, 0.06);
-    border: 1px solid rgb(255, 255, 255, 0.12);
-    color: #cbd5e1;
-    font-size: 11.5px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.12s;
-}
-
-.na-diff-btn.active {
-    background: var(--color-needle);
-    border-color: var(--color-needle-light);
-    color: #030712;
-}
-
-/* 结算卡片 (Game Over / Level Clear) */
-.na-card {
-    width: 100%;
-    max-width: 380px;
-    background: rgb(10, 27, 34, 0.96);
-    border: 1.5px solid rgb(143, 196, 202, 0.28);
-    border-radius: 18px;
-    padding: 22px 18px;
-    margin: auto 0;
-    box-shadow: 0 16px 36px rgb(0, 0, 0, 0.6);
-}
-
-.na-card-title {
-    font-size: 26px;
-    font-weight: 900;
-    margin-bottom: 4px;
-}
-
-.na-card-title.victory {
-    color: #fef08a;
-    text-shadow: 0 0 10px rgb(254, 240, 138, 0.28);
-}
-
-.na-card-title.defeat {
-    color: #f87171;
-    text-shadow: 0 0 10px rgb(248, 113, 113, 0.28);
-}
-
-.na-card-stars {
-    font-size: 22px;
-    margin-bottom: 12px;
-    letter-spacing: 4px;
-}
-
-.na-stats-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 16px;
-    text-align: left;
-}
-
-.na-stat-cell {
-    background: rgb(255, 255, 255, 0.04);
-    border-radius: 10px;
-    padding: 8px 10px;
-}
-
-.na-stat-label {
-    font-size: 10.5px;
-    color: var(--color-text-muted);
-    margin-bottom: 2px;
-}
-
-.na-stat-value {
-    font-size: 17px;
-    font-weight: 800;
-    color: #fff;
-    font-variant-numeric: tabular-nums;
-}
-
-.na-btn-row {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    width: 100%;
-}
-
-.na-btn {
-    flex: 1;
-    padding: 10px 14px;
-    border-radius: 12px;
-    font-size: 13.5px;
-    font-weight: 800;
-    cursor: pointer;
-    border: 1px solid rgb(255, 255, 255, 0.15);
-    background: rgb(255, 255, 255, 0.08);
-    color: #fff;
-    font-family: inherit;
-    transition: all 0.12s;
-}
-
-.na-btn:hover {
-    background: rgb(255, 255, 255, 0.16);
-    transform: translateY(-1px);
-}
-.na-btn:active { transform: scale(0.97); }
-
-.na-btn--primary {
-    background: #3f7f89;
-    border-color: #9bdce6;
-    box-shadow: inset 0 1px rgb(255, 255, 255, 0.16);
-}
-
-.na-btn--primary:hover {
-    background: #4f929b;
-}
-
-.na-btn--ghost {
-    background: transparent;
-    border-color: rgb(255, 255, 255, 0.2);
-}
-
-/* 名字输入行 */
-.na-name-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 12px 0 16px;
-    width: 100%;
-}
-
-.na-name-input {
-    flex: 1;
-    background: rgb(0, 0, 0, 0.4);
-    border: 1px solid rgb(255, 255, 255, 0.15);
-    border-radius: 10px;
-    padding: 8px 12px;
-    color: #fff;
-    font-family: inherit;
-    font-size: 13px;
-    outline: none;
-    transition: border-color 0.15s;
-}
-
-.na-name-input:focus {
-    border-color: var(--color-needle);
-}
-
-/* Toast 浮动提示 */
-.na-toast {
-    top: 55px;
-    background: rgb(11, 19, 43, 0.9);
-    border: 1px solid var(--color-needle);
-    box-shadow: 0 8px 20px rgb(0, 0, 0, 0.28);
-    padding: 6px 16px;
-    font-size: 12px;
-    font-weight: 800;
-    color: #fff;
-    transition: opacity 0.2s, transform 0.2s;
-}
-
-/* ── 桌面大屏布局（≥1024px）：舞台 + 侧边栏 ── */
-
-@media (width >= 1024px) {
-    .na-side-title {
+    .na-badge {
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        padding: 4px 12px;
+        border-radius: 99px;
+        background: rgb(82, 145, 153, 0.12);
+        border: 1px solid rgb(143, 196, 202, 0.35);
         color: var(--color-needle);
+        margin-bottom: 8px;
+        display: inline-block;
     }
 
-    .na-side-text b {
+    .na-title {
+        font-size: 32px;
+        font-weight: 900;
+        color: #fff;
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+    }
+
+    .na-subtitle {
+        font-size: 13px;
+        color: var(--color-text-muted);
+        letter-spacing: 1px;
+        margin-bottom: 14px;
+    }
+
+    .na-hero-art {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 12px;
+        animation: heroFloat 3s ease-in-out infinite alternate;
+    }
+
+    .na-hero-art img {
+        width: 56px;
+        height: 56px;
+        object-fit: contain;
+    }
+
+    @keyframes heroFloat {
+        from { transform: translateY(0); }
+        to { transform: translateY(-4px); }
+    }
+
+    .na-hero-divider {
+        font-size: 18px;
+        color: var(--color-gold);
+        font-weight: 900;
+    }
+
+    .na-howto-box {
+        background: rgb(255, 255, 255, 0.04);
+        border: 1px solid rgb(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 10px 14px;
+        font-size: 12px;
+        line-height: 1.6;
+        color: #cbd5e1;
+        margin-bottom: 16px;
+        text-align: left;
+    }
+
+    .na-howto-box b {
+        color: var(--color-awn-light);
+    }
+
+    .na-mode-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        width: 100%;
+        margin-bottom: 14px;
+    }
+
+    .na-mode-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 12px 10px;
+        border-radius: 14px;
+        background: rgb(11, 31, 38, 0.82);
+        border: 1px solid rgb(143, 196, 202, 0.18);
+        color: #fff;
+        cursor: pointer;
+        font-family: inherit;
+        font-weight: 700;
+        font-size: 13.5px;
+        transition: all 0.15s ease;
+    }
+
+    .na-mode-btn .mode-icon {
+        font-size: 22px;
+    }
+
+    .na-mode-btn .mode-sub {
+        font-size: 10.5px;
+        color: var(--color-text-muted);
+        font-weight: normal;
+    }
+
+    .na-mode-btn:hover {
+        background: rgb(76, 139, 148, 0.18);
+        border-color: rgb(143, 196, 202, 0.42);
+        transform: translateY(-2px);
+    }
+    .na-mode-btn:active { transform: scale(0.97); }
+
+    .na-mode-btn.highlight {
+        background: rgb(102, 127, 99, 0.22);
+        border-color: rgb(226, 179, 92, 0.45);
+    }
+
+    .na-mode-btn:disabled,
+    .na-btn:disabled {
+        cursor: wait;
+        opacity: 0.52;
+        transform: none;
+    }
+
+    /* 关卡选择栅格 */
+    .na-level-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+        width: 100%;
+        margin: 10px 0 16px;
+    }
+
+    .na-level-chip {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 4px;
+        background: rgb(255, 255, 255, 0.05);
+        border: 1px solid rgb(255, 255, 255, 0.1);
+        border-radius: 10px;
+        color: var(--color-text);
+        font-weight: 800;
+        font-size: 13px;
+        cursor: pointer;
+        transition: all 0.12s;
+    }
+
+    .na-level-chip.locked {
+        opacity: 0.35;
+        cursor: not-allowed;
+        border-color: transparent;
+    }
+
+    .na-level-chip.unlocked:hover {
+        background: rgb(56, 189, 248, 0.2);
+        border-color: var(--color-needle);
+        transform: scale(1.05);
+    }
+
+    .na-level-stars {
+        font-size: 9px;
+        margin-top: 2px;
+        color: #fbbf24;
+    }
+
+    /* 1v1 对决配置面板 */
+    .na-duel-panel {
+        width: 100%;
+        background: rgb(255, 255, 255, 0.04);
+        border: 1px solid rgb(255, 255, 255, 0.1);
+        border-radius: 14px;
+        padding: 14px;
+        margin-bottom: 16px;
+        text-align: left;
+    }
+
+    .na-duel-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+    .na-duel-label {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--color-text-muted);
+    }
+
+    .na-diff-options {
+        display: flex;
+        gap: 6px;
+    }
+
+    .na-diff-btn {
+        padding: 4px 10px;
+        border-radius: 8px;
+        background: rgb(255, 255, 255, 0.06);
+        border: 1px solid rgb(255, 255, 255, 0.12);
+        color: #cbd5e1;
+        font-size: 11.5px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.12s;
+    }
+
+    .na-diff-btn.active {
+        background: var(--color-needle);
+        border-color: var(--color-needle-light);
+        color: #030712;
+    }
+
+    /* 结算卡片 (Game Over / Level Clear) */
+    .na-card {
+        width: 100%;
+        max-width: 380px;
+        background: rgb(10, 27, 34, 0.96);
+        border: 1.5px solid rgb(143, 196, 202, 0.28);
+        border-radius: 18px;
+        padding: 22px 18px;
+        margin: auto 0;
+        box-shadow: 0 16px 36px rgb(0, 0, 0, 0.6);
+    }
+
+    .na-card-title {
+        font-size: 26px;
+        font-weight: 900;
+        margin-bottom: 4px;
+    }
+
+    .na-card-title.victory {
         color: #fef08a;
+        text-shadow: 0 0 10px rgb(254, 240, 138, 0.28);
     }
 
-    .na-side-row {
-        border-bottom: 1px dashed rgb(255, 255, 255, 0.08);
+    .na-card-title.defeat {
+        color: #f87171;
+        text-shadow: 0 0 10px rgb(248, 113, 113, 0.28);
     }
 
-    .na-side-row:last-child {
-        border-bottom: none;
+    .na-card-stars {
+        font-size: 22px;
+        margin-bottom: 12px;
+        letter-spacing: 4px;
     }
 
-    .na-side-row b {
+    .na-stats-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 16px;
+        text-align: left;
+    }
+
+    .na-stat-cell {
+        background: rgb(255, 255, 255, 0.04);
+        border-radius: 10px;
+        padding: 8px 10px;
+    }
+
+    .na-stat-label {
+        font-size: 10.5px;
+        color: var(--color-text-muted);
+        margin-bottom: 2px;
+    }
+
+    .na-stat-value {
+        font-size: 17px;
+        font-weight: 800;
         color: #fff;
         font-variant-numeric: tabular-nums;
     }
-}
 
-/* ── 移动端小屏微调（≤480px） ── */
-@media (width <= 480px) {
-    .na-stage-label { font-size: 12px; }
-    .na-score-val { font-size: 16px; }
-    .na-title { font-size: 26px; }
-    .na-mode-btn { font-size: 12.5px; padding: 10px 6px; }
-    .na-mode-btn .mode-icon { font-size: 18px; }
-    .na-touch-btn { width: 56px; height: 56px; font-size: 9.5px; }
-    .btn-icon-img { width: 19px; height: 19px; }
+    .na-btn-row {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .na-btn {
+        flex: 1;
+        padding: 10px 14px;
+        border-radius: 12px;
+        font-size: 13.5px;
+        font-weight: 800;
+        cursor: pointer;
+        border: 1px solid rgb(255, 255, 255, 0.15);
+        background: rgb(255, 255, 255, 0.08);
+        color: #fff;
+        font-family: inherit;
+        transition: all 0.12s;
+    }
+
+    .na-btn:hover {
+        background: rgb(255, 255, 255, 0.16);
+        transform: translateY(-1px);
+    }
+    .na-btn:active { transform: scale(0.97); }
+
+    .na-btn--primary {
+        background: #3f7f89;
+        border-color: #9bdce6;
+        box-shadow: inset 0 1px rgb(255, 255, 255, 0.16);
+    }
+
+    .na-btn--primary:hover {
+        background: #4f929b;
+    }
+
+    .na-btn--ghost {
+        background: transparent;
+        border-color: rgb(255, 255, 255, 0.2);
+    }
+
+    /* 名字输入行 */
+    .na-name-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 12px 0 16px;
+        width: 100%;
+    }
+
+    .na-name-input {
+        flex: 1;
+        background: rgb(0, 0, 0, 0.4);
+        border: 1px solid rgb(255, 255, 255, 0.15);
+        border-radius: 10px;
+        padding: 8px 12px;
+        color: #fff;
+        font-family: inherit;
+        font-size: 13px;
+        outline: none;
+        transition: border-color 0.15s;
+    }
+
+    .na-name-input:focus {
+        border-color: var(--color-needle);
+    }
+
+    /* Toast 浮动提示 */
+    .na-toast {
+        top: 55px;
+        background: rgb(11, 19, 43, 0.9);
+        border: 1px solid var(--color-needle);
+        box-shadow: 0 8px 20px rgb(0, 0, 0, 0.28);
+        padding: 6px 16px;
+        font-size: 12px;
+        font-weight: 800;
+        color: #fff;
+        transition: opacity 0.2s, transform 0.2s;
+    }
+
+    /* ── 桌面大屏布局（≥1024px）：舞台 + 侧边栏 ── */
+
+    @media (width >= 1024px) {
+        .na-side-title {
+            color: var(--color-needle);
+        }
+
+        .na-side-text b {
+            color: #fef08a;
+        }
+
+        .na-side-row {
+            border-bottom: 1px dashed rgb(255, 255, 255, 0.08);
+        }
+
+        .na-side-row:last-child {
+            border-bottom: none;
+        }
+
+        .na-side-row b {
+            color: #fff;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+
+    /* ── 移动端小屏微调（≤480px） ── */
+    @media (width <= 480px) {
+        .na-stage-label { font-size: 12px; }
+        .na-score-val { font-size: 16px; }
+        .na-title { font-size: 26px; }
+        .na-mode-btn { font-size: 12.5px; padding: 10px 6px; }
+        .na-mode-btn .mode-icon { font-size: 18px; }
+        .na-touch-btn { width: 56px; height: 56px; font-size: 9.5px; }
+        .btn-icon-img { width: 19px; height: 19px; }
+    }
+
+    /* Touch hit-area expansion: keep visual size, guarantee >=44px tap target */
+
+    /* Virtual joystick (floating on left half of canvas, touch only) */
+    .na-joy {
+        position: absolute;
+        width: 112px;
+        height: 112px;
+        margin: -56px 0 0 -56px;
+        border-radius: 50%;
+        border: 1.5px solid rgb(56, 189, 248, 0.45);
+        background: rgb(15, 23, 42, 0.35);
+        pointer-events: none;
+        z-index: 30;
+    }
+
+    .na-joy-knob {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 48px;
+        height: 48px;
+        margin: -24px 0 0 -24px;
+        border-radius: 50%;
+        background: rgb(56, 189, 248, 0.55);
+        border: 1.5px solid rgb(255, 255, 255, 0.5);
+        transition: left 0.05s linear, top 0.05s linear;
+    }
+
+    .na-joy.hidden { display: none; }
+
+    /* ── 统一骨架参数（默认值与公共骨架见 css/layout.css） ── */
+    .na-shell {
+        --frame-max-wide: 960px;
+        --frame-stage: 480px;
+        --frame-side: 320px;
+        --frame-side-gap: 14px;
+        /* 桌面纵向预算（2026-09-19）：480×640 逻辑场 → 0.75 画幅 */
+        --frame-ratio: 0.75;
+        --frame-stage-h: 960px;
+        --frame-shell-max: calc(var(--stage-w) + var(--frame-main-gap) + var(--frame-side) + 24px);
+        --frame-stage-cap: min(var(--stage-w), calc(100% - var(--frame-main-gap) - var(--frame-side)));
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -752,51 +791,8 @@ body {
     }
 }
 
-/* Touch hit-area expansion: keep visual size, guarantee >=44px tap target */
-
-/* Virtual joystick (floating on left half of canvas, touch only) */
-.na-joy {
-    position: absolute;
-    width: 112px;
-    height: 112px;
-    margin: -56px 0 0 -56px;
-    border-radius: 50%;
-    border: 1.5px solid rgb(56, 189, 248, 0.45);
-    background: rgb(15, 23, 42, 0.35);
-    pointer-events: none;
-    z-index: 30;
-}
-
-.na-joy-knob {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 48px;
-    height: 48px;
-    margin: -24px 0 0 -24px;
-    border-radius: 50%;
-    background: rgb(56, 189, 248, 0.55);
-    border: 1.5px solid rgb(255, 255, 255, 0.5);
-    transition: left 0.05s linear, top 0.05s linear;
-}
-
-.na-joy.hidden { display: none; }
-
-/* ── 统一骨架参数（默认值与公共骨架见 css/layout.css） ── */
-.na-shell {
-    --frame-max-wide: 960px;
-    --frame-stage: 480px;
-    --frame-side: 320px;
-    --frame-side-gap: 14px;
-    /* 桌面纵向预算（2026-09-19）：480×640 逻辑场 → 0.75 画幅 */
-    --frame-ratio: 0.75;
-    --frame-stage-h: 960px;
-    --frame-shell-max: calc(var(--stage-w) + var(--frame-main-gap) + var(--frame-side) + 24px);
-    --frame-stage-cap: min(var(--stage-w), calc(100% - var(--frame-main-gap) - var(--frame-side)));
-}
-
 /* 局内状态归舞台：本页对 stage-status.css 共享骨架的补充（docs/contracts/chrome.md §1.1）。
-   必须留在 @layer contracts：要压过本页未分层的声明，且让位给后加载的 mobile-fit.css。 */
+   必须留在 @layer contracts：要压过本页 @layer pages 的声明，且让位给后加载的 mobile-fit.css。 */
 @layer contracts {
     /* 针尖对麦芒：模式·关卡与分数·连击合成一枚玻璃胶囊，居中贴舞台顶边；
        原有的局内 HUD（生命 / 姿态 / 极意）整体下移一行。 */

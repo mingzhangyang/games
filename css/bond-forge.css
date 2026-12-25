@@ -13,643 +13,645 @@
    见 js/bond-forge-molecules.js 的 ELEMENTS.color。
    ═══════════════════════════════════════════════════════════════ */
 
-/* theme:begin vars — 由 tools/generators/theme-varize.mjs 生成：深色 = 原值；浅色在下一块，需人工校准 */
-:root {
-    --bf-body-bg: radial-gradient(1100px 620px at 50% -8%, rgb(91, 141, 238, 0.16), transparent 62%),
-        radial-gradient(760px 520px at 12% 104%, rgb(192, 38, 211, 0.12), transparent 60%),
-        radial-gradient(680px 460px at 92% 88%, rgb(255, 159, 67, 0.09), transparent 60%),
-        linear-gradient(178deg, #0b0e22 0%, #0d1024 46%, #080a17 100%);
-    --bf-drag-box-bg: rgb(91, 141, 238, 0.13);
-    --bf-drag-box-border: 1px solid rgb(91, 141, 238, 0.3);
-    --bf-canvas-border: 1px solid rgb(120, 150, 240, 0.2);
-    --bf-canvas-bg: #0d1024;
-    --bf-canvas-shadow: 0 22px 60px rgb(0, 0, 0, 0.55),
-        inset 0 0 90px rgb(91, 141, 238, 0.07);
-    --bf-toast-bg: rgb(13, 16, 36, 0.94);
-    --bf-toast-border: 1px solid rgb(120, 150, 240, 0.26);
-    --bf-toast-shadow: 0 10px 30px rgb(0, 0, 0, 0.45);
-    --bf-overlay-bg: rgb(8, 10, 23, 0.9);
-    --bf-overlay-dim-bg: rgb(8, 10, 23, 0.78);
-    --bf-clear-veil: linear-gradient(to top, rgb(8, 10, 23, 0.94) 0%, rgb(8, 10, 23, 0.56) 32%, rgb(8, 10, 23, 0) 72%);
-    --bf-mode-bg: rgb(255, 255, 255, 0.06);
-    --bf-mode-border: 1px solid rgb(255, 255, 255, 0.14);
-    --bf-mode-hover-bg: rgb(255, 255, 255, 0.11);
-    --bf-chip-bg: rgb(255, 255, 255, 0.05);
-    --bf-chip-border: 1px solid rgb(255, 255, 255, 0.11);
-    --bf-chip-hover-bg: rgb(255, 255, 255, 0.1);
-    --bf-chip-is-done-bg: rgb(52, 211, 153, 0.16);
-    --bf-chip-is-done-border: rgb(52, 211, 153, 0.42);
-    --bf-card-bg: rgb(18, 22, 44, 0.97);
-    --bf-card-border: 1px solid rgb(120, 150, 240, 0.24);
-    --bf-card-shadow: 0 22px 60px rgb(0, 0, 0, 0.55);
-    --bf-btn-bg: rgb(255, 255, 255, 0.07);
-    --bf-btn-border: 1px solid rgb(255, 255, 255, 0.15);
-    --bf-btn-hover-bg: rgb(255, 255, 255, 0.12);
-    --bf-btn-primary-bg: linear-gradient(135deg, #405ecb, #66368e);
-    --bf-btn-primary-text: #fff;
-    --bf-btn-primary-border: rgb(255, 255, 255, 0.24);
-    --bf-btn-ghost-border: rgb(255, 255, 255, 0.18);
-    --bf-lb-bg: rgb(255, 255, 255, 0.045);
-    --bf-lb-border: 1px solid rgb(255, 255, 255, 0.1);
-    --bf-username-bg: rgb(255, 255, 255, 0.07);
-    --bf-username-border: 1px solid rgb(255, 255, 255, 0.16);
-    --bf-username-focus-border: rgb(91, 141, 238, 0.65);
-    --bf-username-focus-bg: rgb(255, 255, 255, 0.1);
-}
-/* theme:end vars */
-
-/* theme:begin light */
-:root[data-theme="light"] {
-    --bf-body-bg: radial-gradient(1100px 620px at 50% -8%, rgb(91, 141, 238, 0.16), transparent 62%),
-        radial-gradient(760px 520px at 12% 104%, rgb(192, 38, 211, 0.12), transparent 60%),
-        radial-gradient(680px 460px at 92% 88%, rgb(255, 159, 67, 0.09), transparent 60%),
-        linear-gradient(178deg, #eff0f6 0%, #eeeff5 46%, #f4f5f9 100%);
-    --bf-canvas-bg: #eeeff5;
-    --bf-canvas-shadow: 0 22px 60px rgb(15, 23, 42, 0.193),
-        inset 0 0 90px rgb(15, 23, 42, 0.04);
-    --bf-toast-bg: rgb(255, 255, 255, 0.98);
-    --bf-toast-shadow: 0 10px 30px rgb(15, 23, 42, 0.158);
-    --bf-overlay-bg: rgb(255, 255, 255, 0.98);
-    --bf-overlay-dim-bg: rgb(15, 23, 42, 0.32);
-    --bf-clear-veil: linear-gradient(to top, rgb(255, 255, 255, 0.9) 0%, rgb(255, 255, 255, 0.48) 32%, rgb(255, 255, 255, 0) 72%);
-    --bf-mode-bg: rgb(255, 255, 255, 0.73);
-    --bf-mode-border: 1px solid rgb(15, 23, 42, 0.154);
-    --bf-mode-hover-bg: rgb(255, 255, 255, 0.88);
-    --bf-chip-bg: rgb(255, 255, 255, 0.7);
-    --bf-chip-border: 1px solid rgb(15, 23, 42, 0.121);
-    --bf-chip-hover-bg: rgb(255, 255, 255, 0.85);
-    --bf-card-bg: rgb(255, 255, 255, 0.98);
-    --bf-card-shadow: 0 22px 60px rgb(15, 23, 42, 0.193);
-    --bf-btn-bg: rgb(255, 255, 255, 0.76);
-    --bf-btn-border: 1px solid rgb(15, 23, 42, 0.165);
-    --bf-btn-hover-bg: rgb(255, 255, 255, 0.91);
-    --bf-btn-primary-border: rgb(15, 23, 42, 0.2);
-    --bf-btn-ghost-border: rgb(15, 23, 42, 0.198);
-    --bf-lb-bg: rgb(255, 255, 255, 0.685);
-    --bf-lb-border: 1px solid rgb(15, 23, 42, 0.11);
-    --bf-username-bg: rgb(255, 255, 255, 0.76);
-    --bf-username-border: 1px solid rgb(15, 23, 42, 0.176);
-    --bf-username-focus-bg: rgb(255, 255, 255, 0.85);
-}
-/* theme:end light */
-
-body {
-    min-height: 100vh;
-    min-height: 100dvh;
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    color: var(--tok-text);
-    background:
-        var(--bf-body-bg);
-    background-attachment: fixed;
-    -webkit-font-smoothing: antialiased;
-    -webkit-tap-highlight-color: transparent;
-}
-
-/* ── 顶栏 ── */
-
-.bf-hud-level {
-    font-size: 12.5px;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    color: var(--tok-text-dim);
-    text-transform: uppercase;
-    white-space: nowrap;
-}
-
-.bf-drag-box {
-    display: flex;
-    align-items: baseline;
-    gap: 5px;
-    padding: 4px 13px;
-    border-radius: 12px;
-    background: var(--bf-drag-box-bg);
-    border: var(--bf-drag-box-border);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-}
-
-.bf-drag-value {
-    font-size: 17px;
-    font-weight: 800;
-    color: var(--tok-text);
-}
-
-.bf-par {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--tok-text-dim);
-}
-
-/* ── 舞台 / 画布 ── */
-
-#bf-canvas {
-    border: var(--bf-canvas-border);
-    background: var(--bf-canvas-bg);
-    box-shadow:
-        var(--bf-canvas-shadow);
-    touch-action: none;
-    cursor: grab;
-}
-
-#bf-canvas:active { cursor: grabbing; }
-
-/* ── 舞台内提示条 ── */
-.bf-toast {
-    top: 14px;
-    padding: 9px 18px;
-    max-width: calc(100% - 32px);
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 1.5;
-    text-align: center;
-    color: var(--tok-text);
-    background: var(--bf-toast-bg);
-    border: var(--bf-toast-border);
-    box-shadow: var(--bf-toast-shadow);
-    animation: bf-toast-in 0.24s ease;
-}
-
-@keyframes bf-toast-in {
-    from { opacity: 0; transform: translate(-50%, -8px); }
-    to   { opacity: 1; transform: translate(-50%, 0); }
-}
-
-/* ── 覆盖层通用 ── */
-.bf-overlay {
-    background: var(--bf-overlay-bg);
-    backdrop-filter: blur(9px);
-    -webkit-backdrop-filter: blur(9px);
-    text-align: center;
-}
-
-.bf-overlay-dim { background: var(--bf-overlay-dim-bg); }
-
-/* 通关结果：让分子保持在视觉中心，结算卡片退到舞台底部。
-   遮罩只给卡片提供一块轻微的落底渐变，不再用全屏 blur 把刚完成的结构抹掉。 */
-#bf-clear {
-    justify-content: flex-end;
-    padding: 16px 18px 22px;
-    background: var(--bf-clear-veil);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    pointer-events: none;
-}
-
-#bf-clear .bf-card { pointer-events: auto; }
-
-@keyframes bf-clear-in {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-#bf-clear:not(.hidden) .bf-card {
-    animation: bf-clear-in 0.24s ease-out both;
-}
-
-/* 开始界面 */
-.bf-title {
-    font-size: 30px;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    color: var(--tok-text);
-    line-height: 1.15;
-}
-
-.bf-subtitle {
-    font-size: 12.5px;
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--tok-text-dim);
-}
-
-.bf-hero {
-    font-size: 46px;
-    line-height: 1;
-    margin: 2px 0 4px;
-    filter: drop-shadow(0 0 18px rgb(91, 141, 238, 0.55));
-}
-
-.bf-howto {
-    max-width: 400px;
-    font-size: 12.5px;
-    line-height: 1.75;
-    color: var(--tok-text-dim);
-}
-
-.bf-mode-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 4px;
-}
-
-/* ⚠️ 图标 + 文案同排：必须 flex + gap + line-height:1，
-   否则 inline SVG 的基线会把文案顶偏（全站踩过的坑）。 */
-.bf-mode {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    min-height: 44px;
-    padding: 0 18px;
-    font-family: inherit;
-    font-size: 13.5px;
-    font-weight: 700;
-    line-height: 1;
-    color: var(--tok-text);
-    background: var(--bf-mode-bg);
-    border: var(--bf-mode-border);
-    border-radius: 12px;
-    cursor: pointer;
-    transition: background 0.15s, border-color 0.15s, transform 0.1s;
-}
-
-.bf-mode > svg { width: 17px; height: 17px; flex: 0 0 auto; }
-
-.bf-mode:hover { background: var(--bf-mode-hover-bg); }
-.bf-mode:active { transform: scale(0.97); }
-
-.bf-level-label {
-    font-size: 11.5px;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--tok-text-mute);
-    margin-top: 4px;
-}
-
-.bf-level-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 7px;
-    width: 100%;
-    max-width: 340px;
-}
-
-/* ⚠️ 类名必须与 JS 里拼的 'bf-chip' + (is-done ? ' is-done' : '') 完全一致；
-   不一致 = 样式整块失效 → 文字继承深色 → fg-audit 报「纯黑 N 处」。 */
-.bf-chip {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1px;
-    aspect-ratio: 1;
-    min-width: 0;
-    padding: 0;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 800;
-    line-height: 1.1;
-    color: var(--tok-text-dim);
-    background: var(--bf-chip-bg);
-    border: var(--bf-chip-border);
-    border-radius: 10px;
-    cursor: pointer;
-    transition: background 0.15s, border-color 0.15s, transform 0.1s;
-}
-
-.bf-chip::after {
-    content: '';
-    position: absolute;
-    inset: var(--tok-hit-pad);
-    border-radius: inherit;
-}
-
-.bf-chip:hover { background: var(--bf-chip-hover-bg); }
-.bf-chip:active { transform: scale(0.95); }
-
-.bf-chip.is-done {
-    color: var(--tok-text);
-    background: var(--bf-chip-is-done-bg);
-    border-color: var(--bf-chip-is-done-border);
-}
-
-.bf-chip-stars {
-    font-size: 8.5px;
-    letter-spacing: 0.06em;
-    line-height: 1;
-    color: var(--tok-gold);
-}
-
-.bf-daily-best {
-    min-height: 17px;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--tok-text-dim);
-}
-
-/* ── 结算卡片 ── */
-.bf-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 9px;
-    width: 100%;
-    max-width: 330px;
-    padding: 22px 20px;
-    background: var(--bf-card-bg);
-    border: var(--bf-card-border);
-    border-radius: 18px;
-    box-shadow: var(--bf-card-shadow);
-}
-
-.bf-card-title {
-    color: var(--tok-gold);
-}
-
-.bf-card-line {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: var(--tok-text);
-    font-variant-numeric: tabular-nums;
-}
-
-.bf-card-note {
-    max-width: 300px;
-    font-size: 12px;
-    line-height: 1.7;
-    color: var(--tok-text-dim);
-}
-
-.bf-overlay-title {
-    font-size: 22px;
-    font-weight: 800;
-    color: var(--tok-text);
-}
-
-.bf-over-score {
-    font-size: 46px;
-    font-weight: 800;
-    line-height: 1.05;
-    color: var(--tok-text);
-    font-variant-numeric: tabular-nums;
-}
-
-.bf-over-sub {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--tok-text-dim);
-}
-
-.bf-btn-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-}
-
-/* ⚠️ 按钮文案必须走 <span>，图标走 flex —— 参见 .bf-mode 注释 */
-.bf-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    min-height: 44px;
-    padding: 0 16px;
-    font-family: inherit;
-    font-size: 13.5px;
-    font-weight: 700;
-    line-height: 1;
-    color: var(--tok-text);
-    background: var(--bf-btn-bg);
-    border: var(--bf-btn-border);
-    border-radius: 12px;
-    cursor: pointer;
-    transition: background 0.15s, border-color 0.15s, transform 0.1s;
-}
-
-.bf-btn > svg { width: 15px; height: 15px; flex: 0 0 auto; }
-.bf-btn:hover { background: var(--bf-btn-hover-bg); }
-.bf-btn:active { transform: scale(0.97); }
-
-.bf-btn-primary {
-    background: var(--bf-btn-primary-bg);
-    border-color: var(--bf-btn-primary-border);
-    color: var(--bf-btn-primary-text);
-}
-
-.bf-btn-primary:hover { filter: brightness(1.12); }
-.bf-btn-ghost { background: transparent; border-color: var(--bf-btn-ghost-border); }
-
-/* ── 排行榜（每日结算内）：几何与排版由 layout.css 的 game-lb-* family 负责，这里只留调色板 ── */
-.bf-lb {
-    background: var(--bf-lb-bg);
-    border: var(--bf-lb-border);
-}
-
-.bf-lb-title {
-    color: var(--tok-text-dim);
-}
-
-.bf-lb-row {
-    color: var(--tok-text-dim);
-}
-
-.bf-lb-rank {
-    color: var(--tok-text-mute);
-}
-
-.bf-lb-name {
-    color: var(--tok-text);
-}
-
-.bf-lb-score {
-    color: var(--tok-text);
-}
-
-.bf-username {
-    background: var(--bf-username-bg);
-    border: var(--bf-username-border);
-}
-
-.bf-username:focus {
-    border-color: var(--bf-username-focus-border);
-    background: var(--bf-username-focus-bg);
-}
-
-/* ── 侧栏 ── */
-.bf-side-title {
-    color: var(--tok-text);
-}
-
-.bf-side-text { color: var(--tok-text-dim); }
-.bf-side-text b { color: var(--tok-text); }
-
-/* 元素小抄卡：默认展开、可折叠。整卡是个按钮头部 + 内容区。
-   ⚠️ 头部用 <button> 而非 <div>：折叠是状态开关，必须有 aria-expanded。 */
-.bf-cheat-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    width: 100%;
-    padding: 0;
-    font-family: inherit;
-    text-align: left;
-    color: var(--tok-text);
-    background: none;
-    border: none;
-    cursor: pointer;
-}
-
-.bf-cheat-head .game-side-title { margin-bottom: 0; }
-
-.bf-cheat-caret {
-    flex: 0 0 auto;
-    width: 16px;
-    height: 16px;
-    color: var(--tok-text-dim);
-    transition: transform 0.2s ease;
-}
-
-.bf-cheat-head[aria-expanded="false"] .bf-cheat-caret { transform: rotate(-90deg); }
-
-.bf-cheat-body {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    margin-top: 9px;
-    max-height: 260px;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--frame-scrollbar-thumb) transparent;
-}
-
-.bf-cheat-body[hidden] { display: none; }
-
-.bf-cheat-body::-webkit-scrollbar { width: 6px; }
-.bf-cheat-body::-webkit-scrollbar-track { background: transparent; }
-
-.bf-cheat-body::-webkit-scrollbar-thumb {
-    background: var(--frame-scrollbar-thumb);
-    border-radius: 99px;
-}
-
-.bf-cheat-row {
-    display: flex;
-    align-items: baseline;
-    gap: 7px;
-    padding: 3px 0;
-    font-size: 11.5px;
-    color: var(--tok-text-dim);
-}
-
-.bf-cheat-sym {
-    flex: 0 0 20px;
-    font-size: 12.5px;
-    font-weight: 800;
-    color: var(--tok-text);
-}
-
-.bf-cheat-name {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.bf-cheat-val {
-    flex: 0 0 auto;
-    font-weight: 700;
-    color: var(--tok-text-dim);
-    font-variant-numeric: tabular-nums;
-}
-
-/* ── 页脚 ── */
-.bf-footer-hint { color: var(--tok-text-mute); }
-
-/* ── 窄屏 ── */
-@media (width <= 480px) {
-    body { background-attachment: scroll; }
-    .bf-title { font-size: 25px; }
-    .bf-hero { font-size: 38px; margin: 0 0 2px; }
-    .bf-howto { font-size: 12px; line-height: 1.7; }
-    .bf-mode { min-height: 40px; padding: 0 13px; font-size: 12.5px; gap: 6px; }
-    .bf-mode > svg { width: 15px; height: 15px; }
-    .bf-level-grid { gap: 5px; max-width: 100%; }
-    .bf-chip { font-size: 12.5px; }
-    .bf-card { padding: 17px 14px; gap: 7px; }
-    .bf-btn { min-height: 40px; padding: 0 13px; font-size: 12.5px; }
-    .bf-over-score { font-size: 38px; }
-    .bf-overlay { padding: 14px; gap: 8px; }
-    .bf-hud-level { font-size: 11.5px; }
-    .bf-drag-value { font-size: 15px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .bf-toast { animation: none; }
-    #bf-clear:not(.hidden) .bf-card { animation: none; }
-    .bf-mode, .bf-btn, .bf-chip, .bf-cheat-caret { transition: none; }
-    .bf-mode:active, .bf-btn:active, .bf-chip:active { transform: none; }
-}
-
-/* ═══════════════════════════════════════════════════════════════
-   桌面纵向预算（opt-in）：覆盖 --frame-shell-max / --frame-stage-cap
-   才消费 layout.css 的 --stage-w；否者回落旧契约。
-   画幅比 = 520 / 680 ≈ 0.7647
-   ═══════════════════════════════════════════════════════════════ */
-.bf-shell {
-    --frame-max-wide: 980px;
-    --frame-stage: 520px;
-    --frame-side: 300px;
-    --frame-side-gap: 14px;
-    --frame-ratio: 0.7647;
-    --frame-stage-h: 960px;
-    --frame-shell-max: calc(var(--stage-w) + var(--frame-main-gap) + var(--frame-side) + 24px);
-    --frame-stage-cap: min(var(--stage-w), calc(100% - var(--frame-main-gap) - var(--frame-side)));
-}
-
-/* ── 画布调色板（js/bond-forge.js 经 bindPalette 读取；docs/contracts/theme.md §2.4）──
-   深色 = 迁移前 JS 里的字面量，逐字不变；浅色在下方覆盖 */
-:root {
-    --bf-cv-bg-top: #141a38;
-    --bf-cv-bg-bottom: #0a0c1c;
-    --bf-cv-ionic-bond: rgb(167,139,250,0.55);
-    --bf-cv-bond: rgb(200,215,255,0.85);
-    --bf-cv-charge-pos: rgb(255,159,67,0.95);
-    --bf-cv-charge-neg: rgb(96,165,250,0.95);
-    --bf-cv-charge-ring: rgb(10,12,28,0.85);
-    --bf-cv-charge-text: #10142a;
-    --bf-cv-preview-bg: #13232e;
-    --bf-cv-preview-text: #edf4f8;
-    --bf-cv-reject: #ff8898;
-    --bf-cv-atom-outline: rgb(8,10,24,0.9);
-    --bf-cv-select-ring: rgb(64,216,255,0.5);
-    --bf-cv-tray-bg: rgb(12,16,38,0.72);
-    --bf-cv-tray-border: rgb(120,150,240,0.22);
-    --bf-cv-tray-sep: rgb(120,150,240,0.16);
-    --bf-cv-tint: rgb(120,150,240,0.10);
-    --bf-cv-tray-slot-border: rgb(120,150,240,0.38);
-    --bf-cv-snap: rgb(52,211,153,0.8);
-    --bf-cv-top-light: rgb(150,190,255,0.16);
-    --bf-cv-top-light-out: rgb(150,190,255,0);
-}
-
-:root[data-theme="light"] {
-    --bf-cv-bg-top: #f5f7fc;
-    --bf-cv-bg-bottom: #e5e9f2;
-    --bf-cv-ionic-bond: rgb(124,58,237,0.5);
-    --bf-cv-bond: rgb(40,52,84,0.8);
-    --bf-cv-charge-pos: rgb(245,140,40,0.95);
-    --bf-cv-charge-neg: rgb(70,140,240,0.95);
-    --bf-cv-charge-ring: rgb(15,23,42,0.55);
-    --bf-cv-preview-bg: #f4f7fb;
-    --bf-cv-preview-text: #17213a;
-    --bf-cv-reject: #b4233f;
-    --bf-cv-atom-outline: rgb(15,23,42,0.55);
-    --bf-cv-select-ring: rgb(11,132,173,0.55);
-    --bf-cv-tray-bg: rgb(255,255,255,0.82);
-    --bf-cv-tray-border: rgb(60,80,150,0.22);
-    --bf-cv-tray-sep: rgb(60,80,150,0.14);
-    --bf-cv-tint: rgb(60,80,150,0.08);
-    --bf-cv-tray-slot-border: rgb(60,80,150,0.3);
-    --bf-cv-snap: rgb(5,150,105,0.8);
-    --bf-cv-top-light: rgb(255,255,255,0.7);
-    --bf-cv-top-light-out: rgb(255,255,255,0);
+@layer pages {
+    /* theme:begin vars — 由 tools/generators/theme-varize.mjs 生成：深色 = 原值；浅色在下一块，需人工校准 */
+    :root {
+        --bf-body-bg: radial-gradient(1100px 620px at 50% -8%, rgb(91, 141, 238, 0.16), transparent 62%),
+            radial-gradient(760px 520px at 12% 104%, rgb(192, 38, 211, 0.12), transparent 60%),
+            radial-gradient(680px 460px at 92% 88%, rgb(255, 159, 67, 0.09), transparent 60%),
+            linear-gradient(178deg, #0b0e22 0%, #0d1024 46%, #080a17 100%);
+        --bf-drag-box-bg: rgb(91, 141, 238, 0.13);
+        --bf-drag-box-border: 1px solid rgb(91, 141, 238, 0.3);
+        --bf-canvas-border: 1px solid rgb(120, 150, 240, 0.2);
+        --bf-canvas-bg: #0d1024;
+        --bf-canvas-shadow: 0 22px 60px rgb(0, 0, 0, 0.55),
+            inset 0 0 90px rgb(91, 141, 238, 0.07);
+        --bf-toast-bg: rgb(13, 16, 36, 0.94);
+        --bf-toast-border: 1px solid rgb(120, 150, 240, 0.26);
+        --bf-toast-shadow: 0 10px 30px rgb(0, 0, 0, 0.45);
+        --bf-overlay-bg: rgb(8, 10, 23, 0.9);
+        --bf-overlay-dim-bg: rgb(8, 10, 23, 0.78);
+        --bf-clear-veil: linear-gradient(to top, rgb(8, 10, 23, 0.94) 0%, rgb(8, 10, 23, 0.56) 32%, rgb(8, 10, 23, 0) 72%);
+        --bf-mode-bg: rgb(255, 255, 255, 0.06);
+        --bf-mode-border: 1px solid rgb(255, 255, 255, 0.14);
+        --bf-mode-hover-bg: rgb(255, 255, 255, 0.11);
+        --bf-chip-bg: rgb(255, 255, 255, 0.05);
+        --bf-chip-border: 1px solid rgb(255, 255, 255, 0.11);
+        --bf-chip-hover-bg: rgb(255, 255, 255, 0.1);
+        --bf-chip-is-done-bg: rgb(52, 211, 153, 0.16);
+        --bf-chip-is-done-border: rgb(52, 211, 153, 0.42);
+        --bf-card-bg: rgb(18, 22, 44, 0.97);
+        --bf-card-border: 1px solid rgb(120, 150, 240, 0.24);
+        --bf-card-shadow: 0 22px 60px rgb(0, 0, 0, 0.55);
+        --bf-btn-bg: rgb(255, 255, 255, 0.07);
+        --bf-btn-border: 1px solid rgb(255, 255, 255, 0.15);
+        --bf-btn-hover-bg: rgb(255, 255, 255, 0.12);
+        --bf-btn-primary-bg: linear-gradient(135deg, #405ecb, #66368e);
+        --bf-btn-primary-text: #fff;
+        --bf-btn-primary-border: rgb(255, 255, 255, 0.24);
+        --bf-btn-ghost-border: rgb(255, 255, 255, 0.18);
+        --bf-lb-bg: rgb(255, 255, 255, 0.045);
+        --bf-lb-border: 1px solid rgb(255, 255, 255, 0.1);
+        --bf-username-bg: rgb(255, 255, 255, 0.07);
+        --bf-username-border: 1px solid rgb(255, 255, 255, 0.16);
+        --bf-username-focus-border: rgb(91, 141, 238, 0.65);
+        --bf-username-focus-bg: rgb(255, 255, 255, 0.1);
+    }
+    /* theme:end vars */
+
+    /* theme:begin light */
+    :root[data-theme="light"] {
+        --bf-body-bg: radial-gradient(1100px 620px at 50% -8%, rgb(91, 141, 238, 0.16), transparent 62%),
+            radial-gradient(760px 520px at 12% 104%, rgb(192, 38, 211, 0.12), transparent 60%),
+            radial-gradient(680px 460px at 92% 88%, rgb(255, 159, 67, 0.09), transparent 60%),
+            linear-gradient(178deg, #eff0f6 0%, #eeeff5 46%, #f4f5f9 100%);
+        --bf-canvas-bg: #eeeff5;
+        --bf-canvas-shadow: 0 22px 60px rgb(15, 23, 42, 0.193),
+            inset 0 0 90px rgb(15, 23, 42, 0.04);
+        --bf-toast-bg: rgb(255, 255, 255, 0.98);
+        --bf-toast-shadow: 0 10px 30px rgb(15, 23, 42, 0.158);
+        --bf-overlay-bg: rgb(255, 255, 255, 0.98);
+        --bf-overlay-dim-bg: rgb(15, 23, 42, 0.32);
+        --bf-clear-veil: linear-gradient(to top, rgb(255, 255, 255, 0.9) 0%, rgb(255, 255, 255, 0.48) 32%, rgb(255, 255, 255, 0) 72%);
+        --bf-mode-bg: rgb(255, 255, 255, 0.73);
+        --bf-mode-border: 1px solid rgb(15, 23, 42, 0.154);
+        --bf-mode-hover-bg: rgb(255, 255, 255, 0.88);
+        --bf-chip-bg: rgb(255, 255, 255, 0.7);
+        --bf-chip-border: 1px solid rgb(15, 23, 42, 0.121);
+        --bf-chip-hover-bg: rgb(255, 255, 255, 0.85);
+        --bf-card-bg: rgb(255, 255, 255, 0.98);
+        --bf-card-shadow: 0 22px 60px rgb(15, 23, 42, 0.193);
+        --bf-btn-bg: rgb(255, 255, 255, 0.76);
+        --bf-btn-border: 1px solid rgb(15, 23, 42, 0.165);
+        --bf-btn-hover-bg: rgb(255, 255, 255, 0.91);
+        --bf-btn-primary-border: rgb(15, 23, 42, 0.2);
+        --bf-btn-ghost-border: rgb(15, 23, 42, 0.198);
+        --bf-lb-bg: rgb(255, 255, 255, 0.685);
+        --bf-lb-border: 1px solid rgb(15, 23, 42, 0.11);
+        --bf-username-bg: rgb(255, 255, 255, 0.76);
+        --bf-username-border: 1px solid rgb(15, 23, 42, 0.176);
+        --bf-username-focus-bg: rgb(255, 255, 255, 0.85);
+    }
+    /* theme:end light */
+
+    body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        color: var(--tok-text);
+        background:
+            var(--bf-body-bg);
+        background-attachment: fixed;
+        -webkit-font-smoothing: antialiased;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ── 顶栏 ── */
+
+    .bf-hud-level {
+        font-size: 12.5px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        color: var(--tok-text-dim);
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .bf-drag-box {
+        display: flex;
+        align-items: baseline;
+        gap: 5px;
+        padding: 4px 13px;
+        border-radius: 12px;
+        background: var(--bf-drag-box-bg);
+        border: var(--bf-drag-box-border);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    .bf-drag-value {
+        font-size: 17px;
+        font-weight: 800;
+        color: var(--tok-text);
+    }
+
+    .bf-par {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--tok-text-dim);
+    }
+
+    /* ── 舞台 / 画布 ── */
+
+    #bf-canvas {
+        border: var(--bf-canvas-border);
+        background: var(--bf-canvas-bg);
+        box-shadow:
+            var(--bf-canvas-shadow);
+        touch-action: none;
+        cursor: grab;
+    }
+
+    #bf-canvas:active { cursor: grabbing; }
+
+    /* ── 舞台内提示条 ── */
+    .bf-toast {
+        top: 14px;
+        padding: 9px 18px;
+        max-width: calc(100% - 32px);
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.5;
+        text-align: center;
+        color: var(--tok-text);
+        background: var(--bf-toast-bg);
+        border: var(--bf-toast-border);
+        box-shadow: var(--bf-toast-shadow);
+        animation: bf-toast-in 0.24s ease;
+    }
+
+    @keyframes bf-toast-in {
+        from { opacity: 0; transform: translate(-50%, -8px); }
+        to   { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    /* ── 覆盖层通用 ── */
+    .bf-overlay {
+        background: var(--bf-overlay-bg);
+        backdrop-filter: blur(9px);
+        -webkit-backdrop-filter: blur(9px);
+        text-align: center;
+    }
+
+    .bf-overlay-dim { background: var(--bf-overlay-dim-bg); }
+
+    /* 通关结果：让分子保持在视觉中心，结算卡片退到舞台底部。
+       遮罩只给卡片提供一块轻微的落底渐变，不再用全屏 blur 把刚完成的结构抹掉。 */
+    #bf-clear {
+        justify-content: flex-end;
+        padding: 16px 18px 22px;
+        background: var(--bf-clear-veil);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        pointer-events: none;
+    }
+
+    #bf-clear .bf-card { pointer-events: auto; }
+
+    @keyframes bf-clear-in {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    #bf-clear:not(.hidden) .bf-card {
+        animation: bf-clear-in 0.24s ease-out both;
+    }
+
+    /* 开始界面 */
+    .bf-title {
+        font-size: 30px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        color: var(--tok-text);
+        line-height: 1.15;
+    }
+
+    .bf-subtitle {
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--tok-text-dim);
+    }
+
+    .bf-hero {
+        font-size: 46px;
+        line-height: 1;
+        margin: 2px 0 4px;
+        filter: drop-shadow(0 0 18px rgb(91, 141, 238, 0.55));
+    }
+
+    .bf-howto {
+        max-width: 400px;
+        font-size: 12.5px;
+        line-height: 1.75;
+        color: var(--tok-text-dim);
+    }
+
+    .bf-mode-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 4px;
+    }
+
+    /* ⚠️ 图标 + 文案同排：必须 flex + gap + line-height:1，
+       否则 inline SVG 的基线会把文案顶偏（全站踩过的坑）。 */
+    .bf-mode {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 44px;
+        padding: 0 18px;
+        font-family: inherit;
+        font-size: 13.5px;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--tok-text);
+        background: var(--bf-mode-bg);
+        border: var(--bf-mode-border);
+        border-radius: 12px;
+        cursor: pointer;
+        transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .bf-mode > svg { width: 17px; height: 17px; flex: 0 0 auto; }
+
+    .bf-mode:hover { background: var(--bf-mode-hover-bg); }
+    .bf-mode:active { transform: scale(0.97); }
+
+    .bf-level-label {
+        font-size: 11.5px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--tok-text-mute);
+        margin-top: 4px;
+    }
+
+    .bf-level-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 7px;
+        width: 100%;
+        max-width: 340px;
+    }
+
+    /* ⚠️ 类名必须与 JS 里拼的 'bf-chip' + (is-done ? ' is-done' : '') 完全一致；
+       不一致 = 样式整块失效 → 文字继承深色 → fg-audit 报「纯黑 N 处」。 */
+    .bf-chip {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1px;
+        aspect-ratio: 1;
+        min-width: 0;
+        padding: 0;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 800;
+        line-height: 1.1;
+        color: var(--tok-text-dim);
+        background: var(--bf-chip-bg);
+        border: var(--bf-chip-border);
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .bf-chip::after {
+        content: '';
+        position: absolute;
+        inset: var(--tok-hit-pad);
+        border-radius: inherit;
+    }
+
+    .bf-chip:hover { background: var(--bf-chip-hover-bg); }
+    .bf-chip:active { transform: scale(0.95); }
+
+    .bf-chip.is-done {
+        color: var(--tok-text);
+        background: var(--bf-chip-is-done-bg);
+        border-color: var(--bf-chip-is-done-border);
+    }
+
+    .bf-chip-stars {
+        font-size: 8.5px;
+        letter-spacing: 0.06em;
+        line-height: 1;
+        color: var(--tok-gold);
+    }
+
+    .bf-daily-best {
+        min-height: 17px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--tok-text-dim);
+    }
+
+    /* ── 结算卡片 ── */
+    .bf-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 9px;
+        width: 100%;
+        max-width: 330px;
+        padding: 22px 20px;
+        background: var(--bf-card-bg);
+        border: var(--bf-card-border);
+        border-radius: 18px;
+        box-shadow: var(--bf-card-shadow);
+    }
+
+    .bf-card-title {
+        color: var(--tok-gold);
+    }
+
+    .bf-card-line {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--tok-text);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .bf-card-note {
+        max-width: 300px;
+        font-size: 12px;
+        line-height: 1.7;
+        color: var(--tok-text-dim);
+    }
+
+    .bf-overlay-title {
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--tok-text);
+    }
+
+    .bf-over-score {
+        font-size: 46px;
+        font-weight: 800;
+        line-height: 1.05;
+        color: var(--tok-text);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .bf-over-sub {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--tok-text-dim);
+    }
+
+    .bf-btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    /* ⚠️ 按钮文案必须走 <span>，图标走 flex —— 参见 .bf-mode 注释 */
+    .bf-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 44px;
+        padding: 0 16px;
+        font-family: inherit;
+        font-size: 13.5px;
+        font-weight: 700;
+        line-height: 1;
+        color: var(--tok-text);
+        background: var(--bf-btn-bg);
+        border: var(--bf-btn-border);
+        border-radius: 12px;
+        cursor: pointer;
+        transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .bf-btn > svg { width: 15px; height: 15px; flex: 0 0 auto; }
+    .bf-btn:hover { background: var(--bf-btn-hover-bg); }
+    .bf-btn:active { transform: scale(0.97); }
+
+    .bf-btn-primary {
+        background: var(--bf-btn-primary-bg);
+        border-color: var(--bf-btn-primary-border);
+        color: var(--bf-btn-primary-text);
+    }
+
+    .bf-btn-primary:hover { filter: brightness(1.12); }
+    .bf-btn-ghost { background: transparent; border-color: var(--bf-btn-ghost-border); }
+
+    /* ── 排行榜（每日结算内）：几何与排版由 layout.css 的 game-lb-* family 负责，这里只留调色板 ── */
+    .bf-lb {
+        background: var(--bf-lb-bg);
+        border: var(--bf-lb-border);
+    }
+
+    .bf-lb-title {
+        color: var(--tok-text-dim);
+    }
+
+    .bf-lb-row {
+        color: var(--tok-text-dim);
+    }
+
+    .bf-lb-rank {
+        color: var(--tok-text-mute);
+    }
+
+    .bf-lb-name {
+        color: var(--tok-text);
+    }
+
+    .bf-lb-score {
+        color: var(--tok-text);
+    }
+
+    .bf-username {
+        background: var(--bf-username-bg);
+        border: var(--bf-username-border);
+    }
+
+    .bf-username:focus {
+        border-color: var(--bf-username-focus-border);
+        background: var(--bf-username-focus-bg);
+    }
+
+    /* ── 侧栏 ── */
+    .bf-side-title {
+        color: var(--tok-text);
+    }
+
+    .bf-side-text { color: var(--tok-text-dim); }
+    .bf-side-text b { color: var(--tok-text); }
+
+    /* 元素小抄卡：默认展开、可折叠。整卡是个按钮头部 + 内容区。
+       ⚠️ 头部用 <button> 而非 <div>：折叠是状态开关，必须有 aria-expanded。 */
+    .bf-cheat-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        padding: 0;
+        font-family: inherit;
+        text-align: left;
+        color: var(--tok-text);
+        background: none;
+        border: none;
+        cursor: pointer;
+    }
+
+    .bf-cheat-head .game-side-title { margin-bottom: 0; }
+
+    .bf-cheat-caret {
+        flex: 0 0 auto;
+        width: 16px;
+        height: 16px;
+        color: var(--tok-text-dim);
+        transition: transform 0.2s ease;
+    }
+
+    .bf-cheat-head[aria-expanded="false"] .bf-cheat-caret { transform: rotate(-90deg); }
+
+    .bf-cheat-body {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        margin-top: 9px;
+        max-height: 260px;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--frame-scrollbar-thumb) transparent;
+    }
+
+    .bf-cheat-body[hidden] { display: none; }
+
+    .bf-cheat-body::-webkit-scrollbar { width: 6px; }
+    .bf-cheat-body::-webkit-scrollbar-track { background: transparent; }
+
+    .bf-cheat-body::-webkit-scrollbar-thumb {
+        background: var(--frame-scrollbar-thumb);
+        border-radius: 99px;
+    }
+
+    .bf-cheat-row {
+        display: flex;
+        align-items: baseline;
+        gap: 7px;
+        padding: 3px 0;
+        font-size: 11.5px;
+        color: var(--tok-text-dim);
+    }
+
+    .bf-cheat-sym {
+        flex: 0 0 20px;
+        font-size: 12.5px;
+        font-weight: 800;
+        color: var(--tok-text);
+    }
+
+    .bf-cheat-name {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .bf-cheat-val {
+        flex: 0 0 auto;
+        font-weight: 700;
+        color: var(--tok-text-dim);
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* ── 页脚 ── */
+    .bf-footer-hint { color: var(--tok-text-mute); }
+
+    /* ── 窄屏 ── */
+    @media (width <= 480px) {
+        body { background-attachment: scroll; }
+        .bf-title { font-size: 25px; }
+        .bf-hero { font-size: 38px; margin: 0 0 2px; }
+        .bf-howto { font-size: 12px; line-height: 1.7; }
+        .bf-mode { min-height: 40px; padding: 0 13px; font-size: 12.5px; gap: 6px; }
+        .bf-mode > svg { width: 15px; height: 15px; }
+        .bf-level-grid { gap: 5px; max-width: 100%; }
+        .bf-chip { font-size: 12.5px; }
+        .bf-card { padding: 17px 14px; gap: 7px; }
+        .bf-btn { min-height: 40px; padding: 0 13px; font-size: 12.5px; }
+        .bf-over-score { font-size: 38px; }
+        .bf-overlay { padding: 14px; gap: 8px; }
+        .bf-hud-level { font-size: 11.5px; }
+        .bf-drag-value { font-size: 15px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .bf-toast { animation: none; }
+        #bf-clear:not(.hidden) .bf-card { animation: none; }
+        .bf-mode, .bf-btn, .bf-chip, .bf-cheat-caret { transition: none; }
+        .bf-mode:active, .bf-btn:active, .bf-chip:active { transform: none; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       桌面纵向预算（opt-in）：覆盖 --frame-shell-max / --frame-stage-cap
+       才消费 layout.css 的 --stage-w；否者回落旧契约。
+       画幅比 = 520 / 680 ≈ 0.7647
+       ═══════════════════════════════════════════════════════════════ */
+    .bf-shell {
+        --frame-max-wide: 980px;
+        --frame-stage: 520px;
+        --frame-side: 300px;
+        --frame-side-gap: 14px;
+        --frame-ratio: 0.7647;
+        --frame-stage-h: 960px;
+        --frame-shell-max: calc(var(--stage-w) + var(--frame-main-gap) + var(--frame-side) + 24px);
+        --frame-stage-cap: min(var(--stage-w), calc(100% - var(--frame-main-gap) - var(--frame-side)));
+    }
+
+    /* ── 画布调色板（js/bond-forge.js 经 bindPalette 读取；docs/contracts/theme.md §2.4）──
+       深色 = 迁移前 JS 里的字面量，逐字不变；浅色在下方覆盖 */
+    :root {
+        --bf-cv-bg-top: #141a38;
+        --bf-cv-bg-bottom: #0a0c1c;
+        --bf-cv-ionic-bond: rgb(167,139,250,0.55);
+        --bf-cv-bond: rgb(200,215,255,0.85);
+        --bf-cv-charge-pos: rgb(255,159,67,0.95);
+        --bf-cv-charge-neg: rgb(96,165,250,0.95);
+        --bf-cv-charge-ring: rgb(10,12,28,0.85);
+        --bf-cv-charge-text: #10142a;
+        --bf-cv-preview-bg: #13232e;
+        --bf-cv-preview-text: #edf4f8;
+        --bf-cv-reject: #ff8898;
+        --bf-cv-atom-outline: rgb(8,10,24,0.9);
+        --bf-cv-select-ring: rgb(64,216,255,0.5);
+        --bf-cv-tray-bg: rgb(12,16,38,0.72);
+        --bf-cv-tray-border: rgb(120,150,240,0.22);
+        --bf-cv-tray-sep: rgb(120,150,240,0.16);
+        --bf-cv-tint: rgb(120,150,240,0.10);
+        --bf-cv-tray-slot-border: rgb(120,150,240,0.38);
+        --bf-cv-snap: rgb(52,211,153,0.8);
+        --bf-cv-top-light: rgb(150,190,255,0.16);
+        --bf-cv-top-light-out: rgb(150,190,255,0);
+    }
+
+    :root[data-theme="light"] {
+        --bf-cv-bg-top: #f5f7fc;
+        --bf-cv-bg-bottom: #e5e9f2;
+        --bf-cv-ionic-bond: rgb(124,58,237,0.5);
+        --bf-cv-bond: rgb(40,52,84,0.8);
+        --bf-cv-charge-pos: rgb(245,140,40,0.95);
+        --bf-cv-charge-neg: rgb(70,140,240,0.95);
+        --bf-cv-charge-ring: rgb(15,23,42,0.55);
+        --bf-cv-preview-bg: #f4f7fb;
+        --bf-cv-preview-text: #17213a;
+        --bf-cv-reject: #b4233f;
+        --bf-cv-atom-outline: rgb(15,23,42,0.55);
+        --bf-cv-select-ring: rgb(11,132,173,0.55);
+        --bf-cv-tray-bg: rgb(255,255,255,0.82);
+        --bf-cv-tray-border: rgb(60,80,150,0.22);
+        --bf-cv-tray-sep: rgb(60,80,150,0.14);
+        --bf-cv-tint: rgb(60,80,150,0.08);
+        --bf-cv-tray-slot-border: rgb(60,80,150,0.3);
+        --bf-cv-snap: rgb(5,150,105,0.8);
+        --bf-cv-top-light: rgb(255,255,255,0.7);
+        --bf-cv-top-light-out: rgb(255,255,255,0);
+    }
 }

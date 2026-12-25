@@ -3,357 +3,362 @@
    夜庭墨绿底 + 玉青（#58c9a0）+ 露青（#9fe8ff）双主色
    ───────────────────────────────────────────── */
 
-/* theme:begin vars — 由 tools/generators/theme-varize.mjs 生成：深色 = 原值；浅色在下一块，需人工校准 */
-:root {
-    --sd-body-bg: radial-gradient(ellipse 70% 42% at 50% -8%, rgb(88, 201, 160, 0.12), transparent),
-        radial-gradient(ellipse 50% 30% at 85% 110%, rgb(159, 232, 255, 0.07), transparent),
-        linear-gradient(165deg, #0a1712 0%, var(--tok-bg-2) 55%, #0d1338 100%);
-    --sd-hud-level-text: #9fe8c8;
-    --game-cut-surface: rgb(0, 0, 0, 0.4);
-    --game-cut-stroke-color: rgb(255, 255, 255, 0.09);
-    --game-cut-value-color: var(--tok-text);
-    --sd-canvas-border: 1px solid rgb(143, 196, 170, 0.20);
-    --sd-canvas-shadow: 0 20px 52px rgb(0, 0, 0, 0.52), 0 0 0 1px rgb(188, 229, 204, 0.035);
-    --sd-toast-bg: linear-gradient(120deg, #9fe8c8, var(--tok-cyan));
-    --sd-toast-shadow: 0 8px 24px rgb(88, 201, 160, 0.35);
-    --sd-toast-warn-bg: linear-gradient(120deg, var(--tok-gold), #ff8a5c);
-    --sd-toast-warn-shadow: 0 8px 24px rgb(255, 138, 92, 0.35);
-    --sd-overlay-bg: rgb(5, 17, 16, 0.74);
-    --sd-overlay-dim-bg: rgb(5, 16, 15, 0.62);
-    --sd-title-bg: linear-gradient(120deg, #9fe8ff, #58c9a0 55%, #a78bfa);
-    --sd-mode-daily-shadow: 0 8px 24px rgb(52, 211, 153, 0.35);
-    --sd-chip-is-done-bg: rgb(88, 201, 160, 0.14);
-    --sd-chip-is-done-border: rgb(88, 201, 160, 0.38);
-    --sd-daily-best-text: #9fe8c8;
-    --sd-card-bg: rgb(10, 27, 24, 0.90);
-    --sd-card-border: 1px solid rgb(176, 220, 196, 0.18);
-    --sd-card-shadow: 0 24px 64px rgb(0, 0, 0, 0.46), inset 0 1px rgb(255, 255, 255, 0.04);
-    --game-over-glow-hue: rgb(159, 232, 255);
-    --sd-lb-bg: rgb(255, 255, 255, 0.045);
-    --sd-lb-border: 1px solid rgb(255, 255, 255, 0.1);
-    --sd-username-bg: rgb(255, 255, 255, 0.07);
-    --sd-username-border: 1px solid rgb(255, 255, 255, 0.14);
-    --sd-username-focus-border: rgb(88, 201, 160, 0.5);
-}
-/* theme:end vars */
+@layer pages {
+    /* theme:begin vars — 由 tools/generators/theme-varize.mjs 生成：深色 = 原值；浅色在下一块，需人工校准 */
+    :root {
+        --sd-body-bg: radial-gradient(ellipse 70% 42% at 50% -8%, rgb(88, 201, 160, 0.12), transparent),
+            radial-gradient(ellipse 50% 30% at 85% 110%, rgb(159, 232, 255, 0.07), transparent),
+            linear-gradient(165deg, #0a1712 0%, var(--tok-bg-2) 55%, #0d1338 100%);
+        --sd-hud-level-text: #9fe8c8;
+        --game-cut-surface: rgb(0, 0, 0, 0.4);
+        --game-cut-stroke-color: rgb(255, 255, 255, 0.09);
+        --game-cut-value-color: var(--tok-text);
+        --sd-canvas-border: 1px solid rgb(143, 196, 170, 0.20);
+        --sd-canvas-shadow: 0 20px 52px rgb(0, 0, 0, 0.52), 0 0 0 1px rgb(188, 229, 204, 0.035);
+        --sd-toast-bg: linear-gradient(120deg, #9fe8c8, var(--tok-cyan));
+        --sd-toast-shadow: 0 8px 24px rgb(88, 201, 160, 0.35);
+        --sd-toast-warn-bg: linear-gradient(120deg, var(--tok-gold), #ff8a5c);
+        --sd-toast-warn-shadow: 0 8px 24px rgb(255, 138, 92, 0.35);
+        --sd-overlay-bg: rgb(5, 17, 16, 0.74);
+        --sd-overlay-dim-bg: rgb(5, 16, 15, 0.62);
+        --sd-title-bg: linear-gradient(120deg, #9fe8ff, #58c9a0 55%, #a78bfa);
+        --sd-mode-daily-shadow: 0 8px 24px rgb(52, 211, 153, 0.35);
+        --sd-chip-is-done-bg: rgb(88, 201, 160, 0.14);
+        --sd-chip-is-done-border: rgb(88, 201, 160, 0.38);
+        --sd-daily-best-text: #9fe8c8;
+        --sd-card-bg: rgb(10, 27, 24, 0.90);
+        --sd-card-border: 1px solid rgb(176, 220, 196, 0.18);
+        --sd-card-shadow: 0 24px 64px rgb(0, 0, 0, 0.46), inset 0 1px rgb(255, 255, 255, 0.04);
+        --game-over-glow-hue: rgb(159, 232, 255);
+        --sd-lb-bg: rgb(255, 255, 255, 0.045);
+        --sd-lb-border: 1px solid rgb(255, 255, 255, 0.1);
+        --sd-username-bg: rgb(255, 255, 255, 0.07);
+        --sd-username-border: 1px solid rgb(255, 255, 255, 0.14);
+        --sd-username-focus-border: rgb(88, 201, 160, 0.5);
+    }
+    /* theme:end vars */
 
-/* theme:begin light */
-:root[data-theme="light"] {
-    --sd-body-bg: radial-gradient(ellipse 70% 42% at 50% -8%, rgb(88, 201, 160, 0.12), transparent),
-        radial-gradient(ellipse 50% 30% at 85% 110%, rgb(159, 232, 255, 0.07), transparent),
-        linear-gradient(165deg, #f4f8f6 0%, var(--tok-bg-2) 55%, #e6e8f2 100%);
-    --sd-hud-level-text: #047857;
-    --game-cut-surface: rgb(15, 23, 42, 0.1);
-    --game-cut-stroke-color: rgb(15, 23, 42, 0.099);
-    --sd-canvas-border: 1px solid rgb(88, 201, 160, 0.18);
-    --sd-canvas-shadow: 0 18px 50px rgb(15, 23, 42, 0.175), 0 0 46px rgb(15, 23, 42, 0.042);
-    --sd-toast-shadow: 0 8px 24px rgb(15, 23, 42, 0.122);
-    --sd-toast-warn-shadow: 0 8px 24px rgb(15, 23, 42, 0.122);
-    --sd-overlay-bg: rgb(247, 250, 247, 0.90);
-    --sd-overlay-dim-bg: rgb(15, 31, 30, 0.30);
-    --sd-title-bg: linear-gradient(120deg, #0b84ad, #1f8f6a 55%, #6d4fd6);
-    --sd-mode-daily-shadow: 0 8px 24px rgb(15, 23, 42, 0.122);
-    --sd-daily-best-text: #047857;
-    --sd-card-bg: rgb(250, 252, 249, 0.94);
-    --sd-card-border: 1px solid rgb(15, 23, 42, 0.132);
-    --sd-card-shadow: 0 22px 54px rgb(15, 23, 42, 0.18), inset 0 1px rgb(255, 255, 255, 0.7);
-    --game-over-glow-hue: transparent;
-    --sd-lb-bg: rgb(255, 255, 255, 0.685);
-    --sd-lb-border: 1px solid rgb(15, 23, 42, 0.11);
-    --sd-username-bg: rgb(255, 255, 255, 0.76);
-    --sd-username-border: 1px solid rgb(15, 23, 42, 0.154);
-}
-/* theme:end light */
+    /* theme:begin light */
+    :root[data-theme="light"] {
+        --sd-body-bg: radial-gradient(ellipse 70% 42% at 50% -8%, rgb(88, 201, 160, 0.12), transparent),
+            radial-gradient(ellipse 50% 30% at 85% 110%, rgb(159, 232, 255, 0.07), transparent),
+            linear-gradient(165deg, #f4f8f6 0%, var(--tok-bg-2) 55%, #e6e8f2 100%);
+        --sd-hud-level-text: #047857;
+        --game-cut-surface: rgb(15, 23, 42, 0.1);
+        --game-cut-stroke-color: rgb(15, 23, 42, 0.099);
+        --sd-canvas-border: 1px solid rgb(88, 201, 160, 0.18);
+        --sd-canvas-shadow: 0 18px 50px rgb(15, 23, 42, 0.175), 0 0 46px rgb(15, 23, 42, 0.042);
+        --sd-toast-shadow: 0 8px 24px rgb(15, 23, 42, 0.122);
+        --sd-toast-warn-shadow: 0 8px 24px rgb(15, 23, 42, 0.122);
+        --sd-overlay-bg: rgb(247, 250, 247, 0.90);
+        --sd-overlay-dim-bg: rgb(15, 31, 30, 0.30);
+        --sd-title-bg: linear-gradient(120deg, #0b84ad, #1f8f6a 55%, #6d4fd6);
+        --sd-mode-daily-shadow: 0 8px 24px rgb(15, 23, 42, 0.122);
+        --sd-daily-best-text: #047857;
+        --sd-card-bg: rgb(250, 252, 249, 0.94);
+        --sd-card-border: 1px solid rgb(15, 23, 42, 0.132);
+        --sd-card-shadow: 0 22px 54px rgb(15, 23, 42, 0.18), inset 0 1px rgb(255, 255, 255, 0.7);
+        --game-over-glow-hue: transparent;
+        --sd-lb-bg: rgb(255, 255, 255, 0.685);
+        --sd-lb-border: 1px solid rgb(15, 23, 42, 0.11);
+        --sd-username-bg: rgb(255, 255, 255, 0.76);
+        --sd-username-border: 1px solid rgb(15, 23, 42, 0.154);
+    }
+    /* theme:end light */
 
-body {
-    background:
-        var(--sd-body-bg);
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    color: var(--tok-text);
+    body {
+        background:
+            var(--sd-body-bg);
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        color: var(--tok-text);
 
-    --tok-accent: #58c9a0;
-    --tok-accent-2: #9fe8ff;
-}
+        --tok-accent: #58c9a0;
+        --tok-accent-2: #9fe8ff;
+    }
 
-/* ── 顶栏 HUD ── */
+    /* ── 顶栏 HUD ── */
 
-.sd-hud-level {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: var(--sd-hud-level-text);
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-}
+    .sd-hud-level {
+        font-size: 13.5px;
+        font-weight: 800;
+        color: var(--sd-hud-level-text);
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+    }
 
-/* ── 舞台 ── */
+    /* ── 舞台 ── */
 
-.sd-stage {
-    min-width: 280px;
-    isolation: isolate;
-}
+    .sd-stage {
+        min-width: 280px;
+        isolation: isolate;
+    }
 
-.sd-stage[data-art-state="loading"]::after {
-    content: "";
-    position: absolute;
-    right: 14px;
-    bottom: 14px;
-    width: 18px;
-    height: 18px;
-    z-index: 12;
-    border: 1.5px solid rgb(214, 239, 222, 0.22);
-    border-top-color: rgb(214, 239, 222, 0.88);
-    border-radius: 50%;
-    pointer-events: none;
-    animation: sd-art-spin 0.9s linear infinite;
-}
+    .sd-stage[data-art-state="loading"]::after {
+        content: "";
+        position: absolute;
+        right: 14px;
+        bottom: 14px;
+        width: 18px;
+        height: 18px;
+        z-index: 12;
+        border: 1.5px solid rgb(214, 239, 222, 0.22);
+        border-top-color: rgb(214, 239, 222, 0.88);
+        border-radius: 50%;
+        pointer-events: none;
+        animation: sd-art-spin 0.9s linear infinite;
+    }
 
-@keyframes sd-art-spin {
-    to { transform: rotate(360deg); }
-}
+    @keyframes sd-art-spin {
+        to { transform: rotate(360deg); }
+    }
 
-#sd-canvas {
-    display: block;
-    width: 100%;
-    border-radius: 18px;
-    border: var(--sd-canvas-border);
-    box-shadow: var(--sd-canvas-shadow);
-    /* Silkfall 的核心输入是按住并拖动；允许页面手势会让移动浏览器
-       在拖动方向明确前把 pointer stream 交给滚动容器。 */
-    touch-action: none;
-    cursor: pointer;
-}
+    #sd-canvas {
+        display: block;
+        width: 100%;
+        border-radius: 18px;
+        border: var(--sd-canvas-border);
+        box-shadow: var(--sd-canvas-shadow);
+        /* Silkfall 的核心输入是按住并拖动；允许页面手势会让移动浏览器
+           在拖动方向明确前把 pointer stream 交给滚动容器。 */
+        touch-action: none;
+        cursor: pointer;
+    }
 
-/* ── 提示 ── */
+    /* ── 提示 ── */
 
-.sd-toast {
-    top: 14px;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--tok-on-accent);
-    background: var(--sd-toast-bg);
-    padding: 7px 18px;
-    box-shadow: var(--sd-toast-shadow);
-    animation: sd-toast-in 0.22s ease-out;
-}
+    .sd-toast {
+        top: 14px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--tok-on-accent);
+        background: var(--sd-toast-bg);
+        padding: 7px 18px;
+        box-shadow: var(--sd-toast-shadow);
+        animation: sd-toast-in 0.22s ease-out;
+    }
 
-.sd-toast.warn {
-    background: var(--sd-toast-warn-bg);
-    box-shadow: var(--sd-toast-warn-shadow);
-}
+    .sd-toast.warn {
+        background: var(--sd-toast-warn-bg);
+        box-shadow: var(--sd-toast-warn-shadow);
+    }
 
-@keyframes sd-toast-in {
-    from { transform: translateX(-50%) translateY(-10px); opacity: 0; }
-    to { transform: translateX(-50%) translateY(0); opacity: 1; }
-}
+    @keyframes sd-toast-in {
+        from { transform: translateX(-50%) translateY(-10px); opacity: 0; }
+        to { transform: translateX(-50%) translateY(0); opacity: 1; }
+    }
 
-/* ── 覆盖层 ── */
+    /* ── 覆盖层 ── */
 
-.sd-overlay {
-    background: var(--sd-overlay-bg);
-    text-align: center;
-    backdrop-filter: blur(4px) saturate(0.92);
-    -webkit-backdrop-filter: blur(4px) saturate(0.92);
-}
+    .sd-overlay {
+        background: var(--sd-overlay-bg);
+        text-align: center;
+        backdrop-filter: blur(4px) saturate(0.92);
+        -webkit-backdrop-filter: blur(4px) saturate(0.92);
+    }
 
-#sd-start {
-    background:
-        linear-gradient(180deg, rgb(4, 15, 17, 0.56) 0%, rgb(5, 20, 18, 0.72) 72%, rgb(7, 24, 20, 0.84) 100%);
-}
+    #sd-start {
+        background:
+            linear-gradient(180deg, rgb(4, 15, 17, 0.56) 0%, rgb(5, 20, 18, 0.72) 72%, rgb(7, 24, 20, 0.84) 100%);
+    }
 
-:root[data-theme="light"] #sd-start {
-    background:
-        linear-gradient(180deg, rgb(242, 248, 245, 0.70) 0%, rgb(244, 249, 246, 0.86) 72%, rgb(248, 251, 248, 0.94) 100%);
-}
+    :root[data-theme="light"] #sd-start {
+        background:
+            linear-gradient(180deg, rgb(242, 248, 245, 0.70) 0%, rgb(244, 249, 246, 0.86) 72%, rgb(248, 251, 248, 0.94) 100%);
+    }
 
-.sd-overlay-dim { background: var(--sd-overlay-dim-bg); }
+    .sd-overlay-dim { background: var(--sd-overlay-dim-bg); }
 
-.sd-title { background-image: var(--sd-title-bg); }
+    .sd-title { background-image: var(--sd-title-bg); }
 
-.sd-hero {
-    width: 46px;
-    height: 56px;
-    line-height: 1;
-    color: #8fe7ef;
-    animation: sd-bob 2.8s ease-in-out infinite;
-    filter: drop-shadow(0 6px 12px rgb(32, 169, 180, 0.22));
-}
+    .sd-hero {
+        width: 46px;
+        height: 56px;
+        line-height: 1;
+        color: #8fe7ef;
+        animation: sd-bob 2.8s ease-in-out infinite;
+        filter: drop-shadow(0 6px 12px rgb(32, 169, 180, 0.22));
+    }
 
-.sd-hero svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-}
+    .sd-hero svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
 
-@keyframes sd-bob {
-    0%, 100% { transform: translateY(0) rotate(-4deg); }
-    50% { transform: translateY(-8px) rotate(5deg); }
-}
+    @keyframes sd-bob {
+        0%, 100% { transform: translateY(0) rotate(-4deg); }
+        50% { transform: translateY(-8px) rotate(5deg); }
+    }
 
-.sd-mode-daily {
-    background: linear-gradient(120deg, var(--tok-success), var(--tok-cyan));
-    color: var(--tok-on-accent);
-    box-shadow: var(--sd-mode-daily-shadow);
-}
+    .sd-mode-daily {
+        background: linear-gradient(120deg, var(--tok-success), var(--tok-cyan));
+        color: var(--tok-on-accent);
+        box-shadow: var(--sd-mode-daily-shadow);
+    }
 
-/* Mode 仍使用旧的深色 semantic gradient；浅色下改白字保证对比度。
-   标准 action primary 已由 game-action-btn--primary 独立拥有 surface/foreground。 */
-:root[data-theme="light"] .sd-mode-daily { color: #fff; }
+    /* Mode 仍使用旧的深色 semantic gradient；浅色下改白字保证对比度。
+       标准 action primary 已由 game-action-btn--primary 独立拥有 surface/foreground。 */
+    :root[data-theme="light"] .sd-mode-daily { color: #fff; }
 
-/* ⚠️ 类名必须与 src/games/silk-dew/runtime.js 的 renderLevelGrid() 一致：那里写的是
-   `'sd-chip' + (is-done)`，不是 `sd-level-chip`。类名错位会让整块容器规则静默失效，
-   芯片失去颜色来源 → 继承到开始覆盖层的黑色文字 → fg-audit「纯黑 20 处」。 */
+    /* ⚠️ 类名必须与 src/games/silk-dew/runtime.js 的 renderLevelGrid() 一致：那里写的是
+       `'sd-chip' + (is-done)`，不是 `sd-level-chip`。类名错位会让整块容器规则静默失效，
+       芯片失去颜色来源 → 继承到开始覆盖层的黑色文字 → fg-audit「纯黑 20 处」。 */
 
-.sd-chip.is-done {
-    background: var(--sd-chip-is-done-bg);
-    border-color: var(--sd-chip-is-done-border);
-}
+    .sd-chip.is-done {
+        background: var(--sd-chip-is-done-bg);
+        border-color: var(--sd-chip-is-done-border);
+    }
 
-.sd-chip-num { color: inherit; }
+    .sd-chip-num { color: inherit; }
 
-.sd-chip-stars { color: var(--tok-gold); }
+    .sd-chip-stars { color: var(--tok-gold); }
 
-.sd-daily-best { color: var(--sd-daily-best-text); }
+    .sd-daily-best { color: var(--sd-daily-best-text); }
 
-/* ── 过关卡片 ── */
+    /* ── 过关卡片 ── */
 
-.sd-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 9px;
-    background: var(--sd-card-bg);
-    border: var(--sd-card-border);
-    border-radius: 20px;
-    padding: 20px 22px;
-    box-shadow: var(--sd-card-shadow);
-    animation: sd-card-in 0.26s ease-out;
-}
+    .sd-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 9px;
+        background: var(--sd-card-bg);
+        border: var(--sd-card-border);
+        border-radius: 20px;
+        padding: 20px 22px;
+        box-shadow: var(--sd-card-shadow);
+        animation: sd-card-in 0.26s ease-out;
+    }
 
-@keyframes sd-card-in {
-    from { transform: scale(0.9) translateY(14px); opacity: 0; }
-    to { transform: scale(1) translateY(0); opacity: 1; }
-}
+    @keyframes sd-card-in {
+        from { transform: scale(0.9) translateY(14px); opacity: 0; }
+        to { transform: scale(1) translateY(0); opacity: 1; }
+    }
 
-.sd-card-title {
-    font-family: STKaiti, KaiTi, "Songti SC", Georgia, serif;
-    color: var(--tok-gold);
-    text-shadow: 0 2px 12px rgb(0, 0, 0, 0.18);
-}
+    .sd-card-title {
+        font-family: STKaiti, KaiTi, "Songti SC", Georgia, serif;
+        color: var(--tok-gold);
+        text-shadow: 0 2px 12px rgb(0, 0, 0, 0.18);
+    }
 
-.sd-overlay-title { font-size: 26px; font-weight: 800; }
+    .sd-overlay-title { font-size: 26px; font-weight: 800; }
 
-/* Mode hover 仍需保护自己的 semantic gradient；标准 action primary 使用 shared state contract。 */
-.sd-mode-daily:hover {
-    background: linear-gradient(120deg, var(--tok-success), var(--tok-cyan));
-    filter: brightness(1.08);
-}
+    /* Mode hover 仍需保护自己的 semantic gradient；标准 action primary 使用 shared state contract。 */
+    .sd-mode-daily:hover {
+        background: linear-gradient(120deg, var(--tok-success), var(--tok-cyan));
+        filter: brightness(1.08);
+    }
 
-/* 浅色是白字压深底：提亮会降低对比度，悬停改为压暗。 */
-:root[data-theme="light"] .sd-mode-daily:hover { filter: brightness(0.92); }
+    /* 浅色是白字压深底：提亮会降低对比度，悬停改为压暗。 */
+    :root[data-theme="light"] .sd-mode-daily:hover { filter: brightness(0.92); }
 
-/* ── 排行榜 ── */
+    /* ── 排行榜 ── */
 
-.sd-lb {
-    background: var(--sd-lb-bg);
-    border: var(--sd-lb-border);
-}
+    .sd-lb {
+        background: var(--sd-lb-bg);
+        border: var(--sd-lb-border);
+    }
 
-.sd-username {
-    background: var(--sd-username-bg);
-    border: var(--sd-username-border);
-}
+    .sd-username {
+        background: var(--sd-username-bg);
+        border: var(--sd-username-border);
+    }
 
-.sd-username:focus { border-color: var(--sd-username-focus-border); }
+    .sd-username:focus { border-color: var(--sd-username-focus-border); }
 
-/* ── 侧栏：每日记录行 ── */
+    /* ── 侧栏：每日记录行 ── */
 
-/* ── 响应式 ── */
+    /* ── 响应式 ── */
 
-@media (width <= 480px) {
-    .sd-hud-level { font-size: 12px; }
+    @media (width <= 480px) {
+        .sd-hud-level { font-size: 12px; }
 
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .sd-btn, .sd-icon-btn, .sd-mode, .sd-chip { transition: none; }
+    }
+
+    /* ── 统一骨架参数（默认值与公共骨架见 css/layout.css） ──
+       480×640 竖版逻辑场 → --frame-ratio: 0.75；
+       舞台宽由「可用高度 × 画幅比」推导，见 layout.css 桌面 media 注释 */
+    .sd-shell {
+        --frame-max-wide: 940px;
+        --frame-stage: 480px;
+        --frame-side: 300px;
+        --frame-side-gap: 14px;
+        --frame-ratio: 0.75;
+        --frame-stage-h: 960px;
+        --frame-shell-max: calc(var(--stage-w) + var(--frame-main-gap) + var(--frame-side) + 24px);
+        --frame-stage-cap: min(var(--stage-w), calc(100% - var(--frame-main-gap) - var(--frame-side)));
+    }
+
+    /* ── 画布调色板（src/games/silk-dew/index.js 经 bindPalette 读取；docs/contracts/theme.md §2.4）──
+       深色 = 迁移前 JS 里的字面量，逐字不变；浅色在下方覆盖 */
+    :root {
+        --sd-cv-sky-top: #0a1712;
+        --sd-cv-sky-mid: #0c1a26;
+        --sd-cv-sky-bottom: #0d1338;
+        --sd-cv-moon-halo: rgb(220,245,235,0.16);
+        --sd-cv-moon-halo-out: rgb(220,245,235,0);
+        --sd-cv-moon: rgb(226,246,236,0.5);
+        --sd-cv-hills: rgb(8,26,24,0.62);
+        --sd-cv-wind: rgb(159,232,255,0.22);
+        --sd-cv-wind-arrow: rgb(159,232,255,0.5);
+        --sd-cv-vessel-stroke: rgb(168,236,212,0.85);
+        --sd-cv-vessel-mouth: rgb(196,246,228,0.95);
+        --sd-cv-vessel-glow: rgb(140,236,200,0.16);
+        --sd-cv-bubble-in: rgb(223,252,255,0.30);
+        --sd-cv-bubble-mid: rgb(64,216,255,0.14);
+        --sd-cv-bubble-out: rgb(64,216,255,0.03);
+        --sd-cv-bubble-stroke: rgb(159,232,255,0.6);
+        --sd-cv-bubble-shine: rgb(240,253,255,0.7);
+        --sd-cv-thorn: #ff6b7a;
+        --sd-cv-thorn-ring: rgb(255,107,122,0.9);
+        --sd-cv-star-edge: rgb(255,247,214,0.9);
+        --sd-cv-rope-glow: rgb(233,228,208,0.20);
+        --sd-cv-rope: #e9e4d0;
+        --sd-cv-pearl-trail: rgb(64,216,255,0.34);
+        --sd-cv-pearl-glow: rgb(64,216,255,0.45);
+        --sd-cv-pearl-glow-out: rgb(64,216,255,0);
+        --sd-cv-pearl-edge: rgb(234,252,255,0.9);
+        --sd-cv-star-dust-rgb: 200,232,220;
+    }
+
+    :root[data-theme="light"] {
+        --sd-cv-sky-top: #eaf6f0;
+        --sd-cv-sky-mid: #e3f1f4;
+        --sd-cv-sky-bottom: #dde7f5;
+        --sd-cv-moon-halo: rgb(255,246,214,0.85);
+        --sd-cv-moon-halo-out: rgb(255,246,214,0);
+        --sd-cv-moon: rgb(255,250,232,0.95);
+        --sd-cv-hills: rgb(96,150,128,0.32);
+        --sd-cv-wind: rgb(11,132,173,0.28);
+        --sd-cv-wind-arrow: rgb(11,132,173,0.55);
+        --sd-cv-vessel-stroke: rgb(31,111,87,0.8);
+        --sd-cv-vessel-mouth: rgb(31,111,87,0.9);
+        --sd-cv-vessel-glow: rgb(88,201,160,0.28);
+        --sd-cv-bubble-in: rgb(255,255,255,0.75);
+        --sd-cv-bubble-mid: rgb(40,170,220,0.18);
+        --sd-cv-bubble-out: rgb(40,170,220,0.06);
+        --sd-cv-bubble-stroke: rgb(11,132,173,0.5);
+        --sd-cv-bubble-shine: rgb(255,255,255,0.95);
+        --sd-cv-thorn: #d9364a;
+        --sd-cv-thorn-ring: rgb(217,54,74,0.9);
+        --sd-cv-star-edge: rgb(150,100,0,0.85);
+        --sd-cv-rope-glow: rgb(120,110,80,0.18);
+        --sd-cv-rope: #7d7458;
+        --sd-cv-pearl-trail: rgb(20,160,210,0.4);
+        --sd-cv-pearl-glow: rgb(20,160,210,0.35);
+        --sd-cv-pearl-glow-out: rgb(20,160,210,0);
+        --sd-cv-pearl-edge: rgb(8,110,150,0.8);
+        --sd-cv-star-dust-rgb: 110,140,130;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     @layer accessibility {
         .sd-hero, .sd-toast, .sd-card, .sd-stage[data-art-state="loading"]::after { animation: none !important; }
     }
-    .sd-btn, .sd-icon-btn, .sd-mode, .sd-chip { transition: none; }
-}
-
-/* ── 统一骨架参数（默认值与公共骨架见 css/layout.css） ──
-   480×640 竖版逻辑场 → --frame-ratio: 0.75；
-   舞台宽由「可用高度 × 画幅比」推导，见 layout.css 桌面 media 注释 */
-.sd-shell {
-    --frame-max-wide: 940px;
-    --frame-stage: 480px;
-    --frame-side: 300px;
-    --frame-side-gap: 14px;
-    --frame-ratio: 0.75;
-    --frame-stage-h: 960px;
-    --frame-shell-max: calc(var(--stage-w) + var(--frame-main-gap) + var(--frame-side) + 24px);
-    --frame-stage-cap: min(var(--stage-w), calc(100% - var(--frame-main-gap) - var(--frame-side)));
-}
-
-/* ── 画布调色板（src/games/silk-dew/index.js 经 bindPalette 读取；docs/contracts/theme.md §2.4）──
-   深色 = 迁移前 JS 里的字面量，逐字不变；浅色在下方覆盖 */
-:root {
-    --sd-cv-sky-top: #0a1712;
-    --sd-cv-sky-mid: #0c1a26;
-    --sd-cv-sky-bottom: #0d1338;
-    --sd-cv-moon-halo: rgb(220,245,235,0.16);
-    --sd-cv-moon-halo-out: rgb(220,245,235,0);
-    --sd-cv-moon: rgb(226,246,236,0.5);
-    --sd-cv-hills: rgb(8,26,24,0.62);
-    --sd-cv-wind: rgb(159,232,255,0.22);
-    --sd-cv-wind-arrow: rgb(159,232,255,0.5);
-    --sd-cv-vessel-stroke: rgb(168,236,212,0.85);
-    --sd-cv-vessel-mouth: rgb(196,246,228,0.95);
-    --sd-cv-vessel-glow: rgb(140,236,200,0.16);
-    --sd-cv-bubble-in: rgb(223,252,255,0.30);
-    --sd-cv-bubble-mid: rgb(64,216,255,0.14);
-    --sd-cv-bubble-out: rgb(64,216,255,0.03);
-    --sd-cv-bubble-stroke: rgb(159,232,255,0.6);
-    --sd-cv-bubble-shine: rgb(240,253,255,0.7);
-    --sd-cv-thorn: #ff6b7a;
-    --sd-cv-thorn-ring: rgb(255,107,122,0.9);
-    --sd-cv-star-edge: rgb(255,247,214,0.9);
-    --sd-cv-rope-glow: rgb(233,228,208,0.20);
-    --sd-cv-rope: #e9e4d0;
-    --sd-cv-pearl-trail: rgb(64,216,255,0.34);
-    --sd-cv-pearl-glow: rgb(64,216,255,0.45);
-    --sd-cv-pearl-glow-out: rgb(64,216,255,0);
-    --sd-cv-pearl-edge: rgb(234,252,255,0.9);
-    --sd-cv-star-dust-rgb: 200,232,220;
-}
-
-:root[data-theme="light"] {
-    --sd-cv-sky-top: #eaf6f0;
-    --sd-cv-sky-mid: #e3f1f4;
-    --sd-cv-sky-bottom: #dde7f5;
-    --sd-cv-moon-halo: rgb(255,246,214,0.85);
-    --sd-cv-moon-halo-out: rgb(255,246,214,0);
-    --sd-cv-moon: rgb(255,250,232,0.95);
-    --sd-cv-hills: rgb(96,150,128,0.32);
-    --sd-cv-wind: rgb(11,132,173,0.28);
-    --sd-cv-wind-arrow: rgb(11,132,173,0.55);
-    --sd-cv-vessel-stroke: rgb(31,111,87,0.8);
-    --sd-cv-vessel-mouth: rgb(31,111,87,0.9);
-    --sd-cv-vessel-glow: rgb(88,201,160,0.28);
-    --sd-cv-bubble-in: rgb(255,255,255,0.75);
-    --sd-cv-bubble-mid: rgb(40,170,220,0.18);
-    --sd-cv-bubble-out: rgb(40,170,220,0.06);
-    --sd-cv-bubble-stroke: rgb(11,132,173,0.5);
-    --sd-cv-bubble-shine: rgb(255,255,255,0.95);
-    --sd-cv-thorn: #d9364a;
-    --sd-cv-thorn-ring: rgb(217,54,74,0.9);
-    --sd-cv-star-edge: rgb(150,100,0,0.85);
-    --sd-cv-rope-glow: rgb(120,110,80,0.18);
-    --sd-cv-rope: #7d7458;
-    --sd-cv-pearl-trail: rgb(20,160,210,0.4);
-    --sd-cv-pearl-glow: rgb(20,160,210,0.35);
-    --sd-cv-pearl-glow-out: rgb(20,160,210,0);
-    --sd-cv-pearl-edge: rgb(8,110,150,0.8);
-    --sd-cv-star-dust-rgb: 110,140,130;
 }

@@ -4,312 +4,306 @@
    门 / 预算用萤光琥珀 --tok-gold
    ───────────────────────────────────────────── */
 
-/* theme:begin vars — 由 tools/generators/theme-varize.mjs 生成：深色 = 原值；浅色在下一块，需人工校准 */
-:root {
-    --cb-body-bg: radial-gradient(ellipse 62% 40% at 18% 8%, rgb(255, 138, 92, 0.10), transparent),
-        radial-gradient(ellipse 62% 40% at 84% 92%, rgb(111, 216, 255, 0.10), transparent),
-        linear-gradient(165deg, #05070f 0%, var(--tok-bg-2) 55%, #0d1330 100%);
-    --cb-hud-level-text: #a8c4ff;
-    --game-cut-surface: rgb(0, 0, 0, 0.4);
-    --game-cut-stroke-color: rgb(168, 184, 255, 0.18);
-    --cb-canvas-border: 1px solid rgb(168, 184, 255, 0.18);
-    --cb-canvas-shadow: 0 18px 50px rgb(0, 0, 0, 0.6), 0 0 46px rgb(127, 168, 255, 0.1);
-    --cb-toast-bg: linear-gradient(120deg, #ffe6a8, var(--tok-gold));
-    --cb-toast-shadow: 0 8px 24px rgb(255, 211, 77, 0.35);
-    --cb-overlay-bg: rgb(5, 7, 15, 0.92);
-    --cb-overlay-dim-bg: rgb(5, 7, 15, 0.72);
-    --cb-title-bg: linear-gradient(120deg, #7fa8ff, var(--tok-gold) 55%, #ff8a5c);
-    --cb-mode-daily-bg: linear-gradient(120deg, #7fa8ff, #ff8a5c);
-    --cb-mode-daily-shadow: 0 8px 24px rgb(127, 168, 255, 0.35);
-    --cb-chip-is-done-bg: rgb(127, 168, 255, 0.12);
-    --cb-chip-is-done-border: rgb(127, 168, 255, 0.38);
-    --cb-daily-best-text: #a8c4ff;
-    --cb-card-bg: rgb(9, 12, 26, 0.96);
-    --cb-card-border: 1px solid rgb(255, 255, 255, 0.12);
-    --cb-card-shadow: 0 24px 70px rgb(0, 0, 0, 0.6);
-    --game-over-glow-hue: rgb(255, 211, 77);
-    --cb-lb-bg: rgb(255, 255, 255, 0.045);
-    --cb-lb-border: 1px solid rgb(255, 255, 255, 0.1);
-    --cb-lb-row-lb-top1-bg: rgb(252, 211, 77, 0.14);
-    --cb-lb-row-lb-top2-bg: rgb(203, 213, 225, 0.10);
-    --cb-lb-row-lb-top3-bg: rgb(111, 216, 255, 0.12);
-    --cb-username-bg: rgb(255, 255, 255, 0.07);
-    --cb-username-border: 1px solid rgb(255, 255, 255, 0.14);
-    --cb-username-focus-border: rgb(127, 168, 255, 0.5);
-    --cb-legend-fast-bg: #ff8a5c;
-    --cb-legend-fast-shadow: 0 0 8px rgb(255, 138, 92, 0.55);
-    --cb-legend-slow-bg: #6fd8ff;
-    --cb-legend-slow-shadow: 0 0 8px rgb(111, 216, 255, 0.55);
-    --cb-legend-blind-bg: #7d86ad;
-    --cb-legend-gate-shadow: 0 0 8px rgb(255, 211, 77, 0.55);
-    --cb-legend-band-bg: linear-gradient(90deg, #ff8a5c, var(--tok-gold) 50%, #6fd8ff);
-}
-/* theme:end vars */
+@layer pages {
+    /* theme:begin vars — 由 tools/generators/theme-varize.mjs 生成：深色 = 原值；浅色在下一块，需人工校准 */
+    :root {
+        --cb-body-bg: radial-gradient(ellipse 62% 40% at 18% 8%, rgb(255, 138, 92, 0.10), transparent),
+            radial-gradient(ellipse 62% 40% at 84% 92%, rgb(111, 216, 255, 0.10), transparent),
+            linear-gradient(165deg, #05070f 0%, var(--tok-bg-2) 55%, #0d1330 100%);
+        --cb-hud-level-text: #a8c4ff;
+        --game-cut-surface: rgb(0, 0, 0, 0.4);
+        --game-cut-stroke-color: rgb(168, 184, 255, 0.18);
+        --cb-canvas-border: 1px solid rgb(168, 184, 255, 0.18);
+        --cb-canvas-shadow: 0 18px 50px rgb(0, 0, 0, 0.6), 0 0 46px rgb(127, 168, 255, 0.1);
+        --cb-toast-bg: linear-gradient(120deg, #ffe6a8, var(--tok-gold));
+        --cb-toast-shadow: 0 8px 24px rgb(255, 211, 77, 0.35);
+        --cb-overlay-bg: rgb(5, 7, 15, 0.92);
+        --cb-overlay-dim-bg: rgb(5, 7, 15, 0.72);
+        --cb-title-bg: linear-gradient(120deg, #7fa8ff, var(--tok-gold) 55%, #ff8a5c);
+        --cb-mode-daily-bg: linear-gradient(120deg, #7fa8ff, #ff8a5c);
+        --cb-mode-daily-shadow: 0 8px 24px rgb(127, 168, 255, 0.35);
+        --cb-chip-is-done-bg: rgb(127, 168, 255, 0.12);
+        --cb-chip-is-done-border: rgb(127, 168, 255, 0.38);
+        --cb-daily-best-text: #a8c4ff;
+        --cb-card-bg: rgb(9, 12, 26, 0.96);
+        --cb-card-border: 1px solid rgb(255, 255, 255, 0.12);
+        --cb-card-shadow: 0 24px 70px rgb(0, 0, 0, 0.6);
+        --game-over-glow-hue: rgb(255, 211, 77);
+        --cb-lb-bg: rgb(255, 255, 255, 0.045);
+        --cb-lb-border: 1px solid rgb(255, 255, 255, 0.1);
+        --cb-lb-row-lb-top1-bg: rgb(252, 211, 77, 0.14);
+        --cb-lb-row-lb-top2-bg: rgb(203, 213, 225, 0.10);
+        --cb-lb-row-lb-top3-bg: rgb(111, 216, 255, 0.12);
+        --cb-username-bg: rgb(255, 255, 255, 0.07);
+        --cb-username-border: 1px solid rgb(255, 255, 255, 0.14);
+        --cb-username-focus-border: rgb(127, 168, 255, 0.5);
+        --cb-legend-fast-bg: #ff8a5c;
+        --cb-legend-fast-shadow: 0 0 8px rgb(255, 138, 92, 0.55);
+        --cb-legend-slow-bg: #6fd8ff;
+        --cb-legend-slow-shadow: 0 0 8px rgb(111, 216, 255, 0.55);
+        --cb-legend-blind-bg: #7d86ad;
+        --cb-legend-gate-shadow: 0 0 8px rgb(255, 211, 77, 0.55);
+        --cb-legend-band-bg: linear-gradient(90deg, #ff8a5c, var(--tok-gold) 50%, #6fd8ff);
+    }
+    /* theme:end vars */
 
-/* theme:begin light */
-:root[data-theme="light"] {
-    --cb-body-bg: radial-gradient(ellipse 62% 40% at 18% 8%, rgb(255, 138, 92, 0.1), transparent),
-        radial-gradient(ellipse 62% 40% at 84% 92%, rgb(111, 216, 255, 0.1), transparent),
-        linear-gradient(165deg, #f8f9fb 0%, var(--tok-bg-2) 55%, #e9ebf3 100%);
-    --cb-hud-level-text: #0f172a;
-    --game-cut-surface: rgb(15, 23, 42, 0.1);
-    --cb-canvas-shadow: 0 18px 50px rgb(15, 23, 42, 0.2), 0 0 46px rgb(15, 23, 42, 0.04);
-    --cb-toast-shadow: 0 8px 24px rgb(15, 23, 42, 0.122);
-    --cb-overlay-bg: rgb(255, 255, 255, 0.98);
-    --cb-overlay-dim-bg: rgb(15, 23, 42, 0.32);
-    --cb-mode-daily-shadow: 0 8px 24px rgb(15, 23, 42, 0.122);
-    --cb-daily-best-text: #0f172a;
-    --cb-card-bg: rgb(255, 255, 255, 0.98);
-    --cb-card-border: 1px solid rgb(15, 23, 42, 0.132);
-    --cb-card-shadow: 0 24px 70px rgb(15, 23, 42, 0.2);
-    --game-over-glow-hue: transparent;
-    --cb-lb-bg: rgb(255, 255, 255, 0.685);
-    --cb-lb-border: 1px solid rgb(15, 23, 42, 0.11);
-    --cb-lb-row-lb-top2-bg: rgb(203, 213, 225, 0.1);
-    --cb-username-bg: rgb(255, 255, 255, 0.76);
-    --cb-username-border: 1px solid rgb(15, 23, 42, 0.154);
-    --cb-legend-fast-shadow: 0 0 8px rgb(15, 23, 42, 0.193);
-    --cb-legend-slow-shadow: 0 0 8px rgb(15, 23, 42, 0.193);
-    --cb-legend-gate-shadow: 0 0 8px rgb(15, 23, 42, 0.193);
-}
-/* theme:end light */
+    /* theme:begin light */
+    :root[data-theme="light"] {
+        --cb-body-bg: radial-gradient(ellipse 62% 40% at 18% 8%, rgb(255, 138, 92, 0.1), transparent),
+            radial-gradient(ellipse 62% 40% at 84% 92%, rgb(111, 216, 255, 0.1), transparent),
+            linear-gradient(165deg, #f8f9fb 0%, var(--tok-bg-2) 55%, #e9ebf3 100%);
+        --cb-hud-level-text: #0f172a;
+        --game-cut-surface: rgb(15, 23, 42, 0.1);
+        --cb-canvas-shadow: 0 18px 50px rgb(15, 23, 42, 0.2), 0 0 46px rgb(15, 23, 42, 0.04);
+        --cb-toast-shadow: 0 8px 24px rgb(15, 23, 42, 0.122);
+        --cb-overlay-bg: rgb(255, 255, 255, 0.98);
+        --cb-overlay-dim-bg: rgb(15, 23, 42, 0.32);
+        --cb-mode-daily-shadow: 0 8px 24px rgb(15, 23, 42, 0.122);
+        --cb-daily-best-text: #0f172a;
+        --cb-card-bg: rgb(255, 255, 255, 0.98);
+        --cb-card-border: 1px solid rgb(15, 23, 42, 0.132);
+        --cb-card-shadow: 0 24px 70px rgb(15, 23, 42, 0.2);
+        --game-over-glow-hue: transparent;
+        --cb-lb-bg: rgb(255, 255, 255, 0.685);
+        --cb-lb-border: 1px solid rgb(15, 23, 42, 0.11);
+        --cb-lb-row-lb-top2-bg: rgb(203, 213, 225, 0.1);
+        --cb-username-bg: rgb(255, 255, 255, 0.76);
+        --cb-username-border: 1px solid rgb(15, 23, 42, 0.154);
+        --cb-legend-fast-shadow: 0 0 8px rgb(15, 23, 42, 0.193);
+        --cb-legend-slow-shadow: 0 0 8px rgb(15, 23, 42, 0.193);
+        --cb-legend-gate-shadow: 0 0 8px rgb(15, 23, 42, 0.193);
+    }
+    /* theme:end light */
 
-body {
-    background:
-        var(--cb-body-bg);
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    color: var(--tok-text);
+    body {
+        background:
+            var(--cb-body-bg);
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        color: var(--tok-text);
 
-    --tok-accent: #7fa8ff;
-    --tok-accent-2: #ff8a5c;
-}
+        --tok-accent: #7fa8ff;
+        --tok-accent-2: #ff8a5c;
+    }
 
-/* ── 顶栏 HUD ── */
+    /* ── 顶栏 HUD ── */
 
-.cb-hud-level {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: var(--cb-hud-level-text);
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-}
+    .cb-hud-level {
+        font-size: 13.5px;
+        font-weight: 800;
+        color: var(--cb-hud-level-text);
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+    }
 
-/* ── 舞台 ── */
+    /* ── 舞台 ── */
 
-.cb-stage {
-    min-width: 280px;
-}
+    .cb-stage {
+        min-width: 280px;
+    }
 
-#cb-canvas {
-    display: block;
-    width: 100%;
-    border-radius: 18px;
-    border: var(--cb-canvas-border);
-    box-shadow: var(--cb-canvas-shadow);
-    /* 主要输入是底部两个动作钮；允许页面手势会让移动浏览器
-       在 pointer stream 归属明确前把它交给滚动容器。 */
-    touch-action: none;
-    cursor: pointer;
-}
+    #cb-canvas {
+        display: block;
+        width: 100%;
+        border-radius: 18px;
+        border: var(--cb-canvas-border);
+        box-shadow: var(--cb-canvas-shadow);
+        /* 主要输入是底部两个动作钮；允许页面手势会让移动浏览器
+           在 pointer stream 归属明确前把它交给滚动容器。 */
+        touch-action: none;
+        cursor: pointer;
+    }
 
-/* ── 提示 ── */
+    /* ── 提示 ── */
 
-.cb-toast {
-    top: 14px;
-    /* 开局提示是整句：用满舞台宽再换行（只靠 left:50% 时最宽半个舞台，挤成三行胶囊） */
-    width: max-content;
-    max-width: calc(100% - 32px);
-    text-align: center;
-    line-height: 1.45;
-    border-radius: 16px;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--tok-on-accent);
-    background: var(--cb-toast-bg);
-    padding: 7px 18px;
-    box-shadow: var(--cb-toast-shadow);
-    opacity: 0;
-    transition: opacity 0.2s;
-}
+    .cb-toast {
+        top: 14px;
+        /* 开局提示是整句：用满舞台宽再换行（只靠 left:50% 时最宽半个舞台，挤成三行胶囊） */
+        width: max-content;
+        max-width: calc(100% - 32px);
+        text-align: center;
+        line-height: 1.45;
+        border-radius: 16px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--tok-on-accent);
+        background: var(--cb-toast-bg);
+        padding: 7px 18px;
+        box-shadow: var(--cb-toast-shadow);
+        opacity: 0;
+        transition: opacity 0.2s;
+    }
 
-.cb-toast.is-on { opacity: 1; }
+    .cb-toast.is-on { opacity: 1; }
 
-/* ── 覆盖层 ── */
+    /* ── 覆盖层 ── */
 
-.cb-overlay {
-    background: var(--cb-overlay-bg);
-    text-align: center;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-}
+    .cb-overlay {
+        background: var(--cb-overlay-bg);
+        text-align: center;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
 
-.cb-overlay-dim { background: var(--cb-overlay-dim-bg); }
+    .cb-overlay-dim { background: var(--cb-overlay-dim-bg); }
 
-.cb-title { background-image: var(--cb-title-bg); }
+    .cb-title { background-image: var(--cb-title-bg); }
 
-.cb-hero {
-    line-height: 1;
-    animation: cb-bob 2.4s ease-in-out infinite;
-    filter: drop-shadow(0 0 18px rgb(127, 168, 255, 0.35));
-}
+    .cb-hero {
+        line-height: 1;
+        animation: cb-bob 2.4s ease-in-out infinite;
+        filter: drop-shadow(0 0 18px rgb(127, 168, 255, 0.35));
+    }
 
-@keyframes cb-bob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-}
+    @keyframes cb-bob {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
 
-.cb-mode-daily {
-    background: var(--cb-mode-daily-bg);
-    box-shadow: var(--cb-mode-daily-shadow);
-}
+    .cb-mode-daily {
+        background: var(--cb-mode-daily-bg);
+        box-shadow: var(--cb-mode-daily-shadow);
+    }
 
-/* ⚠️ 类名必须与 src/games/crystal-bloom/runtime.js 的 renderLevelGrid() 一致：那里写的是
-   `'cb-chip' + (is-done)`。类名错位会让整块容器规则静默失效，
-   芯片失去颜色来源 → 继承到开始覆盖层的黑色文字 → fg-audit「纯黑」。 */
+    /* ⚠️ 类名必须与 src/games/crystal-bloom/runtime.js 的 renderLevelGrid() 一致：那里写的是
+       `'cb-chip' + (is-done)`。类名错位会让整块容器规则静默失效，
+       芯片失去颜色来源 → 继承到开始覆盖层的黑色文字 → fg-audit「纯黑」。 */
 
-.cb-chip.is-done {
-    background: var(--cb-chip-is-done-bg);
-    border-color: var(--cb-chip-is-done-border);
-}
+    .cb-chip.is-done {
+        background: var(--cb-chip-is-done-bg);
+        border-color: var(--cb-chip-is-done-border);
+    }
 
-.cb-chip-num { color: inherit; }
+    .cb-chip-num { color: inherit; }
 
-.cb-chip-stars { color: var(--tok-gold); }
+    .cb-chip-stars { color: var(--tok-gold); }
 
-.cb-daily-best { color: var(--cb-daily-best-text); }
+    .cb-daily-best { color: var(--cb-daily-best-text); }
 
-/* ── 过关卡片 ── */
+    /* ── 过关卡片 ── */
 
-.cb-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 9px;
-    background: var(--cb-card-bg);
-    border: var(--cb-card-border);
-    border-radius: 20px;
-    padding: 20px 22px;
-    box-shadow: var(--cb-card-shadow);
-    animation: cb-card-in 0.26s ease-out;
-}
+    .cb-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 9px;
+        background: var(--cb-card-bg);
+        border: var(--cb-card-border);
+        border-radius: 20px;
+        padding: 20px 22px;
+        box-shadow: var(--cb-card-shadow);
+        animation: cb-card-in 0.26s ease-out;
+    }
 
-@keyframes cb-card-in {
-    from { transform: scale(0.9) translateY(14px); opacity: 0; }
-    to { transform: scale(1) translateY(0); opacity: 1; }
-}
+    @keyframes cb-card-in {
+        from { transform: scale(0.9) translateY(14px); opacity: 0; }
+        to { transform: scale(1) translateY(0); opacity: 1; }
+    }
 
-.cb-card-title {
-    color: var(--tok-gold);
-}
+    .cb-card-title {
+        color: var(--tok-gold);
+    }
 
-.cb-overlay-title { font-size: 26px; font-weight: 800; }
+    .cb-overlay-title { font-size: 26px; font-weight: 800; }
 
-/* ── 排行榜 ── */
+    /* ── 排行榜 ── */
 
-.cb-lb {
-    background: var(--cb-lb-bg);
-    border: var(--cb-lb-border);
-}
+    .cb-lb {
+        background: var(--cb-lb-bg);
+        border: var(--cb-lb-border);
+    }
 
-.cb-lb-row.cb-lb-top1 { background: var(--cb-lb-row-lb-top1-bg); }
-.cb-lb-row.cb-lb-top2 { background: var(--cb-lb-row-lb-top2-bg); }
-.cb-lb-row.cb-lb-top3 { background: var(--cb-lb-row-lb-top3-bg); }
+    .cb-lb-row.cb-lb-top1 { background: var(--cb-lb-row-lb-top1-bg); }
+    .cb-lb-row.cb-lb-top2 { background: var(--cb-lb-row-lb-top2-bg); }
+    .cb-lb-row.cb-lb-top3 { background: var(--cb-lb-row-lb-top3-bg); }
 
-.cb-username {
-    background: var(--cb-username-bg);
-    border: var(--cb-username-border);
-}
+    .cb-username {
+        background: var(--cb-username-bg);
+        border: var(--cb-username-border);
+    }
 
-.cb-username:focus { border-color: var(--cb-username-focus-border); }
+    .cb-username:focus { border-color: var(--cb-username-focus-border); }
 
-/* ── 侧栏：记录行 ── */
+    /* ── 侧栏：记录行 ── */
 
-/* ── 侧栏：热力学图例 ──
-   颜色必须与 src/games/crystal-bloom/runtime.js 渲染层的语义色一一对应：
-   快分子 --tok-hot / 慢分子 --tok-cold / 未观测灰 / 门 --tok-gold / 温差 = 光谱带 */
+    /* ── 侧栏：热力学图例 ──
+       颜色必须与 src/games/crystal-bloom/runtime.js 渲染层的语义色一一对应：
+       快分子 --tok-hot / 慢分子 --tok-cold / 未观测灰 / 门 --tok-gold / 温差 = 光谱带 */
 
-.cb-legend-fast { background: var(--cb-legend-fast-bg); box-shadow: var(--cb-legend-fast-shadow); }
-.cb-legend-slow { background: var(--cb-legend-slow-bg); box-shadow: var(--cb-legend-slow-shadow); }
-.cb-legend-blind { background: var(--cb-legend-blind-bg); }
-.cb-legend-gate { background: var(--tok-gold); box-shadow: var(--cb-legend-gate-shadow); }
+    .cb-legend-fast { background: var(--cb-legend-fast-bg); box-shadow: var(--cb-legend-fast-shadow); }
+    .cb-legend-slow { background: var(--cb-legend-slow-bg); box-shadow: var(--cb-legend-slow-shadow); }
+    .cb-legend-blind { background: var(--cb-legend-blind-bg); }
+    .cb-legend-gate { background: var(--tok-gold); box-shadow: var(--cb-legend-gate-shadow); }
 
-/* 「温差」用光谱渐变条表示：不是单色语义，而是冷热两端之间的连续量 */
-.cb-legend-band {
-    width: 12px;
-    height: 12px;
-    border-radius: 3px;
-    background: var(--cb-legend-band-bg);
-}
+    /* 「温差」用光谱渐变条表示：不是单色语义，而是冷热两端之间的连续量 */
+    .cb-legend-band {
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        background: var(--cb-legend-band-bg);
+    }
 
-/* ── 响应式 ── */
+    /* ── 响应式 ── */
 
-@media (width <= 480px) {
-    .cb-hud-level { font-size: 12px; }
+    @media (width <= 480px) {
+        .cb-hud-level { font-size: 12px; }
 
-    @layer pages {
         .cb-stage { flex-direction: column; align-items: stretch; }
     }
 
-}
-
-@media (prefers-reduced-motion: reduce) {
-    @layer accessibility {
-        .cb-hero, .cb-card { animation: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+        .cb-toast { transition: none; }
+        .cb-btn, .cb-icon-btn, .cb-mode, .cb-chip { transition: none; }
     }
-    .cb-toast { transition: none; }
-    .cb-btn, .cb-icon-btn, .cb-mode, .cb-chip { transition: none; }
-}
 
-/* ── 统一骨架参数（默认值与公共骨架见 css/layout.css） ──
-   560×640 逻辑场 → --frame-ratio: 0.875；
-   舞台宽由「可用高度 × 画幅比」推导，见 layout.css 桌面 media 注释 */
-.cb-shell {
-    --frame-max-wide: 940px;
-    --frame-stage: 560px;
-    --frame-side: 300px;
-    --frame-side-gap: 14px;
-    --frame-ratio: 0.875;
-    --frame-stage-h: 960px;
-    --frame-shell-max: calc(var(--stage-w) + var(--frame-main-gap) + var(--frame-side) + 24px);
-    --frame-stage-cap: min(var(--stage-w), calc(100% - var(--frame-main-gap) - var(--frame-side)));
-}
+    /* ── 统一骨架参数（默认值与公共骨架见 css/layout.css） ──
+       560×640 逻辑场 → --frame-ratio: 0.875；
+       舞台宽由「可用高度 × 画幅比」推导，见 layout.css 桌面 media 注释 */
+    .cb-shell {
+        --frame-max-wide: 940px;
+        --frame-stage: 560px;
+        --frame-side: 300px;
+        --frame-side-gap: 14px;
+        --frame-ratio: 0.875;
+        --frame-stage-h: 960px;
+        --frame-shell-max: calc(var(--stage-w) + var(--frame-main-gap) + var(--frame-side) + 24px);
+        --frame-stage-cap: min(var(--stage-w), calc(100% - var(--frame-main-gap) - var(--frame-side)));
+    }
 
-/* ── 画布调色板（src/games/crystal-bloom/runtime.js 经 bindPalette 读取；docs/contracts/theme.md §2.4）──
-   深色 = 迁移前 JS 里的字面量，逐字不变；浅色在下方覆盖 */
-:root {
-    --cb-cv-chart-bg: rgb(10,14,32,0.92);
-    --cb-cv-chart-edge: rgb(168,184,255,0.28);
-    --cb-cv-tick: rgb(168,184,255,0.55);
-    --cb-cv-grid: rgb(168,184,255,0.16);
-    --cb-cv-deadline: rgb(255,211,77,0.75);
-    --cb-cv-curve: #6fd8ff;
-    --cb-cv-cursor: rgb(255,255,255,0.35);
-    --cb-cv-cursor-dot: #fff;
-    --cb-cv-hud-text: rgb(168,184,255,0.75);
-    --cb-cv-hud-track: rgb(255,255,255,0.08);
-    --cb-cv-hud-sub: rgb(168,184,255,0.6);
-    --cb-cv-menu-chart-bg: rgb(10,14,32,0.7);
-    --cb-cv-menu-chart-edge: rgb(168,184,255,0.18);
-}
+    /* ── 画布调色板（src/games/crystal-bloom/runtime.js 经 bindPalette 读取；docs/contracts/theme.md §2.4）──
+       深色 = 迁移前 JS 里的字面量，逐字不变；浅色在下方覆盖 */
+    :root {
+        --cb-cv-chart-bg: rgb(10,14,32,0.92);
+        --cb-cv-chart-edge: rgb(168,184,255,0.28);
+        --cb-cv-tick: rgb(168,184,255,0.55);
+        --cb-cv-grid: rgb(168,184,255,0.16);
+        --cb-cv-deadline: rgb(255,211,77,0.75);
+        --cb-cv-curve: #6fd8ff;
+        --cb-cv-cursor: rgb(255,255,255,0.35);
+        --cb-cv-cursor-dot: #fff;
+        --cb-cv-hud-text: rgb(168,184,255,0.75);
+        --cb-cv-hud-track: rgb(255,255,255,0.08);
+        --cb-cv-hud-sub: rgb(168,184,255,0.6);
+        --cb-cv-menu-chart-bg: rgb(10,14,32,0.7);
+        --cb-cv-menu-chart-edge: rgb(168,184,255,0.18);
+    }
 
-:root[data-theme="light"] {
-    --cb-cv-chart-bg: rgb(255,255,255,0.96);
-    --cb-cv-chart-edge: rgb(40,70,110,0.22);
-    --cb-cv-tick: rgb(46,62,86,0.85);
-    --cb-cv-grid: rgb(40,70,110,0.12);
-    --cb-cv-deadline: rgb(168,112,0,0.85);
-    --cb-cv-curve: #0b7fa8;
-    --cb-cv-cursor: rgb(20,40,60,0.35);
-    --cb-cv-cursor-dot: #13222b;
-    --cb-cv-hud-text: rgb(36,52,76,0.9);
-    --cb-cv-hud-track: rgb(20,40,60,0.09);
-    --cb-cv-hud-sub: rgb(36,52,76,0.85);
-    --cb-cv-menu-chart-bg: rgb(255,255,255,0.85);
-    --cb-cv-menu-chart-edge: rgb(40,70,110,0.18);
-}
+    :root[data-theme="light"] {
+        --cb-cv-chart-bg: rgb(255,255,255,0.96);
+        --cb-cv-chart-edge: rgb(40,70,110,0.22);
+        --cb-cv-tick: rgb(46,62,86,0.85);
+        --cb-cv-grid: rgb(40,70,110,0.12);
+        --cb-cv-deadline: rgb(168,112,0,0.85);
+        --cb-cv-curve: #0b7fa8;
+        --cb-cv-cursor: rgb(20,40,60,0.35);
+        --cb-cv-cursor-dot: #13222b;
+        --cb-cv-hud-text: rgb(36,52,76,0.9);
+        --cb-cv-hud-track: rgb(20,40,60,0.09);
+        --cb-cv-hud-sub: rgb(36,52,76,0.85);
+        --cb-cv-menu-chart-bg: rgb(255,255,255,0.85);
+        --cb-cv-menu-chart-edge: rgb(40,70,110,0.18);
+    }
 
-@layer pages {
     .cb-stage { flex-direction: column; align-items: stretch; }
 
     .cb-cooling {
@@ -360,5 +354,10 @@ body {
     .cb-cooling-actions { display: flex; gap: 8px; margin-top: 8px; }
     .cb-cooling-actions button { flex: 1; }
     .cb-cooling button:disabled { opacity: 0.55; cursor: default; }
+}
 
+@media (prefers-reduced-motion: reduce) {
+    @layer accessibility {
+        .cb-hero, .cb-card { animation: none !important; }
+    }
 }
