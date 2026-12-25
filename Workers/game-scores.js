@@ -121,6 +121,21 @@ function sanitizeName(value) {
     .slice(0, MAX_NAME_LEN);
 }
 
+// 写入限流：Cloudflare 原生 rate limiter，按来源 IP 计数（IP 只作瞬时限流键，不落库）。
+// 限流只挡批量刷榜，不是防作弊；绑定缺失时放行 —— 丢掉真实玩家的成绩比少一层防护更糟。
+// 客户端把 429 当作普通失败：成绩留在 scoreboard-pending 队列里稍后重试，不会丢。
+async function withinWriteLimit(request, env) {
+  if (!env.SCORE_WRITE_LIMITER) return true;
+  try {
+    const key = request.headers.get('CF-Connecting-IP') || 'unknown';
+    const { success } = await env.SCORE_WRITE_LIMITER.limit({ key });
+    return success;
+  } catch (error) {
+    console.error('Score write limiter unavailable', error);
+    return true;
+  }
+}
+
 function boardStub(env, game) {
   if (!env.SCORE_BOARDS) throw new Error('SCORE_BOARDS binding unavailable');
   return env.SCORE_BOARDS.get(env.SCORE_BOARDS.idFromName(game));
@@ -141,6 +156,10 @@ export default {
     }
 
     if (request.method === 'POST' && url.pathname === '/scores') {
+      // 先限流再解析：被限流的请求不碰 Durable Object
+      if (!await withinWriteLimit(request, env)) {
+        return new Response('Too Many Requests', { status: 429, headers: { ...cors, 'Retry-After': '60' } });
+      }
       // 榜单 payload 很小，超长请求直接拒绝，避免白耗 KV 读
       const length = Number(request.headers.get('Content-Length') || 0);
       if (length > MAX_BODY_BYTES) {
