@@ -22,7 +22,7 @@ const VIEWPORTS = [
     { label: '390', width: 390, height: 664, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
     { label: '1280', width: 1280, height: 800, deviceScaleFactor: 1 },
 ];
-// 手机横握：麦克斯韦妖的场景切到左右分列，状态行竖排到左侧列（css/stage-status.css ⑥），
+// 手机横握：麦克斯韦妖的场景切到左右分列，状态行竖排到左侧列（css/maxwell-demon.css），
 // 只要求不压画布；同一行若仍占顶部一整行，会把容器压小、读数条带被挤没（smoke-maxwell-demon）。
 const NARROW = { label: '320', width: 320, height: 568, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
 const SE_LANDSCAPE = { label: '568x320', width: 568, height: 320, deviceScaleFactor: 2, isMobile: true, hasTouch: true, isLandscape: true };

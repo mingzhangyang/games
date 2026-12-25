@@ -515,3 +515,60 @@ html[lang="zh-CN"] .sl-brand-zh {
     --frame-shell-max: calc(var(--stage-w) + var(--frame-main-gap) + var(--frame-side) + 24px);
     --frame-stage-cap: min(var(--stage-w), calc(100% - var(--frame-main-gap) - var(--frame-side)));
 }
+
+/* 局内状态归舞台：本页对 stage-status.css 共享骨架的补充（docs/contracts/chrome.md §1.1）。
+   必须留在 @layer contracts：要压过本页未分层的声明，且让位给后加载的 mobile-fit.css。 */
+@layer contracts {
+    /* 影织：中槽只有游戏名，目标图案按钮已在 C 批移入舞台。 */
+    @media (width <= 480px) {
+        .sl-topbar-center {
+            flex-wrap: nowrap;
+            gap: 4px !important;
+        }
+
+        .sl-brand {
+            min-width: 0;
+        }
+
+        .sl-brand-zh {
+            display: block;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+
+    /* 影织：关卡进度点挂在纸窗框顶部中央，暗色底托住，避免压在木框花纹上看不清；
+       场景提示条随之下移。 */
+    .sl-progress {
+        position: absolute;
+        top: 10px;
+        left: 50%;
+        z-index: 4;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgb(20, 12, 6, 0.6);
+        backdrop-filter: blur(4px);
+        transform: translateX(-50%);
+        pointer-events: none;
+    }
+
+    .sl-toast {
+        top: 36px !important;
+    }
+
+    /* 影织：#sl-target-btn 是有点击行为的舞台控件。菜单态不可点；
+       原按钮 40px 视觉面 + ::after 触控扩展仍然有效。 */
+    .sl-stage > #sl-target-btn {
+        position: absolute !important;
+        top: 8px;
+        right: 8px;
+        z-index: 6;
+        pointer-events: auto;
+    }
+
+    .sl-stage:has(> #sl-start:not(.hidden)) > #sl-target-btn {
+        visibility: hidden;
+        pointer-events: none;
+    }
+}

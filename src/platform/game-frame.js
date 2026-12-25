@@ -44,7 +44,7 @@ export function measureHintOnlyFooterReserve(shell) {
     return (measuredButtonHeight || tokenButtonHeight) + gap;
 }
 
-// 关卡计数页把局内状态行随流排在画布上方（css/stage-status.css ⑤），它和顶栏一样吃掉舞台的纵向预算。
+// 关卡计数页把局内状态行随流排在画布上方（css/stage-status.css），它和顶栏一样吃掉舞台的纵向预算。
 // 只算高度 + 上下外边距：两者都与舞台宽度无关（状态行不折行），反馈环一步收敛。
 export function measureStageStatusReserve(shell) {
     const row = shell?.querySelector('.game-stage > .game-stage-status');

@@ -626,3 +626,61 @@ body {
     align-items: center;
     gap: 0;
 }
+
+/* 局内状态归舞台：本页对 stage-status.css 共享骨架的补充（docs/contracts/chrome.md §1.1）。
+   必须留在 @layer contracts：要压过本页未分层的声明，且让位给后加载的 mobile-fit.css。 */
+@layer contracts {
+    /* 扫雷：经典雷数 / 笑脸重开 / 计时位于棋盘上方，随流占高度；
+       暂停遮罩定位在棋盘区域，不能挡住笑脸按钮。 */
+    .ms-board-wrap:has(> .ms-board-hud) {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .ms-board-field {
+        position: relative;
+        align-self: center;
+        max-width: 100%;
+    }
+
+    .ms-board-hud {
+        display: flex;
+        flex: none;
+        align-self: stretch;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        min-height: 52px;
+        padding: 5px 7px 7px;
+    }
+
+    .ms-board-hud .ms-counter {
+        gap: 5px;
+        padding: 5px 8px !important;
+    }
+
+    .ms-board-hud .ms-face {
+        flex: 0 0 44px;
+        width: 44px !important;
+        height: 44px !important;
+        font-size: 22px !important;
+    }
+
+    @media (width <= 360px) {
+        .ms-board-hud .ms-counter {
+            gap: 3px;
+            padding: 4px 5px !important;
+        }
+
+        .ms-board-hud .ms-counter-value { font-size: 15px !important; }
+    }
+
+    @media (width >= 1024px) {
+        .ms-board-hud .ms-face {
+            flex-basis: 48px;
+            width: 48px !important;
+            height: 48px !important;
+        }
+    }
+}

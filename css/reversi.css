@@ -490,3 +490,31 @@ body {
     align-items: center;
     gap: 0;
 }
+
+/* 局内状态归舞台：本页对 stage-status.css 共享骨架的补充（docs/contracts/chrome.md §1.1）。
+   必须留在 @layer contracts：要压过本页未分层的声明，且让位给后加载的 mobile-fit.css。 */
+@layer contracts {
+    /* 黑白棋：双方姓名与子数卡随流在棋盘正上方。保留 mobile-fit.css 的
+       288px 棋盘下限，短屏宁可滚动也不缩小格子。 */
+    .rv-stage:has(> .rv-score-row) {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .rv-score-row {
+        display: flex;
+        flex: none;
+        align-items: center;
+        align-self: center;
+        width: min(100%, 480px);
+        gap: 8px;
+        margin-bottom: 8px;
+    }
+
+    .rv-score-row > .rv-player-box { min-width: 0; }
+
+    @media (width >= 1024px) {
+        .rv-score-row { width: min(100%, 640px); }
+    }
+}

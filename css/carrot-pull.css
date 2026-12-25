@@ -894,3 +894,39 @@ body {
     .cp-art-production [data-art-preview],
     .cp-art-production [data-art-render] { transition: none; }
 }
+
+/* 局内状态归舞台：本页对 stage-status.css 共享骨架的补充（docs/contracts/chrome.md §1.1）。
+   必须留在 @layer contracts：要压过本页未分层的声明，且让位给后加载的 mobile-fit.css。 */
+@layer contracts {
+    /* 拔萝卜：回合 / 得分 / 时间三枚胶囊浮在场景天空上；底色借用遮罩的主题色
+       （--cp-overlay-bg 深浅两套都有定义）才压得住亮色天空。这里不写主题选择器 ——
+       同一文件也挂在仅深色的页面上，registry 的 theme-light 能力按样式表事实推断。
+       顶栏只剩游戏名，按单行居中；名字只按当前语言显示一种（中英并列的 CARROT PULL 隐藏）。
+       场景提示条原本贴着场景顶边，下移让出状态行。 */
+    .cp-topbar {
+        align-items: center !important;
+    }
+
+    .cp-brand-en {
+        display: none !important;
+    }
+
+    .cp-hud-row {
+        --cp-chip-bg: var(--cp-overlay-bg);
+
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        left: 10px;
+        z-index: 6;
+        pointer-events: none;
+    }
+
+    .cp-hud-row .cp-chip {
+        backdrop-filter: blur(6px);
+    }
+
+    .cp-toast {
+        top: 48px !important;
+    }
+}
