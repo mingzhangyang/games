@@ -546,4 +546,9 @@
 @layer contracts {
     /* 必须留在 contracts：要压过 stage-status.css 状态行的默认间距 */
     .ck-stage > .ck-stage-status { gap: 14px; }
+
+    /* 开始菜单期间棋盘保持居中：layout.css 默认顶对齐，棋盘会上移，从遮罩圆角处露出来 */
+    @media (width < 1024px) {
+        .ck-stage.game-stage:has(> .game-overlay--menu:not(.hidden)) { align-items: center; }
+    }
 }
