@@ -211,7 +211,12 @@ try {
 } finally {
     serviceWorkerNetworkDown = false;
     if (swPage) await swPage.close().catch(() => {});
-    if (swServer) await new Promise(resolveClose => swServer.close(resolveClose));
+    if (swServer) {
+        // close() 会等每条连接自己断开；浏览器的预连接 / keep-alive 套接字可能永远不断，收尾就挂到超时
+        const closed = new Promise(resolveClose => swServer.close(resolveClose));
+        swServer.closeAllConnections();
+        await closed;
+    }
     await browser.close();
 }
 console.log('\n' + (failures.length ? '✗' : '✓') + ' shadow-loom lazy loading: ' + failures.length + ' failures');

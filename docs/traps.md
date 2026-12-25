@@ -65,6 +65,23 @@
 
 ## JS 生命周期与时序
 
+- ⚠️ **`this.el[...]` 查找表漏登记 id，控件会静默失效**（扫雷，2026-12-25）：构造函数用一份 id 清单填 `this.el`，
+  `ms-btn-pause` / `ms-pause-overlay` 不在清单里，而使用处都写成 `if (this.el['btn-pause'])` —— 不报错，只是什么都不发生。
+  后果不止「暂停钮点不动」：切后台会把 `paused` 置真，遮罩却显示不出来、也没有任何恢复入口，**整局卡死**。
+  旧校验点了一下暂停钮，但接着就断言「点表情重开」，没人看过暂停有没有发生。给控件写断言时，断言它**自己的效果**。
+  回归：`smoke-minesweeper` ①。
+
+- ⚠️ **藏容器之前先看里面还住着谁**（Word Daily，2026-12-25）：成语模式不需要字母数选择器，`updateDiffUi()` 就给整行
+  `#wd-diff-row` 加了 `.hidden`；「切换模式」「练习」两个按钮后来从顶栏搬进了同一行，于是进成语模式后再也切不回来，
+  而模式会存盘，刷新也没用。只隐藏真正不适用的那个节点。回归：`smoke-word-daily` ②。
+
+- ⚠️ **`setMuted()` 也会触发 `applyLanguage()`**：静音与语言共用 `site-settings:changed`。`applyLanguage()` 里任何「清空结算文案」
+  的写法，都等于在结算页点一下静音就抹掉玩家战绩（星球合成）。结算文案只留一个 `renderResultStats()`，两处都调它。
+  回归：`smoke-planet-merge` ④。
+
+- ⚠️ **模块级「中止」标志要在入口归零，不能只在设置它的分支里归零**：翻转棋困难搜索超时后 `searchAborted` 留在 `true`，
+  之后中等档每个走法都拿 0 分、永远下第一个合法格。`pickAiMove()` 一进门就复位。
+
 - ⚠️ Never reach a module-level `const` singleton through `typeof`: `typeof x` only protects against **undeclared** identifiers — for a `const`/`let` still in its **temporal dead zone** the `typeof` expression *itself* throws `ReferenceError`. So a helper written as `function current() { return typeof game !== 'undefined' ? game : null; }` cannot protect itself, and it fails exactly when it is needed most: the constructor runs before `const game = new Tetris()` finishes, so anything the constructor calls (`init()` → `updateDisplay()` → `updateHud()` → `renderThemeToggle()`) blows up with `Cannot access 'game' before initialization`. Use a mutable holder assigned right after instantiation and read that:
 ```js
 var gameRef = null;                       // 模块级 var，无 TDZ
@@ -130,6 +147,14 @@ Also pass the instance in where you already have it (`updateHud(g = currentGame(
 - Emoji as a *button label* also breaks vertical centring, not just policy: `🌈 Theme` at 10px measured 4px above the pill's centre (7px gap above vs 15px below), because the emoji's font metrics inflate the line box while `display: block` + `line-height: normal` places the Latin text on the shared baseline. Use inline SVG + a flex host + `line-height: 1` so centring comes from layout, not glyph metrics; keep label + `aria-pressed` in **one** renderer (`renderThemeToggle()` in `src/games/tetris/runtime.js` — three code paths used to write this label, and a rewrite without the icon silently drops it). The theme toggle is a real `<button>` now, so it is keyboard-focusable. The former short-viewport gap (board bottom under the fixed bar — 320×568 hid 124px, iPhone SE Safari 375×553 hid 139px, and ≤480px live play locks scrolling so those rows were never reachable) was fixed in PR #135: on ≤768px the board width is `min(280/340px, (100dvh − 140px − safe-area) / 2)` (154px reserve at ≤340px where the topbar wraps; rule in `css/mobile-fit.css`), asserted by `verify-tetris-topbar-mobile`
 
 ## 校验基础设施
+
+- ⚠️ **测试自建的 HTTP 服务器收尾要 `closeAllConnections()`**：`server.close()` 会等每条连接自己断开，而浏览器的
+  预连接 / keep-alive 套接字可能一直不断。`verify-shadow-loom-loading` 因此约十次里有一次断言全过却挂到 180 秒超时。
+  先 `close()` 再 `closeAllConnections()`，或者先关浏览器。
+
+- ⚠️ **新的浏览器脚手架要登记进 `verify-all.mjs` 的 import 推断**：编排器靠源码里有没有
+  `puppeteer-core` / `./lib/browser.mjs` / `./lib/game-test.mjs` / `./lib/smoke-page.mjs` 判断一项是否需要服务器。
+  只 import 自己新写的封装，会被当成离线项直接跑，报 `ERR_CONNECTION_REFUSED`。
 
 - ⚠️ **确定性回放的边界：输入落在「第 N 次 step 之后、第 N+1 次之前」。** 萤火信号的 `replay(level, seed, inputs, ticks)`
   第一版写成 `while (tick < ticks) { 应用本 tick 输入; step() }` —— 停在 `ticks` 时，恰好属于 `ticks` 的输入被丢掉。

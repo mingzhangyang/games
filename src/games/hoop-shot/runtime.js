@@ -15,6 +15,7 @@ import { renderEmbeddedScoreResult, resetEmbeddedScoreResult } from '../../platf
 import { fetchBoard } from '../../platform/leaderboard.js';
 import { getLang, getMuted, setMuted } from '../../platform/site-settings.js';
 import { ICONS } from '../../platform/icons.js';
+import { copyResultText, showCopyFeedback } from '../../platform/result-clipboard.js';
 import { updateMoreGames } from '../../platform/more-games.js';
 import { track } from '../../platform/analytics.js';
 import { bindPalette } from '../../platform/theme.js';
@@ -661,7 +662,9 @@ export class HoopShotGame {
         this.updateHud();
         // 换筐推迟到球穿网落地、新球就位时——避免球还挂在网里篮筐就瞬移
         this.settling = true;
+        const run = this.scoreRunId;
         setTimeout(() => {
+            if (run !== this.scoreRunId) return; // 上一局的换筐计时器不许动新一局的球
             // 暂停（含切后台）时照常重生，否则恢复后无球可投（软锁）
             if (this.state === 'gameover' || this.state === 'menu') return;
             this.settling = false;
@@ -727,7 +730,7 @@ export class HoopShotGame {
             const angle = Math.PI + Math.random() * Math.PI;
             const v = (Math.random() * 0.6 + 0.4) * 260;
             this.particles.push({
-                x: this.hoopX + RIM_LEN / 2,
+                x: (this.rimLeft + this.rimRight) / 2, // 镜像篮筐的筐口在 hoopX 左侧
                 y: this.rimY,
                 vx: Math.cos(angle) * v * 0.6,
                 vy: Math.sin(angle) * v,
@@ -908,30 +911,11 @@ export class HoopShotGame {
 
     async copyResult() {
         const text = this.buildShareText();
-        let ok = false;
-        try {
-            await navigator.clipboard.writeText(text);
-            ok = true;
-        } catch (e) {
-            try {
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                ta.style.cssText = 'position:fixed;opacity:0;left:-999px;top:-999px;';
-                document.body.appendChild(ta);
-                ta.select();
-                ok = document.execCommand('copy');
-                ta.remove();
-            } catch (e2) {
-                ok = false;
-            }
-        }
-        if (this.el['btn-copy']) {
-            const original = `📋 ${this.TEXT.copyResult}`;
-            this.el['btn-copy'].textContent = ok ? `✅ ${this.TEXT.copied}` : original;
-            setTimeout(() => {
-                if (this.el['btn-copy']) this.el['btn-copy'].textContent = original;
-            }, 1600);
-        }
+        showCopyFeedback(this.el['btn-copy'], {
+            ok: await copyResultText(text),
+            label: () => this.TEXT.copyResult,
+            copied: () => this.TEXT.copied,
+        });
     }
 
     async shareResult() {

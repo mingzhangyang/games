@@ -69,9 +69,12 @@ display:contents 透传 + sr-only h1，横屏掌机形态保持覆盖式 HUD 不
   等待）、`verify-theme`（≈145s）、`verify-button-icons`（≈135s）、`verify-chrome`（≈105s）。CI 已按分片
   并行，但这几项仍决定单个分片的下限；按页面开独立 BrowserContext 并发、把固定 sleep 换成显式条件，
   可把每项压到 1/3 左右。
-- **排行榜 Worker 没有写入限流**：`Workers/game-scores.js` 的 POST 只校验 Origin、分数上限与名字，
-  没有像 `games-analytics` 那样的 native rate limiter；任何脚本都能刷满 Top 50。纯静态站点无法真正防作弊，
-  但加一个按 IP 的写入限流能挡住批量刷榜。
+- 🚧 **排行榜 Worker 写入限流（代码已就绪，待部署）**：`Workers/game-scores.js` 的 POST 先过
+  `SCORE_WRITE_LIMITER`（按 `CF-Connecting-IP`，60 次 / 60 秒），超限回 `429` + `Retry-After: 60`；客户端把它当作
+  普通失败留在待发队列，稍后重试。绑定缺失时放行。限流挡的是批量刷榜，**不是防作弊**。
+  `npm run deploy:scores` 之后才在生产生效。回归：`verify-scoreboard-rate-limit`。
+- 🚧 **Word Daily 英文全球战报（代码已就绪，待部署）**：客户端按字母数上报 `en-4` / `en-5` / `en-6`，旧 Worker 只认
+  `en` / `zh`，英文一直是 400。`npm run deploy:word-stats` 之后才在生产生效。回归：`verify-word-daily-stats`。
 
 ---
 

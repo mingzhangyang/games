@@ -60,6 +60,10 @@ export function loadReversiStreak() {
     return nonNegativeInteger(REVERSI_STORAGE.get(REVERSI_STORAGE_SLOTS.STREAK, 0));
 }
 
+export function saveReversiStreak(streak) {
+    return REVERSI_STORAGE.trySet(REVERSI_STORAGE_SLOTS.STREAK, nonNegativeInteger(streak));
+}
+
 export function loadReversiLocalScores() {
     const value = REVERSI_STORAGE.get(REVERSI_STORAGE_SLOTS.LOCAL_SCORES, []);
     return Array.isArray(value) ? value.slice() : [];

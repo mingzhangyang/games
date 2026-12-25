@@ -1,6 +1,6 @@
 // A rejected clipboard write must never be displayed as a successful copy.
 import assert from 'node:assert/strict';
-import { copyResultText } from '../src/platform/result-clipboard.js';
+import { copyResultText, showCopyFeedback } from '../src/platform/result-clipboard.js';
 
 const originalNavigator = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
 const originalDocument = Object.getOwnPropertyDescriptor(globalThis, 'document');
@@ -60,4 +60,35 @@ try {
     if (originalDocument) Object.defineProperty(globalThis, 'document', originalDocument);
     else delete globalThis.document;
 }
+
+// Feedback must keep the inline SVG icon, restore in the *current* language, and let the
+// latest click own the restore timer.
+const button = { innerHTML: '' };
+let lang = 'en';
+const table = { en: ['Copy', 'Copied'], zh: ['复制', '已复制'] };
+const feedback = ok => showCopyFeedback(button, {
+    ok, duration: 40, label: () => table[lang][0], copied: () => table[lang][1],
+});
+const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+const shows = label => {
+    assert.match(button.innerHTML, /^<svg[\s\S]*<\/svg><span>/, 'icon must stay an inline SVG');
+    assert(button.innerHTML.endsWith(`<span>${label}</span>`), button.innerHTML);
+    checks++;
+};
+feedback(true);
+shows('Copied');
+lang = 'zh';
+await pause(70);
+shows('复制');
+feedback(true);
+await pause(25);
+feedback(true);
+await pause(25);
+shows('已复制');
+await pause(40);
+shows('复制');
+feedback(false);
+assert(!button.innerHTML.includes('已复制'), 'a failed copy must not claim success');
+showCopyFeedback(null, { ok: true, label: () => '', copied: () => '' });
+checks++;
 console.log('verify-result-clipboard: ' + checks + ' success/failure/fallback cases passed');

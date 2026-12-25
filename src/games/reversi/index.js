@@ -10,8 +10,10 @@
 import { ensurePlayerName, setPlayerName } from '../../platform/player.js';
 import { getLang, getMuted, setMuted } from '../../platform/site-settings.js';
 import { ICONS } from '../../platform/icons.js';
+import { copyResultText, showCopyFeedback } from '../../platform/result-clipboard.js';
 import { updateMoreGames } from '../../platform/more-games.js';
-import { EMPTY, BLACK, WHITE, findFlips, genMoves, countDiscs, pickAiMove } from './reversi-ai.js';
+import { EMPTY, BLACK, WHITE, findFlips, genMoves, countDiscs } from './reversi-ai.js';
+import { createReversiAi } from './ai-client.js';
 import {
     loadReversiMode,
     loadReversiDifficulty,
@@ -22,6 +24,7 @@ import {
     saveReversiMode,
     saveReversiDifficulty,
     loadReversiStreak,
+    saveReversiStreak,
 } from './storage.js';
 import { track } from '../../platform/analytics.js';
 import { fetchBoard } from '../../platform/leaderboard.js';
@@ -187,6 +190,7 @@ class ReversiGame {
         });
         this.el['lb-status']?.setAttribute('role', 'status');
         this.timeouts = [];
+        this.ai = createReversiAi();
         this.state = 'menu';
 
         this.applyLanguage();
@@ -344,7 +348,7 @@ class ReversiGame {
                 return;
             }
             // 过路
-            this.showToast(this.TEXT.passToast.replace('{who}', this.turn === BLACK ? this.TEXT.black : this.TEXT.white));
+            this.showToast(this.TEXT.passToast.replace('{who}', this.sideName(this.turn)));
             this.turn = 3 - this.turn;
             this.timeouts.push(setTimeout(() => {
                 if (id === this.gameId) this.beginTurn();
@@ -359,14 +363,21 @@ class ReversiGame {
             this.setStatus(this.TEXT.aiThinking, true);
             const level = this.diff;
             const boardCopy = this.board.slice();
-            // 让 UI 先渲染，再进行同步搜索
-            this.timeouts.push(setTimeout(() => {
+            // 留一拍再落子，让玩家看清自己那一手的翻转
+            this.timeouts.push(setTimeout(async () => {
                 if (id !== this.gameId) return;
-                const move = pickAiMove(boardCopy, WHITE, level);
+                const move = await this.ai.pick(boardCopy, WHITE, level);
                 if (id !== this.gameId || !move || this.state !== 'playing') return;
                 this.playMove(move.i, move.flips);
             }, 420));
         }
+    }
+
+    /** 人机局里执黑的是玩家：说「你 / AI」比说黑白更不用想 */
+    sideName(color) {
+        const t = this.TEXT;
+        if (this.mode === 'ai') return color === BLACK ? t.you : t.ai;
+        return color === BLACK ? t.black : t.white;
     }
 
     updateTurnUi(moves) {
@@ -490,6 +501,7 @@ class ReversiGame {
             } else if (b < w) {
                 this.streak = 0;
             }
+            saveReversiStreak(this.streak || 0);
             // 平局保持连胜
             if (won) Sfx.win();
             else if (b < w) Sfx.lose();
@@ -622,35 +634,17 @@ class ReversiGame {
         const { b, w } = countDiscs(this.board);
         const mode = this.mode === 'ai' ? `${t.vsAI} · ${t[this.diff]}` : t.twoPlayers;
         const text = `⚪ ${t.title} (${mode})\n${t.black} ${b} : ${w} ${t.white}\nhttps://games.orangely.xyz/reversi.html`;
-        let ok = false;
-        try {
-            await navigator.clipboard.writeText(text);
-            ok = true;
-        } catch (e) {
-            try {
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                ta.style.cssText = 'position:fixed;opacity:0;left:-999px;top:-999px;';
-                document.body.appendChild(ta);
-                ta.select();
-                ok = document.execCommand('copy');
-                ta.remove();
-            } catch (e2) {
-                ok = false;
-            }
-        }
-        if (this.el['btn-copy']) {
-            const original = `📋 ${t.copyResult}`;
-            this.el['btn-copy'].textContent = ok ? `✅ ${t.copied}` : original;
-            setTimeout(() => {
-                if (this.el['btn-copy']) this.el['btn-copy'].textContent = original;
-            }, 1600);
-        }
+        showCopyFeedback(this.el['btn-copy'], {
+            ok: await copyResultText(text),
+            label: () => this.TEXT.copyResult,
+            copied: () => this.TEXT.copied,
+        });
     }
 
     /* ── 工具 ── */
 
     clearTimeouts() {
+        this.ai.cancel();
         this.timeouts.forEach(t => clearTimeout(t));
         this.timeouts = [];
     }

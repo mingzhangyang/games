@@ -6,6 +6,7 @@ import { renderSideRecords } from '../../../platform/side-records.js';
 import { renderEmbeddedScoreResult, resetEmbeddedScoreResult } from '../../../platform/scoreboard-result-view.js';
 import { readLocalBoard } from '../systems/records.js';
 import { ICONS } from '../../../platform/icons.js';
+import { showCopyFeedback } from '../../../platform/result-clipboard.js';
 import { CHAPTERS, LEVELS_PER_CHAPTER, LUMEN_LEVELS } from '../model/levels.js';
 
 const IDS = [
@@ -21,26 +22,6 @@ const IDS = [
 /** 关卡编号「章-关」，如 2-3 */
 export function levelLabel(i) {
     return `${Math.floor(i / LEVELS_PER_CHAPTER) + 1}-${(i % LEVELS_PER_CHAPTER) + 1}`;
-}
-
-/** 剪贴板（含 execCommand 兜底），返回是否成功 */
-export async function copyToClipboard(text) {
-    try {
-        await navigator.clipboard.writeText(text);
-        return true;
-    } catch (e) {
-        try {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            document.body.appendChild(ta);
-            ta.select();
-            const ok = document.execCommand('copy');
-            ta.remove();
-            return ok;
-        } catch (e2) {
-            return false;
-        }
-    }
 }
 
 const sumStars = list => list.reduce((a, b) => a + (b || 0), 0);
@@ -244,12 +225,9 @@ export class LumenView {
         btn.setAttribute('aria-pressed', muted ? 'true' : 'false');
     }
 
-    /** 复制结果的按钮反馈：1.2 秒后恢复图标 + 文案 */
     copyFeedback(ok) {
-        const btn = this.el['btn-copy'];
-        if (!btn) return;
-        const t = this.t;
-        btn.textContent = ok ? `✅ ${t.copied}` : `📋 ${t.copyResult}`;
-        setTimeout(() => { btn.innerHTML = `${ICONS.copy}<span>${t.copyResult}</span>`; }, 1200);
+        showCopyFeedback(this.el['btn-copy'], {
+            ok, label: () => this.t.copyResult, copied: () => this.t.copied,
+        });
     }
 }

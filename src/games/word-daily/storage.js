@@ -13,6 +13,7 @@ export const WORD_DAILY_STORAGE_SLOTS = Object.freeze({
     STATS_EN_5: 'stats:en:5',
     HISTORY_EN_6: 'history:en:6',
     STATS_EN_6: 'stats:en:6',
+    PROGRESS: 'dailyProgress',
 });
 
 export const WORD_DAILY_STORAGE = createGameStorage('word-daily', {
@@ -126,4 +127,24 @@ export function loadWordDailySeenHelp() {
 
 export function saveWordDailySeenHelp(value) {
     return WORD_DAILY_STORAGE.trySet(WORD_DAILY_STORAGE_SLOTS.SEEN_HELP, Boolean(value));
+}
+
+const progressKey = (langMode, wordLength) => (langMode === 'zh' ? 'zh' : `en-${wordLength}`);
+
+/**
+ * 每日题未完成时已提交的猜测（完成后以完赛记录为准）。
+ * 刻意不碰每日完赛键 —— 首页 Daily Hub 把它们的存在当作「今日已完成」。
+ */
+export function loadWordDailyProgress(langMode, wordLength, day) {
+    const all = WORD_DAILY_STORAGE.get(WORD_DAILY_STORAGE_SLOTS.PROGRESS, null);
+    const words = all?.day === day ? all.words?.[progressKey(langMode, wordLength)] : null;
+    return Array.isArray(words) ? words.filter(word => typeof word === 'string') : [];
+}
+
+export function saveWordDailyProgress(langMode, wordLength, day, words) {
+    const all = WORD_DAILY_STORAGE.get(WORD_DAILY_STORAGE_SLOTS.PROGRESS, null);
+    const kept = all?.day === day && all.words && typeof all.words === 'object' ? all.words : {}; // 换日即丢弃旧题
+    return WORD_DAILY_STORAGE.trySet(WORD_DAILY_STORAGE_SLOTS.PROGRESS, {
+        day, words: { ...kept, [progressKey(langMode, wordLength)]: words.slice() },
+    });
 }

@@ -31,6 +31,7 @@ import {
 import { ensurePlayerName, setPlayerName } from '../../platform/player.js';
 import { getLang, getMuted, setMuted } from '../../platform/site-settings.js';
 import { ICONS } from '../../platform/icons.js';
+import { copyResultText, showCopyFeedback } from '../../platform/result-clipboard.js';
 import { updateMoreGames } from '../../platform/more-games.js';
 import { storageGet, storageSet } from '../../platform/safe-storage.js';
 import { CIRCUIT_STORAGE, CIRCUIT_STORAGE_SLOTS } from './storage.js';
@@ -650,29 +651,14 @@ export class CircuitGame {
 
 
     async copyResult() {
-        const t = this.TEXT;
-        let ok = false;
-        const text = `电路谜题 Circuit · ${todayKeyDisplay()} · ${this.moves} ${t.movesWord}`;
-        try {
-            await navigator.clipboard.writeText(text);
-            ok = true;
-        } catch (e) {
-            try {
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                document.body.appendChild(ta);
-                ta.select();
-                ok = document.execCommand('copy');
-                ta.remove();
-            } catch (e2) { /* 放弃 */ }
-        }
-        const btn = this.el['btn-copy'];
-        if (btn) {
-            const original = `${ICONS.copy}<span>${t.copyResult}</span>`;
-            btn.textContent = ok ? `✅ ${t.copied}` : `📋 ${t.copyResult}`;
-            setTimeout(() => { if (this.el['btn-copy']) this.el['btn-copy'].innerHTML = original; }, 1200);
-        }
+        const text = `电路谜题 Circuit · ${todayKeyDisplay()} · ${this.moves} ${this.TEXT.movesWord}`;
+        showCopyFeedback(this.el['btn-copy'], {
+            ok: await copyResultText(text),
+            label: () => this.TEXT.copyResult,
+            copied: () => this.TEXT.copied,
+        });
     }
+
     /* ── 音量 ── */
 
     toggleMute() {

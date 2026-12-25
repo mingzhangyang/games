@@ -32,7 +32,8 @@ import { loadStars, recordDailyScore, saveStars, todayBest, pushLocalScore } fro
 import { createScoreboardResultSession, retryScoreResults } from '../../platform/scoreboard-submission.js';
 import { BoardRenderer } from './render/board.js';
 import { bindBoardPointer } from './input/pointer.js';
-import { LumenView, copyToClipboard } from './ui/view.js';
+import { LumenView } from './ui/view.js';
+import { copyResultText } from '../../platform/result-clipboard.js';
 
 /** 通关后让光束动画走一小段再弹结算，点亮感更完整 */
 const SOLVE_DELAY_MS = 650;
@@ -270,7 +271,7 @@ export class LumenGame {
 
     async copyResult() {
         const t = this.TEXT;
-        const ok = await copyToClipboard(`折光 Lumen · ${todayKeyDisplay()} · ${this.flips} ${t.flipsWord} (${t.par} ${this.par})`);
+        const ok = await copyResultText(`折光 Lumen · ${todayKeyDisplay()} · ${this.flips} ${t.flipsWord} (${t.par} ${this.par})`);
         this.view.copyFeedback(ok);
     }
 

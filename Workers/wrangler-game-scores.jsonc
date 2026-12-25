@@ -10,6 +10,13 @@
   "durable_objects": {
     "bindings": [{ "name": "SCORE_BOARDS", "class_name": "GameScoreBoard" }]
   },
+  // POST /scores 的每 IP 写入限流。60 次/分钟的下限由客户端决定：离线队列最多
+  // 32 条会在恢复联网时连续重试，Planet Merge 每局再写两张榜（见 docs/contracts/scoreboard.md）。
+  "ratelimits": [{
+    "name": "SCORE_WRITE_LIMITER",
+    "namespace_id": "14202611",
+    "simple": { "limit": 60, "period": 60 }
+  }],
   "migrations": [
     { "tag": "v1-scoreboards-sqlite", "new_sqlite_classes": ["GameScoreBoard"] }
   ],
