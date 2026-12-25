@@ -237,6 +237,12 @@ html.game-reset * {
     .game-topbar .game-topbar-name::before,
     .game-topbar .game-topbar-name::after { content: none; }
 
+    /* 沉浸式顶栏的默认几何。放在这里而不是文末的 immersive 段，好让后面的手机 / 桌面断点按顺序覆盖它 */
+    .game-shell--immersive > .game-topbar {
+        max-width: var(--frame-immersive-max);
+        padding: 6px max(10px, env(safe-area-inset-right, 0px)) 6px max(10px, env(safe-area-inset-left, 0px));
+    }
+
     @media (width <= 480px) {
         .game-topbar .game-topbar-name,
         .game-topbar .game-topbar-name :is(span, div) { font-size: 16px; }
@@ -1340,11 +1346,6 @@ html.game-reset * {
         max-width: none;
         padding: env(safe-area-inset-top, 0) 0 0;
         min-height: 100dvh;
-    }
-
-    .game-shell--immersive > .game-topbar {
-        max-width: var(--frame-immersive-max);
-        padding: 6px max(10px, env(safe-area-inset-right, 0px)) 6px max(10px, env(safe-area-inset-left, 0px));
     }
 
     .game-shell--immersive > .game-main {

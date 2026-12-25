@@ -1473,9 +1473,13 @@
         padding-right: 0;
     }
 
-    .td-shell.game-shell--immersive > .td-topbar,
     .td-shell.game-shell--immersive > .td-footer {
         max-width: 800px;
+    }
+
+    /* 桌面端顶栏用全站统一宽度（layout.css） */
+    @media (width < 1024px) {
+        .td-shell.game-shell--immersive > .td-topbar { max-width: 800px; }
     }
 
     .td-shell.game-shell--immersive .td-main {
@@ -1517,7 +1521,7 @@
             width: auto;
             max-width: none;
             padding: 0;
-            gap: 4px;
+            gap: 4px 12px;
             pointer-events: none;
         }
 

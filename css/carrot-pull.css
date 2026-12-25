@@ -909,7 +909,7 @@
         align-items: center;
     }
 
-    .cp-brand-en {
+    .game-topbar .game-topbar-name > .cp-brand-en {
         display: none;
     }
 
