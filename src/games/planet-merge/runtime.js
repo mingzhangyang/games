@@ -10,10 +10,11 @@ import { renderSideRecords } from '../../platform/side-records.js';
 import { ensurePlayerName, setPlayerName } from '../../platform/player.js';
 import { getLang, getMuted, setMuted } from '../../platform/site-settings.js';
 import { ICONS } from '../../platform/icons.js';
+import { copyResultText, showCopyFeedback } from '../../platform/result-clipboard.js';
 import { updateMoreGames } from '../../platform/more-games.js';
 import { storageGet, storageSet } from '../../platform/safe-storage.js';
 import { track } from '../../platform/analytics.js';
-import { todayKey, todayKeyDisplay, hashString, mulberry32 } from '../../platform/daily.js';
+import { todayKey, hashString, mulberry32 } from '../../platform/daily.js';
 import { createScoreboardResultSession, retryScoreResults } from '../../platform/scoreboard-submission.js';
 import { renderEmbeddedScoreResult, resetEmbeddedScoreResult } from '../../platform/scoreboard-result-view.js';
 import { fetchBoard } from '../../platform/leaderboard.js';
@@ -22,6 +23,7 @@ import { PLANET_MERGE_STORAGE, PLANET_MERGE_STORAGE_SLOTS, getPlanetMergeBest } 
 import { createSfxEngine } from '../../platform/game-sfx.js';
 import { measureHintOnlyFooterReserve } from '../../platform/game-frame.js';
 import { touchCopy } from '../../platform/i18n/touch-copy.js';
+import { shouldHandleGameShortcut } from '../../platform/runtime/game-shortcut-target.js';
 
 /* ────────────────────────── utilities ────────────────────────── */
 
@@ -58,6 +60,7 @@ const DANGER_Y = 122;     // 危险线
 const DANGER_GRACE = 0.8; // 新星球免判时长（秒）
 const DANGER_LIMIT = 1.5; // 越线判定时长（秒）
 const DROP_COOLDOWN = 520; // 投放冷却（毫秒）
+const AIM_KEY_STEP = 9;    // 方向键每次移动的世界像素
 const COMBO_WINDOW = 2000; // 连锁窗口（毫秒）
 const SUPERNOVA_SCORE = 500;
 
@@ -241,6 +244,7 @@ export class PlanetMergeGame {
 
         this.aimX = WORLD_W / 2;
         this.aiming = false;
+        this.isNewBest = false;
         this.canDrop = true;
         this.cooldownUntil = 0;
         this.currentTier = 0;
@@ -342,9 +346,7 @@ export class PlanetMergeGame {
             this.el['lb-status'].textContent = this.readOnlyBoardState === 'loading'
                 ? this.TEXT.lbLoading : this.readOnlyBoardState === 'offline' ? this.TEXT.lbOffline : '';
         }
-        if (this.el['over-max']) this.el['over-max'].textContent = '';
-        if (this.el['over-suns']) this.el['over-suns'].textContent = '';
-        if (this.el['over-merges']) this.el['over-merges'].textContent = '';
+        this.renderResultStats();
 
         this.updateMuteButtons();
         // 桌面侧栏（≥1024px 可见）
@@ -543,20 +545,21 @@ export class PlanetMergeGame {
             if (this.state !== 'playing') return;
             e.preventDefault();
             this.aiming = true;
-            this.aimX = clamp(toWorldX(e.clientX), WALL + this.currentRadius(), WORLD_W - WALL - this.currentRadius());
+            this.setAim(toWorldX(e.clientX));
             try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
         }, { passive: false });
 
         canvas.addEventListener('pointermove', (e) => {
-            if (!this.aiming || this.state !== 'playing') return;
+            // 鼠标悬停即瞄准（按下才是投放）；触屏没有悬停，仍是拖动瞄准
+            if (this.state !== 'playing' || (!this.aiming && e.pointerType !== 'mouse')) return;
             e.preventDefault();
-            this.aimX = clamp(toWorldX(e.clientX), WALL + this.currentRadius(), WORLD_W - WALL - this.currentRadius());
+            this.setAim(toWorldX(e.clientX));
         }, { passive: false });
 
         canvas.addEventListener('pointerup', (e) => {
             e.preventDefault();
             if (this.aiming && this.state === 'playing') {
-                this.aimX = clamp(toWorldX(e.clientX), WALL + this.currentRadius(), WORLD_W - WALL - this.currentRadius());
+                this.setAim(toWorldX(e.clientX));
                 this.dropPlanet();
             }
             this.aiming = false;
@@ -575,9 +578,28 @@ export class PlanetMergeGame {
                 this.toggleMute();
             } else if ((e.key === 'r' || e.key === 'R') && this.state === 'gameover') {
                 this.startGame(this.mode);
+            } else if (this.state === 'playing' && shouldHandleGameShortcut(e, document.body)) {
+                this.handleAimKey(e);
             }
         });
 
+    }
+
+    /** 键盘：←/→（或 A/D）瞄准，按住加速；空格 / 回车 / ↓ 投放 */
+    handleAimKey(e) {
+        const dir = { ArrowLeft: -1, a: -1, A: -1, ArrowRight: 1, d: 1, D: 1 }[e.key];
+        if (dir) {
+            this.setAim(this.aimX + dir * (e.repeat ? AIM_KEY_STEP * 2 : AIM_KEY_STEP));
+        } else if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowDown') {
+            if (!e.repeat) this.dropPlanet(); // 按住不连投
+        } else {
+            return;
+        }
+        e.preventDefault();
+    }
+
+    setAim(x) {
+        this.aimX = clamp(x, WALL + this.currentRadius(), WORLD_W - WALL - this.currentRadius());
     }
 
     currentRadius() {
@@ -595,6 +617,7 @@ export class PlanetMergeGame {
 
         this.currentTier = this.nextT;
         this.nextT = this.pickTier();
+        this.setAim(this.aimX); // 换上的星球可能更大：贴边位置要重新收进容器
         this.canDrop = false;
         this.cooldownUntil = now + DROP_COOLDOWN;
 
@@ -749,7 +772,7 @@ export class PlanetMergeGame {
             planet.vy = (a.vy + b.vy) / 2;
             this.bodies.push(planet);
             const cfg = CHAIN[newTier];
-            gained = cfg.score * comboMult;
+            gained = Math.round(cfg.score * comboMult); // 连锁倍率带 .5，分数与榜单只收整数
             this.spawnParticles(cx, cy, 14 + newTier * 2, cfg.light, 5 + newTier * 0.4);
             this.shockwaves.push({ x: cx, y: cy, r: cfg.r * 0.6, maxR: cfg.r * 2.2, life: 1 });
             this.shake = Math.min(10, 3 + newTier);
@@ -829,25 +852,9 @@ export class PlanetMergeGame {
             if (this.score > prev) storageSet(key, String(this.score));
         }
 
-        // 填充结算界面
-        const t = this.TEXT;
-        if (this.el['over-score']) this.el['over-score'].textContent = formatNumber(this.score);
-        if (this.el['over-best']) this.el['over-best'].textContent = `${t.best}: ${formatNumber(this.best)}`;
-        if (this.el['over-newbest']) {
-            this.el['over-newbest'].textContent = isNewBest ? `🌟 ${t.newBest}` : '';
-            this.el['over-newbest'].classList.toggle('show', isNewBest);
-            if (isNewBest) Sfx.newBest();
-        }
-        const maxCfg = CHAIN[this.maxTierSeen] || CHAIN[0];
-        if (this.el['over-max']) {
-            this.el['over-max'].textContent = `${t.largestPlanet}: ${maxCfg.emoji} ${maxCfg.name[this.lang]}`;
-        }
-        if (this.el['over-suns']) {
-            this.el['over-suns'].textContent = `☀️ ${t.sunsForged}: ${this.sunsMade}`;
-        }
-        if (this.el['over-merges']) {
-            this.el['over-merges'].textContent = `✨ ${t.merges}: ${this.mergesCount}`;
-        }
+        this.isNewBest = isNewBest;
+        this.renderResultStats();
+        if (isNewBest) Sfx.newBest();
 
         this.showOverlay('pm-over');
         // 先同步记录本地榜，再尝试全球榜（Worker 离线也不影响本地成绩显示）
@@ -869,6 +876,28 @@ export class PlanetMergeGame {
             void this.fetchReadOnlyLeaderboard();
         }
         this.updateHud();
+    }
+
+    /**
+     * 结算文案的唯一写入口。applyLanguage 也走这里 —— 静音会派发 site-settings:changed，
+     * 进而重跑 applyLanguage；它若自己清空这些行，在结算页点一下静音战绩就没了。
+     */
+    renderResultStats() {
+        if (this.state !== 'gameover') return;
+        const t = this.TEXT;
+        const maxCfg = CHAIN[this.maxTierSeen] || CHAIN[0];
+        const lines = {
+            'over-score': formatNumber(this.score),
+            'over-best': `${t.best}: ${formatNumber(this.best)}`,
+            'over-newbest': this.isNewBest ? `🌟 ${t.newBest}` : '',
+            'over-max': `${t.largestPlanet}: ${maxCfg.emoji} ${maxCfg.name[this.lang]}`,
+            'over-suns': `☀️ ${t.sunsForged}: ${this.sunsMade}`,
+            'over-merges': `✨ ${t.merges}: ${this.mergesCount}`,
+        };
+        for (const [id, text] of Object.entries(lines)) {
+            if (this.el[id]) this.el[id].textContent = text;
+        }
+        this.el['over-newbest']?.classList.toggle('show', this.isNewBest);
     }
 
     /* ── persistence & hud ── */
@@ -1035,41 +1064,26 @@ export class PlanetMergeGame {
 
     /* ── share ── */
 
+    /** 分享里写这一局所属的日期：跨过零点才结算时，「今天」已经不是它的序列了 */
+    dailyDayLabel() {
+        return this.dailyDay.replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3');
+    }
+
     buildShareText() {
         const t = this.TEXT;
         const maxCfg = CHAIN[this.maxTierSeen] || CHAIN[0];
         const chainEmojis = CHAIN.slice(0, Math.max(3, this.maxTierSeen + 1)).map(c => c.emoji).join('');
-        const modeLabel = this.mode === 'daily' ? `📅 ${t.daily} ${todayKeyDisplay()}` : `♾️ ${t.endless}`;
+        const modeLabel = this.mode === 'daily' ? `📅 ${t.daily} ${this.dailyDayLabel()}` : `♾️ ${t.endless}`;
         return `🪐 ${t.title}\n${modeLabel}\n${t.score}: ${formatNumber(this.score)}  ${t.best}: ${formatNumber(this.best)}\n${t.largestPlanet}: ${maxCfg.emoji} ${maxCfg.name[this.lang]}\n${chainEmojis}\nhttps://games.orangely.xyz/planet-merge.html`;
     }
 
     async copyResult() {
         const text = this.buildShareText();
-        let ok = false;
-        try {
-            await navigator.clipboard.writeText(text);
-            ok = true;
-        } catch (e) {
-            // 降级：隐藏 textarea + execCommand
-            try {
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                ta.style.cssText = 'position:fixed;opacity:0;left:-999px;top:-999px;';
-                document.body.appendChild(ta);
-                ta.select();
-                ok = document.execCommand('copy');
-                ta.remove();
-            } catch (e2) {
-                ok = false;
-            }
-        }
-        if (this.el['btn-copy']) {
-            const original = `📋 ${this.TEXT.copyResult}`;
-            this.el['btn-copy'].textContent = ok ? `✅ ${this.TEXT.copied}` : original;
-            setTimeout(() => {
-                if (this.el['btn-copy']) this.el['btn-copy'].textContent = original;
-            }, 1600);
-        }
+        showCopyFeedback(this.el['btn-copy'], {
+            ok: await copyResultText(text),
+            label: () => this.TEXT.copyResult,
+            copied: () => this.TEXT.copied,
+        });
     }
 
     async shareResult() {
@@ -1156,7 +1170,7 @@ export class PlanetMergeGame {
         ctx.font = '32px "Segoe UI", system-ui, sans-serif';
         ctx.fillText(stats, 450, 720);
 
-        const modeLabel = this.mode === 'daily' ? `📅 ${t.daily} · ${todayKeyDisplay()}` : `♾️ ${t.endless}`;
+        const modeLabel = this.mode === 'daily' ? `📅 ${t.daily} · ${this.dailyDayLabel()}` : `♾️ ${t.endless}`;
         ctx.fillStyle = '#a9b6ea';
         ctx.font = '34px "Segoe UI", system-ui, sans-serif';
         ctx.fillText(modeLabel, 450, 830);

@@ -319,6 +319,12 @@ body {
 .ms-cell:not(.revealed, .boom):hover { filter: brightness(1.25); }
 .ms-cell:not(.revealed):active { filter: brightness(0.85); }
 
+/* 键盘焦点环画在格子内侧：格距只有 2px，外描边会被相邻格盖住 */
+.ms-cell:focus-visible {
+    outline: 2px solid var(--tok-focus);
+    outline-offset: -2px;
+}
+
 .ms-cell.flagged { color: initial; }
 
 .ms-cell.revealed {

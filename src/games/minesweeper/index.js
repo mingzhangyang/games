@@ -28,6 +28,7 @@ import { onReady } from '../../platform/boot.js';
 import { bindTopbarClearance } from '../../platform/topbar-clearance.js';
 import { mountGameRuntime } from '../../platform/runtime/game-runtime.js';
 import { createSfxEngine } from '../../platform/game-sfx.js';
+import { shouldHandleGameShortcut } from '../../platform/runtime/game-shortcut-target.js';
 
 /* ────────────────────────── utilities ────────────────────────── */
 
@@ -65,7 +66,7 @@ const LANGUAGES = makeText({
         lbLoading: 'Loading rankings…',
         again: 'Play Again',
         copyResult: 'Copy',
-        hintDefault: 'Right-click / long-press to flag · tap a number to chord',
+        hintDefault: 'Right-click or F to flag · click a number to chord · arrows move',
         hintDefaultTouch: 'Long-press or flag mode to flag · tap a number to chord',
         hintFlagMode: 'Flag mode on — taps place flags',
         mines: 'Mines',
@@ -81,6 +82,10 @@ const LANGUAGES = makeText({
         submitFail: 'Score upload failed — saved locally',
         home: 'Home',
         shareLine: 'Cleared in',
+        shareLost: 'Hit a mine after',
+        shareProgress: 'Safe squares',
+        cellHidden: 'hidden', cellFlagged: 'flagged', cellMine: 'mine', cellEmpty: 'empty',
+        cellLabel: 'Row {r}, column {c}, {state}',
     },
     zh: {
         pageTitle: '扫雷 — 经典逻辑益智游戏',
@@ -109,7 +114,7 @@ const LANGUAGES = makeText({
         lbLoading: '正在加载排名…',
         again: '再来一局',
         copyResult: '复制',
-        hintDefault: '右键 / 长按插旗 · 点数字快开',
+        hintDefault: '右键或 F 插旗 · 点数字快开 · 方向键移动',
         hintDefaultTouch: '长按或用插旗模式插旗 · 点数字快开',
         hintFlagMode: '插旗模式已开启——点击即插旗',
         mines: '剩余雷数',
@@ -125,6 +130,10 @@ const LANGUAGES = makeText({
         submitFail: '成绩上传失败——已保存到本地',
         home: '主页',
         shareLine: '用时',
+        shareLost: '踩雷，坚持了',
+        shareProgress: '已翻安全格',
+        cellHidden: '未翻开', cellFlagged: '已插旗', cellMine: '地雷', cellEmpty: '空',
+        cellLabel: '第 {r} 行第 {c} 列，{state}',
     }
 });
 
@@ -190,7 +199,8 @@ class MinesweeperGame {
             'ms-btn-play', 'ms-best-grid',
             'ms-result', 'ms-result-title', 'ms-result-time', 'ms-result-best',
             'ms-lb-title', 'ms-lb-list', 'ms-lb-status', 'ms-username', 'ms-username-label',
-            'ms-btn-again', 'ms-btn-copy', 'ms-btn-close'
+            'ms-btn-again', 'ms-btn-copy', 'ms-btn-close',
+            'ms-btn-pause', 'ms-pause-overlay'
         ].forEach(id => {
             const el = document.getElementById(id);
             if (el) this.el[id.replace(/^ms-/, '')] = el;
@@ -263,6 +273,7 @@ class MinesweeperGame {
 
         this.updateFlagModeButton();
         this.updateHint();
+        this.cellEls?.forEach((_, i) => this.labelCell(i));
         this.renderBestChips();
         this.renderScoreResult();
         updateMoreGames(this.lang);
@@ -325,9 +336,12 @@ class MinesweeperGame {
             btn.className = 'ms-cell';
             btn.dataset.i = i;
             btn.setAttribute('role', 'gridcell');
+            btn.tabIndex = -1;
             this.cellEls[i] = btn;
+            this.labelCell(i);
             frag.appendChild(btn);
         }
+        this.setTabStop(Math.floor(this.rows / 2) * this.cols + Math.floor(this.cols / 2));
         this.boardEl.appendChild(frag);
     }
 
@@ -412,7 +426,7 @@ class MinesweeperGame {
     }
 
     handleChord(i) {
-        if (this.state !== 'playing' && this.state !== 'idle') return;
+        if ((this.state !== 'playing' && this.state !== 'idle') || this.paused) return;
         if (this.stateGrid[i] !== REVEALED || this.countGrid[i] === 0) return;
 
         let flags = 0;
@@ -439,7 +453,7 @@ class MinesweeperGame {
     }
 
     toggleFlag(i) {
-        if (this.state === 'won' || this.state === 'lost') return;
+        if (this.state === 'won' || this.state === 'lost' || this.paused) return;
         if (this.stateGrid[i] === REVEALED) return;
         if (this.stateGrid[i] === FLAGGED) {
             this.stateGrid[i] = HIDDEN;
@@ -517,6 +531,7 @@ class MinesweeperGame {
         this.finishedRunId = this.scoreRunId;
         const seconds = Math.max(1, Math.round((performance.now() - this.startTs) / 1000));
         this.elapsed = seconds;
+        this.updateTimerDisplay(); // 计时牌停在与成绩同一个数上（走表时是向下取整）
 
         track('minesweeper', 'finish');
 
@@ -608,9 +623,44 @@ class MinesweeperGame {
         if (this.el.face) this.el.face.textContent = face;
     }
 
+    /** 对局尚未结束（含首击前） */
+    isLive() {
+        return this.state === 'idle' || this.state === 'playing';
+    }
+
+    /* ── 键盘焦点：整盘只占一个 Tab 停靠点，方向键在盘内移动 ── */
+
+    setTabStop(i) {
+        if (this.cellEls[this.tabStop]) this.cellEls[this.tabStop].tabIndex = -1;
+        this.tabStop = i;
+        if (this.cellEls[i]) this.cellEls[i].tabIndex = 0;
+    }
+
+    focusCell(i) {
+        this.setTabStop(i);
+        this.cellEls[i]?.focus();
+    }
+
     /* ── 渲染单个格子 ── */
 
     renderCell(i) {
+        this.paintCell(i);
+        this.labelCell(i);
+    }
+
+    /** 读屏名称只含已公开的信息：未翻开的格子绝不透露有没有雷 */
+    labelCell(i) {
+        const t = this.TEXT;
+        const shown = this.stateGrid[i];
+        let state = t.cellHidden;
+        if (shown === REVEALED) state = this.countGrid[i] ? String(this.countGrid[i]) : t.cellEmpty;
+        else if (shown === FLAGGED) state = t.cellFlagged;
+        else if (this.state === 'lost' && this.mineGrid[i]) state = t.cellMine;
+        this.cellEls[i]?.setAttribute('aria-label', t.cellLabel
+            .replace('{r}', Math.floor(i / this.cols) + 1).replace('{c}', i % this.cols + 1).replace('{state}', state));
+    }
+
+    paintCell(i) {
         const el = this.cellEls[i];
         if (!el) return;
         const st = this.stateGrid[i];
@@ -772,7 +822,11 @@ class MinesweeperGame {
         const requestId = this.invalidateCopyFeedback();
         const t = this.TEXT;
         const best = loadMinesweeperBestTime(this.diff);
-        const text = `💣 ${t.title} · ${t[this.diff]}\n${t.shareLine}: ${this.elapsed}${t.timeSec}\n${t.personalBest}: ${best}${t.timeSec}\nhttps://games.orangely.xyz/minesweeper.html`;
+        const outcome = this.state === 'lost'
+            ? `💥 ${t.shareLost} ${this.elapsed}${t.timeSec} · ${t.shareProgress} ${this.revealedCount}/${this.total - this.mines}`
+            : `${t.shareLine}: ${this.elapsed}${t.timeSec}`;
+        const bestLine = best ? `\n${t.personalBest}: ${best}${t.timeSec}` : '';
+        const text = `💣 ${t.title} · ${t[this.diff]}\n${outcome}${bestLine}\nhttps://games.orangely.xyz/minesweeper.html`;
         let ok = false;
         try {
             await navigator.clipboard.writeText(text);
@@ -810,6 +864,7 @@ class MinesweeperGame {
     bindUI() {
         let pressTimer = null;
         let pressFired = false;
+        let touchPress = false; // 最近一次按下是否来自触屏
 
         const clearPress = () => {
             if (pressTimer) {
@@ -818,35 +873,34 @@ class MinesweeperGame {
             }
         };
 
+        const longPressFlag = (i) => {
+            clearPress();
+            pressFired = true;
+            this.toggleFlag(i);
+            if (navigator.vibrate) {
+                try { navigator.vibrate(30); } catch (err) { /* ignore */ }
+            }
+        };
+
         // 指针按下：经典“惊讶脸” + 长按计时
         this.boardEl.addEventListener('pointerdown', (e) => {
             const cell = e.target.closest('.ms-cell');
             if (!cell) return;
             pressFired = false;
-            if (e.pointerType === 'touch') {
+            touchPress = e.pointerType === 'touch';
+            clearPress();
+            if (touchPress) {
                 const i = Number(cell.dataset.i);
-                pressTimer = setTimeout(() => {
-                    pressFired = true;
-                    this.toggleFlag(i);
-                    if (navigator.vibrate) {
-                        try { navigator.vibrate(30); } catch (err) { /* ignore */ }
-                    }
-                }, LONG_PRESS_MS);
+                pressTimer = setTimeout(() => longPressFlag(i), LONG_PRESS_MS);
             }
-            this.setFace('😮');
+            if (this.isLive()) this.setFace('😮');
         });
-        this.boardEl.addEventListener('pointerup', () => {
-            clearPress();
-            if (this.state !== 'lost' && this.state !== 'won') this.setFace('🙂');
-        });
-        this.boardEl.addEventListener('pointerleave', () => {
-            clearPress();
-            if (this.state !== 'lost' && this.state !== 'won') this.setFace('🙂');
-        });
-        this.boardEl.addEventListener('pointercancel', () => {
-            clearPress();
-            if (this.state !== 'lost' && this.state !== 'won') this.setFace('🙂');
-        });
+        for (const type of ['pointerup', 'pointerleave', 'pointercancel']) {
+            this.boardEl.addEventListener(type, () => {
+                clearPress();
+                if (this.isLive()) this.setFace('🙂');
+            });
+        }
 
         // 主点击：翻格 / 和弦 / 插旗模式
         this.boardEl.addEventListener('click', (e) => {
@@ -870,7 +924,33 @@ class MinesweeperGame {
             const cell = e.target.closest('.ms-cell');
             if (!cell) return;
             e.preventDefault();
-            this.toggleFlag(Number(cell.dataset.i));
+            const i = Number(cell.dataset.i);
+            if (!touchPress) this.toggleFlag(i);
+            // 触屏长按时部分浏览器也会派发 contextmenu：同一次长按只切换一次旗
+            else if (!pressFired) longPressFlag(i);
+        });
+
+        // 键盘：方向键在格子间移动焦点，F 插旗；回车 / 空格走按钮原生 click
+        this.boardEl.addEventListener('keydown', (e) => {
+            const cell = e.target.closest('.ms-cell');
+            if (!cell || e.altKey || e.ctrlKey || e.metaKey) return;
+            const i = Number(cell.dataset.i);
+            touchPress = false;
+            pressFired = false;
+            if (e.key === 'f' || e.key === 'F') {
+                if (!e.repeat) this.toggleFlag(i);
+            } else {
+                const [dx, dy] = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key] || [0, 0];
+                if (!dx && !dy) return;
+                const x = clamp(i % this.cols + dx, 0, this.cols - 1);
+                const y = clamp(Math.floor(i / this.cols) + dy, 0, this.rows - 1);
+                this.focusCell(y * this.cols + x);
+            }
+            e.preventDefault();
+        });
+        this.boardEl.addEventListener('focusin', (e) => {
+            const cell = e.target.closest('.ms-cell');
+            if (cell) this.setTabStop(Number(cell.dataset.i));
         });
 
         // 难度切换
@@ -909,6 +989,13 @@ class MinesweeperGame {
             if (e.target === this.el.result) this.hideResult();
         });
         if (this.el['btn-copy']) this.el['btn-copy'].addEventListener('click', () => this.copyResult());
+
+        this.el['btn-pause']?.addEventListener('click', () => this.togglePause());
+        // 遮罩写着「点击任意处继续」；切后台自动暂停后，这也是最顺手的恢复入口
+        this.el['pause-overlay']?.addEventListener('click', () => { if (this.paused) this.togglePause(); });
+        document.addEventListener('keydown', (e) => {
+            if ((e.key === 'p' || e.key === 'P') && !e.repeat && shouldHandleGameShortcut(e, document.body)) this.togglePause();
+        });
 
         // ⚠️ 键是 'mute-btn'（id 去掉 ms- 前缀），写成 this.el.mute 会永远是 undefined，
         //    顶栏静音钮因此从未绑上过 —— tests/verify-chrome.mjs 的"点一次必须翻转"断言抓到的。
