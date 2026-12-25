@@ -3,21 +3,14 @@
    Cyber-Ink Martial Precision Action Game
    ───────────────────────────────────────────── */
 
-
 :root {
-    --color-bg: #07131b;
-    --color-surface: rgb(10, 26, 34, 0.88);
     --color-border: rgb(135, 190, 199, 0.26);
-    --color-border-glow: rgb(135, 190, 199, 0.42);
     --color-needle: #9bdce6;
-    --color-needle-glow: rgb(128, 201, 213, 0.28);
     --color-needle-light: #e4fbff;
     --color-awn: #e2b35c;
-    --color-awn-glow: rgb(226, 179, 92, 0.26);
     --color-awn-light: #ffedb1;
     --color-text: #edf5f3;
     --color-text-muted: #9eb3b5;
-    --color-danger: #e98179;
     --color-gold: #e6bd70;
 }
 
@@ -26,7 +19,6 @@ body {
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     color: var(--color-text);
 }
-
 
 /* ── 顶栏 HUD ── */
 
@@ -643,7 +635,6 @@ body {
     width: 100%;
 }
 
-
 .na-btn {
     flex: 1;
     padding: 10px 14px;
@@ -703,10 +694,6 @@ body {
 
 .na-name-input:focus {
     border-color: var(--color-needle);
-}
-
-.na-lang-btn {
-    font-size: 12px;
 }
 
 /* Toast 浮动提示 */

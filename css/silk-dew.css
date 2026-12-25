@@ -31,9 +31,6 @@
     --game-over-glow-hue: rgb(159, 232, 255);
     --sd-lb-bg: rgb(255, 255, 255, 0.045);
     --sd-lb-border: 1px solid rgb(255, 255, 255, 0.1);
-    --sd-lb-row-lb-top1-bg: rgb(252, 211, 77, 0.14);
-    --sd-lb-row-lb-top2-bg: rgb(203, 213, 225, 0.10);
-    --sd-lb-row-lb-top3-bg: rgb(88, 201, 160, 0.12);
     --sd-username-bg: rgb(255, 255, 255, 0.07);
     --sd-username-border: 1px solid rgb(255, 255, 255, 0.14);
     --sd-username-focus-border: rgb(88, 201, 160, 0.5);
@@ -50,16 +47,12 @@
     --game-cut-stroke-color: rgb(15, 23, 42, 0.099);
     --sd-canvas-border: 1px solid rgb(88, 201, 160, 0.18);
     --sd-canvas-shadow: 0 18px 50px rgb(15, 23, 42, 0.175), 0 0 46px rgb(15, 23, 42, 0.042);
-    --sd-toast-bg: linear-gradient(120deg, #9fe8c8, var(--tok-cyan));
     --sd-toast-shadow: 0 8px 24px rgb(15, 23, 42, 0.122);
-    --sd-toast-warn-bg: linear-gradient(120deg, var(--tok-gold), #ff8a5c);
     --sd-toast-warn-shadow: 0 8px 24px rgb(15, 23, 42, 0.122);
     --sd-overlay-bg: rgb(247, 250, 247, 0.90);
     --sd-overlay-dim-bg: rgb(15, 31, 30, 0.30);
     --sd-title-bg: linear-gradient(120deg, #0b84ad, #1f8f6a 55%, #6d4fd6);
     --sd-mode-daily-shadow: 0 8px 24px rgb(15, 23, 42, 0.122);
-    --sd-chip-is-done-bg: rgb(88, 201, 160, 0.14);
-    --sd-chip-is-done-border: rgb(88, 201, 160, 0.38);
     --sd-daily-best-text: #047857;
     --sd-card-bg: rgb(250, 252, 249, 0.94);
     --sd-card-border: 1px solid rgb(15, 23, 42, 0.132);
@@ -67,15 +60,10 @@
     --game-over-glow-hue: transparent;
     --sd-lb-bg: rgb(255, 255, 255, 0.685);
     --sd-lb-border: 1px solid rgb(15, 23, 42, 0.11);
-    --sd-lb-row-lb-top1-bg: rgb(252, 211, 77, 0.14);
-    --sd-lb-row-lb-top2-bg: rgb(203, 213, 225, 0.1);
-    --sd-lb-row-lb-top3-bg: rgb(88, 201, 160, 0.12);
     --sd-username-bg: rgb(255, 255, 255, 0.76);
     --sd-username-border: 1px solid rgb(15, 23, 42, 0.154);
-    --sd-username-focus-border: rgb(88, 201, 160, 0.5);
 }
 /* theme:end light */
-
 
 body {
     background:
@@ -87,7 +75,6 @@ body {
     --tok-accent-2: #9fe8ff;
 }
 
-
 /* ── 顶栏 HUD ── */
 
 .sd-hud-level {
@@ -98,9 +85,6 @@ body {
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
 }
-
-
-
 
 /* ── 舞台 ── */
 
@@ -186,7 +170,6 @@ body {
 
 .sd-title { background-image: var(--sd-title-bg); }
 
-
 .sd-hero {
     width: 46px;
     height: 56px;
@@ -207,13 +190,6 @@ body {
     50% { transform: translateY(-8px) rotate(5deg); }
 }
 
-
-
- 
-
- 
- 
-
 .sd-mode-daily {
     background: linear-gradient(120deg, var(--tok-success), var(--tok-cyan));
     color: var(--tok-on-accent);
@@ -224,15 +200,9 @@ body {
    标准 action primary 已由 game-action-btn--primary 独立拥有 surface/foreground。 */
 :root[data-theme="light"] .sd-mode-daily { color: #fff; }
 
-
-
 /* ⚠️ 类名必须与 src/games/silk-dew/runtime.js 的 renderLevelGrid() 一致：那里写的是
    `'sd-chip' + (is-done)`，不是 `sd-level-chip`。类名错位会让整块容器规则静默失效，
    芯片失去颜色来源 → 继承到开始覆盖层的黑色文字 → fg-audit「纯黑 20 处」。 */
- 
-
- 
- 
 
 .sd-chip.is-done {
     background: var(--sd-chip-is-done-bg);
@@ -244,13 +214,6 @@ body {
 .sd-chip-stars { color: var(--tok-gold); }
 
 .sd-daily-best { color: var(--sd-daily-best-text); }
-
-
-.sd-lang-btn {
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
-}
 
 /* ── 过关卡片 ── */
 
@@ -278,14 +241,7 @@ body {
     text-shadow: 0 2px 12px rgb(0, 0, 0, 0.18);
 }
 
-
 .sd-overlay-title { font-size: 26px; font-weight: 800; }
-
-
-
-
-
-
 
 /* Mode hover 仍需保护自己的 semantic gradient；标准 action primary 使用 shared state contract。 */
 .sd-mode-daily:hover {
@@ -296,36 +252,12 @@ body {
 /* 浅色是白字压深底：提亮会降低对比度，悬停改为压暗。 */
 :root[data-theme="light"] .sd-mode-daily:hover { filter: brightness(0.92); }
 
-
 /* ── 排行榜 ── */
 
 .sd-lb {
     background: var(--sd-lb-bg);
     border: var(--sd-lb-border);
 }
-
-
-
-
-
-
-
-.sd-lb-row.sd-lb-top1 { background: var(--sd-lb-row-lb-top1-bg); }
-.sd-lb-row.sd-lb-top2 { background: var(--sd-lb-row-lb-top2-bg); }
-.sd-lb-row.sd-lb-top3 { background: var(--sd-lb-row-lb-top3-bg); }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .sd-username {
     background: var(--sd-username-bg);
@@ -336,15 +268,11 @@ body {
 
 /* ── 侧栏：每日记录行 ── */
 
-
-
-
 /* ── 响应式 ── */
 
 @media (width <= 480px) {
     .sd-hud-level { font-size: 12px; }
- 
- 
+
 }
 
 @media (prefers-reduced-motion: reduce) {

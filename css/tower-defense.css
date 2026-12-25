@@ -3,7 +3,6 @@
    Cyberpunk Neon Aesthetic & Glassmorphism UI
    ───────────────────────────────────────────── */
 
-
 body {
     background:
         radial-gradient(ellipse 80% 50% at 50% -15%, rgb(64, 216, 255, 0.14), transparent),
@@ -12,7 +11,6 @@ body {
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     color: var(--tok-text);
 }
-
 
 /* ── 顶栏 HUD ── */
 
@@ -981,7 +979,6 @@ body {
     100% { transform: translateY(560px) rotate(720deg) scale(0.6); opacity: 0; }
 }
 
-
 /* ── 排行榜 ── */
 
 .td-lb {
@@ -1012,7 +1009,6 @@ body {
 .td-lb-score {
     color: var(--tok-gold);
 }
-
 
 .td-lb-status {
     color: #6271a8;
@@ -1136,8 +1132,6 @@ body {
 @layer pages {
     .td-shell.game-shell--immersive {
         --frame-immersive-max: 800px;
-        --td-matte: #111d2d;
-        --td-matte-strong: #17283a;
         --td-line: rgb(139, 196, 193, 0.24);
         --td-energy: #75e1d2;
 
@@ -1239,7 +1233,6 @@ body {
 }
 
 @layer contracts {
-    .td-shell.game-shell--immersive .td-sidebar { display: none; }
     .td-shell.game-shell--immersive .game-stats-btn { display: inline-flex; }
 }
 

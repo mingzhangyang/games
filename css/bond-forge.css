@@ -34,10 +34,6 @@
     --bf-mode-bg: rgb(255, 255, 255, 0.06);
     --bf-mode-border: 1px solid rgb(255, 255, 255, 0.14);
     --bf-mode-hover-bg: rgb(255, 255, 255, 0.11);
-    --bf-mode-is-active-bg: rgb(91, 141, 238, 0.22);
-    --bf-mode-is-active-border: rgb(91, 141, 238, 0.55);
-    --bf-mode-daily-is-active-bg: rgb(255, 159, 67, 0.2);
-    --bf-mode-daily-is-active-border: rgb(255, 159, 67, 0.5);
     --bf-chip-bg: rgb(255, 255, 255, 0.05);
     --bf-chip-border: 1px solid rgb(255, 255, 255, 0.11);
     --bf-chip-hover-bg: rgb(255, 255, 255, 0.1);
@@ -68,14 +64,10 @@
         radial-gradient(760px 520px at 12% 104%, rgb(192, 38, 211, 0.12), transparent 60%),
         radial-gradient(680px 460px at 92% 88%, rgb(255, 159, 67, 0.09), transparent 60%),
         linear-gradient(178deg, #eff0f6 0%, #eeeff5 46%, #f4f5f9 100%);
-    --bf-drag-box-bg: rgb(91, 141, 238, 0.13);
-    --bf-drag-box-border: 1px solid rgb(91, 141, 238, 0.3);
-    --bf-canvas-border: 1px solid rgb(120, 150, 240, 0.2);
     --bf-canvas-bg: #eeeff5;
     --bf-canvas-shadow: 0 22px 60px rgb(15, 23, 42, 0.193),
         inset 0 0 90px rgb(15, 23, 42, 0.04);
     --bf-toast-bg: rgb(255, 255, 255, 0.98);
-    --bf-toast-border: 1px solid rgb(120, 150, 240, 0.26);
     --bf-toast-shadow: 0 10px 30px rgb(15, 23, 42, 0.158);
     --bf-overlay-bg: rgb(255, 255, 255, 0.98);
     --bf-overlay-dim-bg: rgb(15, 23, 42, 0.32);
@@ -83,34 +75,23 @@
     --bf-mode-bg: rgb(255, 255, 255, 0.73);
     --bf-mode-border: 1px solid rgb(15, 23, 42, 0.154);
     --bf-mode-hover-bg: rgb(255, 255, 255, 0.88);
-    --bf-mode-is-active-bg: rgb(91, 141, 238, 0.22);
-    --bf-mode-is-active-border: rgb(91, 141, 238, 0.55);
-    --bf-mode-daily-is-active-bg: rgb(255, 159, 67, 0.2);
-    --bf-mode-daily-is-active-border: rgb(255, 159, 67, 0.5);
     --bf-chip-bg: rgb(255, 255, 255, 0.7);
     --bf-chip-border: 1px solid rgb(15, 23, 42, 0.121);
     --bf-chip-hover-bg: rgb(255, 255, 255, 0.85);
-    --bf-chip-is-done-bg: rgb(52, 211, 153, 0.16);
-    --bf-chip-is-done-border: rgb(52, 211, 153, 0.42);
     --bf-card-bg: rgb(255, 255, 255, 0.98);
-    --bf-card-border: 1px solid rgb(120, 150, 240, 0.24);
     --bf-card-shadow: 0 22px 60px rgb(15, 23, 42, 0.193);
     --bf-btn-bg: rgb(255, 255, 255, 0.76);
     --bf-btn-border: 1px solid rgb(15, 23, 42, 0.165);
     --bf-btn-hover-bg: rgb(255, 255, 255, 0.91);
-    --bf-btn-primary-bg: linear-gradient(135deg, #405ecb, #66368e);
-    --bf-btn-primary-text: #fff;
     --bf-btn-primary-border: rgb(15, 23, 42, 0.2);
     --bf-btn-ghost-border: rgb(15, 23, 42, 0.198);
     --bf-lb-bg: rgb(255, 255, 255, 0.685);
     --bf-lb-border: 1px solid rgb(15, 23, 42, 0.11);
     --bf-username-bg: rgb(255, 255, 255, 0.76);
     --bf-username-border: 1px solid rgb(15, 23, 42, 0.176);
-    --bf-username-focus-border: rgb(91, 141, 238, 0.65);
     --bf-username-focus-bg: rgb(255, 255, 255, 0.85);
 }
 /* theme:end light */
-
 
 body {
     min-height: 100vh;
@@ -124,11 +105,7 @@ body {
     -webkit-tap-highlight-color: transparent;
 }
 
-
 /* ── 顶栏 ── */
-.bf-topbar {
-    /* 顶栏本身由 layout.css 定几何，这里只上色 */
-}
 
 .bf-hud-level {
     font-size: 12.5px;
@@ -163,16 +140,7 @@ body {
     color: var(--tok-text-dim);
 }
 
-.bf-lang-btn {
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-}
-
 /* ── 舞台 / 画布 ── */
-.bf-stage {
-    /* 几何由 layout.css 的 .game-stage 决定 */
-}
 
 #bf-canvas {
     border: var(--bf-canvas-border);
@@ -303,16 +271,6 @@ body {
 .bf-mode:hover { background: var(--bf-mode-hover-bg); }
 .bf-mode:active { transform: scale(0.97); }
 
-.bf-mode.is-active {
-    background: var(--bf-mode-is-active-bg);
-    border-color: var(--bf-mode-is-active-border);
-}
-
-.bf-mode-daily.is-active {
-    background: var(--bf-mode-daily-is-active-bg);
-    border-color: var(--bf-mode-daily-is-active-border);
-}
-
 .bf-level-label {
     font-size: 11.5px;
     font-weight: 800;
@@ -368,11 +326,6 @@ body {
     color: var(--tok-text);
     background: var(--bf-chip-is-done-bg);
     border-color: var(--bf-chip-is-done-border);
-}
-
-.bf-chip.is-locked {
-    color: var(--tok-text-mute);
-    cursor: not-allowed;
 }
 
 .bf-chip-stars {
@@ -509,8 +462,6 @@ body {
     color: var(--tok-text);
 }
 
-.bf-lb-row.is-me .bf-lb-name { color: var(--tok-gold); }
-
 .bf-username {
     background: var(--bf-username-bg);
     border: var(--bf-username-border);
@@ -528,9 +479,6 @@ body {
 
 .bf-side-text { color: var(--tok-text-dim); }
 .bf-side-text b { color: var(--tok-text); }
-
-
-
 
 /* 元素小抄卡：默认展开、可折叠。整卡是个按钮头部 + 内容区。
    ⚠️ 头部用 <button> 而非 <div>：折叠是状态开关，必须有 aria-expanded。 */
@@ -691,7 +639,6 @@ body {
     --bf-cv-charge-pos: rgb(245,140,40,0.95);
     --bf-cv-charge-neg: rgb(70,140,240,0.95);
     --bf-cv-charge-ring: rgb(15,23,42,0.55);
-    --bf-cv-charge-text: #10142a;
     --bf-cv-preview-bg: #f4f7fb;
     --bf-cv-preview-text: #17213a;
     --bf-cv-reject: #b4233f;

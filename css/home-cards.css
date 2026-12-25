@@ -428,7 +428,7 @@
 
     /* 宽桌面四列：1000px 上限在 1440 屏只排得下三列，两侧大片留白 */
     @media (width >= 1280px) {
-        .games-section, .perks {
+        .games-section {
             max-width: 1200px !important;
         }
     }

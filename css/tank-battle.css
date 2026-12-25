@@ -10,7 +10,6 @@
     --tb-hud-value: #eafff5;
 }
 
-
 body {
     background: #101a16;
     display: flex;
@@ -26,7 +25,6 @@ body {
 .tb-main {
     display: contents;
 }
-
 
 #gameContainer {
     position: relative;
@@ -144,58 +142,9 @@ body {
     text-align: center;
 }
 
-.overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgb(0,0,0,0.9);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    z-index: 20;
-}
-
-.overlay h2 {
-    font-size: 48px;
-    margin-bottom: 20px;
-    text-shadow: 0 0 20px rgb(16, 185, 129, 0.55);
-}
-
-.overlay p {
-    font-size: 18px;
-    margin: 5px 0;
-}
-
-.game-over h2 { color: #6ee7b7; }
 .victory h2 { color: var(--tok-success); }
 .paused h2 { color: #9fe8c6; }
 
-.health-bar {
-    position: absolute;
-    width: 30px;
-    height: 4px;
-    background: #333;
-    border: 1px solid #666;
-}
-
-.health-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #f00, #ff0, #0f0);
-    transition: width 0.3s;
-}
-
-@keyframes shake {
-    0%, 100% { transform: translate(0); }
-    25% { transform: translate(-2px, 2px); }
-    75% { transform: translate(2px, -2px); }
-}
-
-.shake {
-    animation: shake 0.3s ease-in-out;
-}
 /* 回首页按钮（小地图左侧，相对小地图容器定位） */
 .tb-home-btn {
     position: absolute;
@@ -667,7 +616,6 @@ html, body {
     border-color: #64748b;
 }
 
-
 /* 窄横屏（小屏手机横握）：压缩虚拟控件尺寸，减少对棋盘的遮挡 */
 @media (width <= 740px) and (orientation: landscape) {
     .v-dpad {
@@ -742,8 +690,6 @@ html, body {
 /* Touch hit-area expansion: keep visual size, guarantee >=44px tap target */
 .v-aux-btn, .v-weapon-btn { position: relative; }
 .v-aux-btn::after, .v-weapon-btn::after, .tb-home-btn::after { content: ''; position: absolute; inset: -6px; border-radius: inherit; }
-
-
 
 /* ── Accessibility baseline: keyboard focus + reduced motion ── */
 :focus-visible {

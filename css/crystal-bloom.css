@@ -14,15 +14,6 @@
     --game-cut-stroke-color: rgb(168, 184, 255, 0.18);
     --cb-canvas-border: 1px solid rgb(168, 184, 255, 0.18);
     --cb-canvas-shadow: 0 18px 50px rgb(0, 0, 0, 0.6), 0 0 46px rgb(127, 168, 255, 0.1);
-    --cb-action-btn-border: 1px solid rgb(255, 255, 255, 0.35);
-    --cb-stir-btn-text: #050810;
-    --cb-stir-btn-bg: radial-gradient(circle at 32% 30%, #b9e7ff, #6fd8ff 62%);
-    --cb-stir-btn-shadow: 0 10px 26px rgb(0, 0, 0, 0.5), 0 0 24px rgb(111, 216, 255, 0.45);
-    --cb-run-btn-text: #2a1a05;
-    --cb-run-btn-bg: radial-gradient(circle at 32% 30%, #ffe6a8, var(--tok-gold) 62%);
-    --cb-run-btn-shadow: 0 10px 26px rgb(0, 0, 0, 0.5), 0 0 24px rgb(255, 211, 77, 0.45);
-    --cb-stir-btn-active-shadow: 0 6px 18px rgb(0, 0, 0, 0.5), 0 0 34px rgb(111, 216, 255, 0.7);
-    --cb-run-btn-active-shadow: 0 6px 18px rgb(0, 0, 0, 0.5), 0 0 34px rgb(255, 211, 77, 0.7);
     --cb-toast-bg: linear-gradient(120deg, #ffe6a8, var(--tok-gold));
     --cb-toast-shadow: 0 8px 24px rgb(255, 211, 77, 0.35);
     --cb-overlay-bg: rgb(5, 7, 15, 0.92);
@@ -62,27 +53,11 @@
         linear-gradient(165deg, #f8f9fb 0%, var(--tok-bg-2) 55%, #e9ebf3 100%);
     --cb-hud-level-text: #0f172a;
     --game-cut-surface: rgb(15, 23, 42, 0.1);
-    --game-cut-stroke-color: rgb(168, 184, 255, 0.18);
-    --cb-canvas-border: 1px solid rgb(168, 184, 255, 0.18);
     --cb-canvas-shadow: 0 18px 50px rgb(15, 23, 42, 0.2), 0 0 46px rgb(15, 23, 42, 0.04);
-    --cb-action-btn-border: 1px solid rgb(15, 23, 42, 0.2);
-    --cb-stir-btn-text: #050810;
-    --cb-stir-btn-bg: radial-gradient(circle at 32% 30%, #b9e7ff, #6fd8ff 62%);
-    --cb-stir-btn-shadow: 0 10px 26px rgb(15, 23, 42, 0.175), 0 0 24px rgb(15, 23, 42, 0.158);
-    --cb-run-btn-text: #2a1a05;
-    --cb-run-btn-bg: radial-gradient(circle at 32% 30%, #ffe6a8, var(--tok-gold) 62%);
-    --cb-run-btn-shadow: 0 10px 26px rgb(15, 23, 42, 0.175), 0 0 24px rgb(15, 23, 42, 0.158);
-    --cb-stir-btn-active-shadow: 0 6px 18px rgb(15, 23, 42, 0.175), 0 0 34px rgb(15, 23, 42, 0.2);
-    --cb-run-btn-active-shadow: 0 6px 18px rgb(15, 23, 42, 0.175), 0 0 34px rgb(15, 23, 42, 0.2);
-    --cb-toast-bg: linear-gradient(120deg, #ffe6a8, var(--tok-gold));
     --cb-toast-shadow: 0 8px 24px rgb(15, 23, 42, 0.122);
     --cb-overlay-bg: rgb(255, 255, 255, 0.98);
     --cb-overlay-dim-bg: rgb(15, 23, 42, 0.32);
-    --cb-title-bg: linear-gradient(120deg, #7fa8ff, var(--tok-gold) 55%, #ff8a5c);
-    --cb-mode-daily-bg: linear-gradient(120deg, #7fa8ff, #ff8a5c);
     --cb-mode-daily-shadow: 0 8px 24px rgb(15, 23, 42, 0.122);
-    --cb-chip-is-done-bg: rgb(127, 168, 255, 0.12);
-    --cb-chip-is-done-border: rgb(127, 168, 255, 0.38);
     --cb-daily-best-text: #0f172a;
     --cb-card-bg: rgb(255, 255, 255, 0.98);
     --cb-card-border: 1px solid rgb(15, 23, 42, 0.132);
@@ -90,22 +65,14 @@
     --game-over-glow-hue: transparent;
     --cb-lb-bg: rgb(255, 255, 255, 0.685);
     --cb-lb-border: 1px solid rgb(15, 23, 42, 0.11);
-    --cb-lb-row-lb-top1-bg: rgb(252, 211, 77, 0.14);
     --cb-lb-row-lb-top2-bg: rgb(203, 213, 225, 0.1);
-    --cb-lb-row-lb-top3-bg: rgb(111, 216, 255, 0.12);
     --cb-username-bg: rgb(255, 255, 255, 0.76);
     --cb-username-border: 1px solid rgb(15, 23, 42, 0.154);
-    --cb-username-focus-border: rgb(127, 168, 255, 0.5);
-    --cb-legend-fast-bg: #ff8a5c;
     --cb-legend-fast-shadow: 0 0 8px rgb(15, 23, 42, 0.193);
-    --cb-legend-slow-bg: #6fd8ff;
     --cb-legend-slow-shadow: 0 0 8px rgb(15, 23, 42, 0.193);
-    --cb-legend-blind-bg: #7d86ad;
     --cb-legend-gate-shadow: 0 0 8px rgb(15, 23, 42, 0.193);
-    --cb-legend-band-bg: linear-gradient(90deg, #ff8a5c, var(--tok-gold) 50%, #6fd8ff);
 }
 /* theme:end light */
-
 
 body {
     background:
@@ -115,10 +82,7 @@ body {
 
     --tok-accent: #7fa8ff;
     --tok-accent-2: #ff8a5c;
-    --tok-hot: #ff8a5c;
-    --tok-cold: #6fd8ff;
 }
-
 
 /* ── 顶栏 HUD ── */
 
@@ -130,9 +94,6 @@ body {
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
 }
-
-
-
 
 /* ── 舞台 ── */
 
@@ -187,7 +148,6 @@ body {
 
 .cb-title { background-image: var(--cb-title-bg); }
 
-
 .cb-hero {
     line-height: 1;
     animation: cb-bob 2.4s ease-in-out infinite;
@@ -199,27 +159,14 @@ body {
     50% { transform: translateY(-8px); }
 }
 
-
-
- 
-
- 
- 
-
 .cb-mode-daily {
     background: var(--cb-mode-daily-bg);
     box-shadow: var(--cb-mode-daily-shadow);
 }
 
-
-
 /* ⚠️ 类名必须与 src/games/crystal-bloom/runtime.js 的 renderLevelGrid() 一致：那里写的是
    `'cb-chip' + (is-done)`。类名错位会让整块容器规则静默失效，
    芯片失去颜色来源 → 继承到开始覆盖层的黑色文字 → fg-audit「纯黑」。 */
- 
-
- 
- 
 
 .cb-chip.is-done {
     background: var(--cb-chip-is-done-bg);
@@ -231,7 +178,6 @@ body {
 .cb-chip-stars { color: var(--tok-gold); }
 
 .cb-daily-best { color: var(--cb-daily-best-text); }
-
 
 /* ── 过关卡片 ── */
 
@@ -257,15 +203,7 @@ body {
     color: var(--tok-gold);
 }
 
-
 .cb-overlay-title { font-size: 26px; font-weight: 800; }
-
-
-
-
-
-
-
 
 /* ── 排行榜 ── */
 
@@ -274,28 +212,9 @@ body {
     border: var(--cb-lb-border);
 }
 
-
-
-
-
-
-
 .cb-lb-row.cb-lb-top1 { background: var(--cb-lb-row-lb-top1-bg); }
 .cb-lb-row.cb-lb-top2 { background: var(--cb-lb-row-lb-top2-bg); }
 .cb-lb-row.cb-lb-top3 { background: var(--cb-lb-row-lb-top3-bg); }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .cb-username {
     background: var(--cb-username-bg);
@@ -306,16 +225,9 @@ body {
 
 /* ── 侧栏：记录行 ── */
 
-
-
-
 /* ── 侧栏：热力学图例 ──
    颜色必须与 src/games/crystal-bloom/runtime.js 渲染层的语义色一一对应：
    快分子 --tok-hot / 慢分子 --tok-cold / 未观测灰 / 门 --tok-gold / 温差 = 光谱带 */
-
-
-
-
 
 .cb-legend-fast { background: var(--cb-legend-fast-bg); box-shadow: var(--cb-legend-fast-shadow); }
 .cb-legend-slow { background: var(--cb-legend-slow-bg); box-shadow: var(--cb-legend-slow-shadow); }
@@ -334,13 +246,10 @@ body {
 
 @media (width <= 480px) {
     .cb-hud-level { font-size: 12px; }
- 
- 
 
     @layer pages {
         .cb-stage { flex-direction: column; align-items: stretch; }
     }
-
 
 }
 
@@ -349,7 +258,7 @@ body {
         .cb-hero, .cb-card { animation: none !important; }
     }
     .cb-toast { transition: none; }
-    .cb-btn, .cb-icon-btn, .cb-mode, .cb-chip, .cb-action-btn { transition: none; }
+    .cb-btn, .cb-icon-btn, .cb-mode, .cb-chip { transition: none; }
 }
 
 /* ── 统一骨架参数（默认值与公共骨架见 css/layout.css） ──

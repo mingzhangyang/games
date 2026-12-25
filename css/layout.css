@@ -23,15 +23,15 @@
        <div class="xx-toast game-toast">        舞台内提示条
        <button class="xx-icon-btn game-icon-btn">  顶栏图标钮
 
-       顶栏三槽位（右簇顺序为契约，见 docs/header-footer-contract-2026-09-19.md）：
+       顶栏三槽位（右簇顺序为契约，见 docs/contracts/chrome.md）：
        <header class="xx-topbar game-topbar">
          <div class="game-topbar-group">         左簇：Home 永远第一个
-         <div class="game-topbar-center">        中槽：标题 / HUD，各页自由
+         <div class="game-topbar-center">        中槽：只放当前语言的游戏名；局内状态归舞台
          <div class="game-topbar-actions game-topbar-group">  右簇：固定顺序
              ① 页面专属（Retry / Range / Speed / Theme …）
              ② data-chrome="stats"   ③ data-chrome="pause"
-             ④ data-chrome="sound"   ⑤ data-chrome="lang"
-           —— Sound 与 Lang 永远是最右两颗，故全站开关位置一致。
+             ④ data-chrome="sound"
+           —— Sound 永远在最右；游戏页没有语言按钮（语言只在首页切换）。
 
        持久页脚（随流在底部，不用 sticky/fixed）：
        <footer class="xx-footer game-footer">
@@ -732,8 +732,6 @@ html.game-reset * {
     }
 }
 
-
-
 /* W5b: sidebar record, legend and clear-result title geometry have one owner.
    Scientific swatch materials and colors continue to represent the actual game. */
 @layer components {
@@ -817,21 +815,6 @@ html.game-reset * {
         font-variant-numeric: tabular-nums;
     }
     
-    .game-side-panel {
-        display: flex;
-        align-items: baseline;
-        gap: 8px;
-        font-size: 12.5px;
-        line-height: 1.6;
-        padding: 3px 0;
-        color: var(--tok-text-dim);
-    }
-    
-    .game-side-panel b {
-        color: var(--tok-text);
-        white-space: nowrap;
-    }
-    
     .game-side-kbd-row {
         display: flex;
         justify-content: space-between;
@@ -853,7 +836,6 @@ html.game-reset * {
         color: var(--tok-text);
     }
 }
-
 
 /* ── 排行榜组件族 ──
    共享层只拥有跨游戏稳定的几何与排版；背景、边框、前三名配色、特殊高度/动效仍由页面主题负责。

@@ -3,7 +3,6 @@
    深空底 + 光束青（#7dfad0）+ 靛蓝（#5a7bff）双主色
    ───────────────────────────────────────────── */
 
-
 body {
     background:
         radial-gradient(ellipse 70% 42% at 50% -8%, rgb(90, 123, 255, 0.14), transparent),
@@ -16,7 +15,6 @@ body {
     --tok-accent: #5a7bff;
     --tok-accent-2: #7dfad0;
 }
-
 
 /* ── 顶栏 HUD ── */
 
@@ -47,7 +45,6 @@ body {
     min-width: 1.4ch;
     text-align: center;
 }
-
 
 /* ── 舞台 ── */
 
@@ -101,7 +98,6 @@ body {
 
 .lm-title { background-image: linear-gradient(120deg, #7dfad0, #5a7bff 55%, #a78bfa); }
 
-
 .lm-hero {
     font-size: 46px;
     line-height: 1;
@@ -114,26 +110,10 @@ body {
     50% { transform: translateY(-8px) rotate(5deg); }
 }
 
-
-
- 
-
- 
- 
-
 .lm-mode-daily {
     background: linear-gradient(120deg, var(--tok-success), var(--tok-cyan));
     box-shadow: 0 8px 24px rgb(52, 211, 153, 0.35);
 }
-
-
-
- 
-
- 
- 
-
-
 
 .lm-daily-best { color: #9fe8d0; }
 
@@ -152,13 +132,6 @@ body {
 .lm-gloss-shadow { background: rgb(16, 8, 30); border: 2px solid #a078ff; transform: rotate(45deg) scale(0.8); }
 .lm-gloss-link { border-radius: 50%; background: transparent; border: 2px solid #ffb547; }
 .lm-gloss-split { height: 5px; background: rgb(255, 210, 120, 0.45); border-top: 1px solid #ffd98a; border-bottom: 1px solid #ffd98a; transform: rotate(-45deg); }
-
-
-.lm-lang-btn {
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
-}
 
 /* ── 过关卡片 ── */
 
@@ -180,16 +153,7 @@ body {
     to { transform: scale(1) translateY(0); opacity: 1; }
 }
 
-
-
 .lm-overlay-title { font-size: 26px; font-weight: 800; }
-
-
-
-
-
-
-
 
 /* ── 排行榜 ── */
 
@@ -198,29 +162,9 @@ body {
     border: 1px solid rgb(255, 255, 255, 0.1);
 }
 
-
-
-
-
-
-
 .lm-lb-row.lm-lb-top1 { background: rgb(252, 211, 77, 0.14); }
 .lm-lb-row.lm-lb-top2 { background: rgb(203, 213, 225, 0.10); }
 .lm-lb-row.lm-lb-top3 { background: rgb(125, 250, 208, 0.12); }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .lm-username {
     background: rgb(255, 255, 255, 0.07);
@@ -231,16 +175,12 @@ body {
 
 /* ── 侧栏：每日记录行 ── */
 
-
-
-
 /* ── 响应式 ── */
 
 @media (width <= 480px) {
     .lm-hud-level { font-size: 12px; }
     .lm-flip-value { font-size: 16px; }
- 
- 
+
 }
 
 @media (prefers-reduced-motion: reduce) {

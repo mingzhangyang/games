@@ -85,10 +85,7 @@
     --ms-diff-bg: rgb(255, 255, 255, 0.7);
     --ms-diff-border: 1px solid rgb(15, 23, 42, 0.11);
     --ms-diff-hover-bg: rgb(255, 255, 255, 0.85);
-    --ms-diff-active-bg: linear-gradient(120deg, #40b8ff, #40e0ff);
     --ms-diff-active-shadow: 0 4px 16px rgb(15, 23, 42, 0.122);
-    --ms-flagmode-active-bg: rgb(255, 107, 122, 0.16);
-    --ms-flagmode-active-border: rgb(255, 107, 122, 0.45);
     --ms-board-wrap-bg: rgb(15, 23, 42, 0.07);
     --ms-board-wrap-border: 1px solid rgb(15, 23, 42, 0.11);
     --ms-board-wrap-shadow: 0 14px 40px rgb(15, 23, 42, 0.14), inset 0 0 30px rgb(15, 23, 42, 0.087);
@@ -104,37 +101,27 @@
     --ms-cell-n5-text: #bd710f;
     --ms-cell-n6-text: #23a9a9;
     --ms-cell-flagged-bg: linear-gradient(150deg, #d8d6e1, #dbd9e5);
-    --ms-cell-mine-shown-bg: rgb(255, 107, 122, 0.12);
-    --ms-cell-boom-bg: radial-gradient(circle at 50% 45%, #ff5a3c, #b91c2e);
     --ms-cell-boom-shadow: 0 0 18px rgb(15, 23, 42, 0.2);
-    --ms-cell-wrong-flag-bg: rgb(255, 107, 122, 0.28);
     --ms-hint-text: #485484;
     --ms-result-bg: rgb(15, 23, 42, 0.32);
     --ms-result-card-bg: rgb(255, 255, 255, 0.98);
     --ms-result-card-border: 1px solid rgb(15, 23, 42, 0.132);
     --ms-result-card-shadow: 0 24px 70px rgb(15, 23, 42, 0.2);
-    --ms-result-title-win-bg: linear-gradient(120deg, #3fd97c, #40e0ff);
     --ms-lb-bg: rgb(255, 255, 255, 0.685);
     --ms-lb-border: 1px solid rgb(15, 23, 42, 0.11);
-    --ms-lb-row-lb-top1-bg: rgb(252, 211, 77, 0.14);
     --ms-lb-row-lb-top2-bg: rgb(203, 213, 225, 0.1);
-    --ms-lb-row-lb-top3-bg: rgb(64, 184, 255, 0.12);
     --ms-username-bg: rgb(255, 255, 255, 0.76);
     --ms-username-border: 1px solid rgb(15, 23, 42, 0.154);
-    --ms-username-focus-border: rgb(64, 184, 255, 0.5);
     --ms-btn-bg: rgb(255, 255, 255, 0.79);
     --ms-btn-border: 1px solid rgb(15, 23, 42, 0.154);
     --ms-btn-hover-bg: rgb(255, 255, 255, 0.95);
-    --ms-btn-primary-bg: linear-gradient(120deg, #40b8ff, #2dd4d4);
     --ms-btn-primary-shadow: 0 8px 24px rgb(15, 23, 42, 0.122);
     --ms-start-bg: radial-gradient(ellipse 75% 45% at 50% -10%, rgb(64, 184, 255, 0.12), transparent),
         linear-gradient(160deg, var(--tok-bg) 0%, var(--tok-bg-2) 55%, #ebeef2 100%);
-    --ms-title-bg: linear-gradient(120deg, #40b8ff, #2dd4d4 55%, #3fd97c);
     --ms-best-chip-bg: rgb(255, 255, 255, 0.7);
     --ms-best-chip-border: 1px solid rgb(15, 23, 42, 0.11);
 }
 /* theme:end light */
-
 
 body {
     background:
@@ -142,7 +129,6 @@ body {
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     color: var(--tok-text);
 }
-
 
 /* ── 顶栏 ── */
 
@@ -448,29 +434,9 @@ body {
     border: var(--ms-lb-border);
 }
 
-
-
-
-
-
-
 .ms-lb-row.ms-lb-top1 { background: var(--ms-lb-row-lb-top1-bg); }
 .ms-lb-row.ms-lb-top2 { background: var(--ms-lb-row-lb-top2-bg); }
 .ms-lb-row.ms-lb-top3 { background: var(--ms-lb-row-lb-top3-bg); }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .ms-username {
     background: var(--ms-username-bg);
@@ -508,7 +474,6 @@ body {
 .ms-btn:active { transform: scale(0.96); }
 
 .ms-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
-.ms-btn svg .ic-fill { fill: currentcolor; stroke: none; }
 
 .ms-btn-primary {
     background: var(--ms-btn-primary-bg);
@@ -611,12 +576,6 @@ body {
 
 .ms-best-chip b { color: var(--tok-cyan); font-weight: 700; }
 
-.ms-lang-btn {
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
 /* ── 响应式 ── */
 
 @media (width <= 480px) {
@@ -660,7 +619,6 @@ body {
     --frame-max: 640px;
     --frame-max-wide: 780px;
 }
-
 
 /* Keep the no-sidebar board page stacked when the shared desktop shell uses rows. */
 .ms-main {
