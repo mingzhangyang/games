@@ -30,6 +30,7 @@ import puppeteer from 'puppeteer-core';
 import { CHROME_PATH, LAUNCH_ARGS } from './lib/browser.mjs';
 import { keepPage, exitIfNoPages } from './lib/page-filter.mjs';
 import { registry } from './lib/registry.mjs';
+import { watchBoot } from './lib/page-boot.mjs';
 
 const CHROME = CHROME_PATH;
 const args = process.argv.slice(2);
@@ -56,6 +57,7 @@ const EXPECT_LABEL = {
 };
 
 const fails = [];
+const diagnostics = [];
 const warns = [];
 const homeTested = new Set();   // §⑦ 每页只测一次（与视口/语言无关）
 const fail = (p, vp, lang, msg) => fails.push(`${p} @${vp}/${lang}: ${msg}`);
@@ -71,6 +73,8 @@ for (const vp of [{ tag: 'M390', w: 390, h: 844 }, { tag: 'D1280', w: 1280, h: 9
             const page = await browser.newPage();
             await page.setViewport({ width: vp.w, height: vp.h });
             const errs = [];
+            const boot = watchBoot(page);
+            const failsBefore = fails.length;
             page.on('pageerror', e => errs.push(String(e.message || e).split('\n')[0]));
             await page.evaluateOnNewDocument(l => {
                 try {
@@ -88,7 +92,9 @@ for (const vp of [{ tag: 'M390', w: 390, h: 844 }, { tag: 'D1280', w: 1280, h: 9
                 await page.close();
                 continue;
             }
-            await new Promise(r => setTimeout(r, 700));
+            // 顶栏 title 只由 bindChrome 写入（静态 HTML 没有），有了它就说明启动代码跑过了
+            await boot.ready(() => !!document.querySelector('[data-chrome="sound"]')?.title
+                && !!document.querySelector('.game-footer-hint')?.textContent.trim());
 
             if (errs.length) fail(name, vp.tag, lang, `pageerror: ${errs.join(' | ')}`);
 
@@ -219,6 +225,10 @@ for (const vp of [{ tag: 'M390', w: 390, h: 844 }, { tag: 'D1280', w: 1280, h: 9
                 }
             }
 
+            // 诊断要在 ⑦ 之前取：点首页钮会离开本页
+            if (fails.length > failsBefore)
+                diagnostics.push(`${name} @${vp.tag}/${lang}\n${await boot.report()}`);
+
             /* ── ⑦ 顶栏首页钮：点击必须真的导航回 index.html ──
                编程式 click（element.click()）只验证「监听器接没接」，绕开命中测试 ——
                遮挡类问题归 verify-button-icons 的几何断言，两处口径互补。
@@ -255,6 +265,9 @@ if (warns.length) {
 if (fails.length) {
     console.log(`\n✗ ${fails.length} 项失败：`);
     fails.forEach(f => console.log('  ✗ ' + f));
+    if (diagnostics.length) console.log('\n失败页面的加载记录：');
+    diagnostics.slice(0, 5).forEach(d => console.log('  · ' + d));
+    if (diagnostics.length > 5) console.log(`  · 其余 ${diagnostics.length - 5} 次访问的记录略`);
     process.exit(1);
 }
 console.log(`\n✓ 全部通过（${PAGES.length} 页 × 2 视口 × 2 语言）`);

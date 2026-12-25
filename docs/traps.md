@@ -195,6 +195,14 @@ Also pass the instance in where you already have it (`updateHud(g = currentGame(
   `--disable-background-timer-throttling` / `--disable-renderer-backgrounding` —— 后台页 rAF 被节流，就绪判定等不到新帧。
   提速后必须拿新旧版本跑同一批页做全量读数比对 + 注入缺陷反向验证，不能只看「还是绿的」。
 
+- ⚠️ **模块脚本没取到时页面「静默」不启动：没有 `pageerror`，断言报的却是文案 / 标签缺失。** `dist:verify-stats-drawer`
+  （2026-10-24 CI、2026-12-25 本地）和 `dist:verify-chrome`（2026-12-25 PR #198 的 CI）各自偶发过：某次访问里标题、语言、
+  静音钮全停在静态 HTML 的状态，重跑即过。**根因未查清**：对构建产物重复访问约 1,100 次没有复现，当时的日志也没记请求。
+  已知人为掐断入口脚本的请求会得到完全相同的症状；CPU 降速 6 倍则不会让出事的页面变慢，所以不像单纯的启动慢。
+  现在两个校验器都接了 `tests/lib/page-boot.mjs`：用「启动代码写过 DOM」当就绪条件，代替 `domcontentloaded` + 固定 sleep；
+  断言失败时打印请求、脚本来源（是否经 Service Worker）、console 错误和重新 import 入口的结果。
+  再遇到时先看这份记录，不要直接重跑了事；新的跨页校验器需要等启动时也用它。
+
 - ⚠️ **CDP `CSS.enable` 会让同一页之后的 `waitForNetworkIdle` 永远等不到静默。** 2026-10-08 PR #117 给
   `verify-theme` 加 primary hover 审计（`CSS.forcePseudoState` 需要先 `CSS.enable`）后，该页随后的深色导航每次都
   卡满 8s 超时：页面层看不到任何挂起请求（开着请求拦截时，CSS 域触发的内部请求被 Puppeteer 记为 in-flight 却永不结束），
