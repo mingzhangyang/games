@@ -25,7 +25,7 @@
     --ms-board-wrap-bg: rgb(0, 0, 0, 0.28);
     --ms-board-wrap-border: 1px solid rgb(255, 255, 255, 0.1);
     --ms-board-wrap-shadow: 0 14px 40px rgb(0, 0, 0, 0.4), inset 0 0 30px rgb(0, 0, 0, 0.25);
-    --ms-pause-overlay-bg: rgb(5, 8, 20, 0.88);
+    --ms-pause-overlay-bg: rgb(5, 8, 20, 0.96);
     --ms-pause-hint-text: rgb(232, 236, 255, 0.65);
     --ms-cell-bg: linear-gradient(150deg, #2c3564, #232b52);
     --ms-cell-shadow: inset 0 1px 0 rgb(255, 255, 255, 0.12), 0 2px 3px rgb(0, 0, 0, 0.3);
@@ -92,7 +92,7 @@
     --ms-board-wrap-bg: rgb(15, 23, 42, 0.07);
     --ms-board-wrap-border: 1px solid rgb(15, 23, 42, 0.11);
     --ms-board-wrap-shadow: 0 14px 40px rgb(15, 23, 42, 0.14), inset 0 0 30px rgb(15, 23, 42, 0.087);
-    --ms-pause-overlay-bg: rgb(15, 23, 42, 0.32);
+    --ms-pause-overlay-bg: rgb(228, 233, 243, 0.96);
     --ms-pause-hint-text: rgb(15, 23, 42, 0.8);
     --ms-cell-bg: linear-gradient(150deg, #d4d7e2, #d8dbe5);
     --ms-cell-shadow: inset 0 1px 0 rgb(15, 23, 42, 0.042), 0 2px 3px rgb(15, 23, 42, 0.105);
