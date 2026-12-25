@@ -148,6 +148,10 @@ Also pass the instance in where you already have it (`updateHud(g = currentGame(
 
 ## 校验基础设施
 
+- ⚠️ **测试自建的 HTTP 服务器收尾要 `closeAllConnections()`**：`server.close()` 会等每条连接自己断开，而浏览器的
+  预连接 / keep-alive 套接字可能一直不断。`verify-shadow-loom-loading` 因此约十次里有一次断言全过却挂到 180 秒超时。
+  先 `close()` 再 `closeAllConnections()`，或者先关浏览器。
+
 - ⚠️ **新的浏览器脚手架要登记进 `verify-all.mjs` 的 import 推断**：编排器靠源码里有没有
   `puppeteer-core` / `./lib/browser.mjs` / `./lib/game-test.mjs` / `./lib/smoke-page.mjs` 判断一项是否需要服务器。
   只 import 自己新写的封装，会被当成离线项直接跑，报 `ERR_CONNECTION_REFUSED`。
