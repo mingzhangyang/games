@@ -339,7 +339,19 @@ try {
     check(s.score === beforeHint, '⑥ 照着点灯落子 0 分', `${beforeHint} → ${s.score}`);
 
     // ⑦ 暂停 + 后台
-    await page.keyboard.press('p');
+    // 计时文字每 0.5s 才刷新一次：先让真实用时领先于文字，再暂停，文字必须当场对齐，
+    // 否则暂停后还会再跳一秒（刚跨过整秒时按暂停就会遇到）
+    const paused = await page.evaluate(() => {
+        const g = window.smGame, time = document.getElementById('sm-time');
+        g.elapsed += 2000;
+        const stale = time.textContent;
+        document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'p', code: 'KeyP', bubbles: true }));
+        return { isPaused: g.isPaused, stale, shown: time.textContent, elapsed: g.elapsed };
+    });
+    const seconds = Math.floor(paused.elapsed / 1000);
+    check(paused.isPaused && paused.shown !== paused.stale
+        && paused.shown === `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`,
+    '⑦ 按下暂停的当场，计时文字等于真实用时', JSON.stringify(paused));
     s = await snap(page);
     const t0 = s.time;
     await sleep(1300);
