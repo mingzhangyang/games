@@ -22,6 +22,7 @@ import { todayKey as todayCompact } from '../../platform/daily.js';
 import { createScoreboardResultSession, retryScoreResults } from '../../platform/scoreboard-submission.js';
 import { renderEmbeddedScoreResult, resetEmbeddedScoreResult } from '../../platform/scoreboard-result-view.js';
 import { ICONS } from '../../platform/icons.js';
+import { copyResultText, showCopyFeedback } from '../../platform/result-clipboard.js';
 import { updateMoreGames } from '../../platform/more-games.js';
 import { createSfxEngine } from '../../platform/game-sfx.js';
 import { LANGUAGES } from './i18n.js';
@@ -716,30 +717,11 @@ class GravityGame {
     async copyResult() {
         const t = this.TEXT;
         const text = `🚀 ${t.title}\n${t.daily}: ${this.totalLaunches} ${t.launchesWord}\nhttps://games.orangely.xyz/gravity-slingshot.html`;
-        let ok = false;
-        try {
-            await navigator.clipboard.writeText(text);
-            ok = true;
-        } catch (e) {
-            try {
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                ta.style.cssText = 'position:fixed;opacity:0;left:-999px;top:-999px;';
-                document.body.appendChild(ta);
-                ta.select();
-                ok = document.execCommand('copy');
-                ta.remove();
-            } catch (e2) {
-                ok = false;
-            }
-        }
-        if (this.el['btn-copy']) {
-            const original = `📋 ${t.copyResult}`;
-            this.el['btn-copy'].textContent = ok ? `✅ ${t.copied}` : original;
-            setTimeout(() => {
-                if (this.el['btn-copy']) this.el['btn-copy'].textContent = original;
-            }, 1600);
-        }
+        showCopyFeedback(this.el['btn-copy'], {
+            ok: await copyResultText(text),
+            label: () => this.TEXT.copyResult,
+            copied: () => this.TEXT.copied,
+        });
     }
 
     /* ── 尺寸 ── */

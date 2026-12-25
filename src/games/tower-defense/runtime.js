@@ -12,7 +12,7 @@
 
 import { ensurePlayerName } from '../../platform/player.js';
 import { getLang } from '../../platform/site-settings.js';
-import { ICONS } from '../../platform/icons.js';
+import { copyResultText, showCopyFeedback } from '../../platform/result-clipboard.js';
 import {
     loadTowerDefenseBest,
     saveTowerDefenseBest,
@@ -634,32 +634,11 @@ export class TowerDefenseGame {
     async copyResult() {
         const t = this.TEXT;
         const text = `[NEON DEFENSE] ${t.title} · ${this.levelName(this.level)}\n${t.score}: ${formatNumber(this.score)} · ${t.wave} ${this.wave}/${this.level.waves}\nhttps://games.orangely.xyz/tower-defense.html`;
-        let ok = false;
-        try {
-            await navigator.clipboard.writeText(text);
-            ok = true;
-        } catch (e) {
-            try {
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                ta.style.cssText = 'position:fixed;opacity:0;left:-999px;top:-999px;';
-                document.body.appendChild(ta);
-                ta.select();
-                ok = document.execCommand('copy');
-                ta.remove();
-            } catch (e2) {
-                ok = false;
-            }
-        }
-        if (this.el['btn-copy']) {
-            const original = `${ICONS.copy}<span>${t.copyResult}</span>`;
-            this.el['btn-copy'].innerHTML = ok
-                ? `${ICONS.check}<span>${t.copied}</span>`
-                : original;
-            setTimeout(() => {
-                if (this.el['btn-copy']) this.el['btn-copy'].innerHTML = original;
-            }, 1600);
-        }
+        showCopyFeedback(this.el['btn-copy'], {
+            ok: await copyResultText(text),
+            label: () => this.TEXT.copyResult,
+            copied: () => this.TEXT.copied,
+        });
     }
 
     /* ── UI 绑定 ── */
