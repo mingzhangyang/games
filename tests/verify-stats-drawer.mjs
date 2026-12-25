@@ -8,6 +8,7 @@
 // verify-all: timeout=300000
 import puppeteer from 'puppeteer-core';
 import { CHROME_PATH, LAUNCH_ARGS } from './lib/browser.mjs';
+import { watchBoot } from './lib/page-boot.mjs';
 import { keepPage, exitIfNoPages } from './lib/page-filter.mjs';
 import { registry } from './lib/registry.mjs';
 import { mkdirSync } from 'node:fs';
@@ -73,7 +74,7 @@ const DEADLINE = Date.now() + Number(process.env.STATS_DEADLINE_MS || 300000);
 // sword-flight 是唯一外链 Google Fonts 的页面，字体的跨域请求恰好横跨 load 事件时，
 // networkidle2 的空闲判定会被卡死（CDP 层 inflight=0 也不返回），25s 超时炸整轮 ——
 // 正是上面注释里"前 5 页全绿，第 6 页不返回"的那个坑的真实成因之一。
-// dcl 后脚本自己 sleep 900ms 且全部断言都是显式 DOM 等待，不依赖网络空闲语义。
+// dcl 后先等启动完成（tests/lib/page-boot.mjs），再留时间让布局落定，不依赖网络空闲语义。
 const gotoPage = async (page, url) => {
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
 };
@@ -99,6 +100,13 @@ const IGNORABLE = [
 ];
 const isNoise = (m) => IGNORABLE.some(re => re.test(m));
 
+// 抽屉标题只由 createStatsDrawer 写入（静态 HTML 是空的），有了它就说明启动代码跑过了
+const drawerBooted = () => !!document.querySelector('.game-drawer-title')?.textContent.trim();
+// 某次访问有断言失败时，附上它的加载记录
+const explain = async (boot, failsBefore) => {
+    if (fails.length > failsBefore) console.log(`      加载记录：\n${await boot.report()}`);
+};
+
 const domClick = (page, sel) => page.$eval(sel, el => el.click());
 
 const browser = await puppeteer.launch({
@@ -114,6 +122,8 @@ for (const P of PAGES) {
 
     // ── 移动端 ──
     const page = await browser.newPage();
+    const boot = watchBoot(page);
+    const failsBefore = fails.length;
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.setViewport(MOBILE);
@@ -124,7 +134,8 @@ for (const P of PAGES) {
         await page.close().catch(() => {});
         continue;
     }
-    await new Promise(r => setTimeout(r, 900));
+    await boot.ready(drawerBooted);
+    await new Promise(r => setTimeout(r, 900));   // 首屏动画与画布布局落定
 
     const ids = {
         drawer: `${P.pre}StatsDrawer`,
@@ -467,8 +478,12 @@ for (const P of PAGES) {
         console.log(`  · 跳过强制暂停断言：${started.why}`);
     }
 
+    await explain(boot, failsBefore);
+
     // ── 桌面端 ──
     const d = await browser.newPage();
+    const dBoot = watchBoot(d);
+    const dFailsBefore = fails.length;
     const dErr = [];
     d.on('pageerror', e => dErr.push(e.message));
     await d.setViewport(DESKTOP);
@@ -480,7 +495,8 @@ for (const P of PAGES) {
         await d.close().catch(() => {});
         continue;
     }
-    await new Promise(r => setTimeout(r, 800));
+    await dBoot.ready(drawerBooted);
+    await new Promise(r => setTimeout(r, 800));   // 首屏动画与侧栏布局落定
     const ds = await d.evaluate((ids) => {
         const drawer = document.getElementById(ids.drawer);
         const toggle = document.getElementById(ids.toggle);
@@ -500,6 +516,7 @@ for (const P of PAGES) {
     check(dRealErr.length === 0, '桌面端无 JS 运行时错误', dRealErr.slice(0, 2).join(' | ') || 'none');
 
     await d.screenshot({ path: OUT ? `${OUT}/${P.name}-desktop.png` : undefined });
+    await explain(dBoot, dFailsBefore);
     await page.close();
     await d.close();
 
@@ -517,10 +534,12 @@ for (const P of PAGES) {
     };
     for (const lang of ['zh', 'en']) {
         const lp = await browser.newPage();
+        const boot = watchBoot(lp);
+        const failsBefore = fails.length;
         await lp.setViewport(MOBILE);
         await lp.evaluateOnNewDocument((l) => { try { localStorage.setItem('site_lang', l); } catch (e) {} }, lang);
         await lp.goto(`${BASE}/${P.name}.html`, { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT });
-        await new Promise(r => setTimeout(r, 500));
+        await boot.ready(drawerBooted);
         const ls = await lp.evaluate(() => {
             const t = document.querySelector('[id$="StatsToggle"]');
             const c = document.querySelector('.game-drawer-close');
@@ -535,6 +554,7 @@ for (const P of PAGES) {
         check(ls.stats === w.stats && ls.close === w.close && ls.title === w.stats,
             `[${lang}] Stats/关闭/标题 文案已本地化`,
             `stats=${ls.stats} close=${ls.close} title=${ls.title}`);
+        await explain(boot, failsBefore);
         await lp.close();
     }
 }
