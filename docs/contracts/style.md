@@ -193,8 +193,6 @@ Ripple Duet 只用 `--game-legend-text-color` 按主题表达图例文字颜色�
 修正法：`git checkout` 恢复该文件 + 修正豁免路径，而不是手工追着补。
 对 `--fix` 产物逐文件 `node --check` / build 烟测后再提交。
 
----
-
 ### 4.4 页面样式写在 `@layer pages`
 
 - 页面文件的规则整体放进一个顶层 `@layer pages { … }`；新游戏脚手架默认这样生成。未分层规则会压过所有共享契约，
@@ -205,6 +203,8 @@ Ripple Duet 只用 `--game-legend-text-color` 按主题表达图例文字颜色�
 - ⚠️ `!important` 的层序是反的：越早声明的层越强。页面里的 `!important` 会压过 `contracts` 的 `!important`，
   所以给旧文件分层前要逐个核对。
 - JS 运行时插入的 `<style>` 也要包同一层（见 `src/games/math-rain/install-style.js`），否则会无视选择器优先级压过页面样式。
+
+---
 
 ## 5. 运行
 
