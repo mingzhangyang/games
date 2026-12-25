@@ -198,10 +198,14 @@ Also pass the instance in where you already have it (`updateHud(g = currentGame(
 - ⚠️ **模块脚本没取到时页面「静默」不启动：没有 `pageerror`，断言报的却是文案 / 标签缺失。** `dist:verify-stats-drawer`
   （2026-10-24 CI、2026-12-25 本地）和 `dist:verify-chrome`（2026-12-25 PR #198 的 CI）各自偶发过：某次访问里标题、语言、
   静音钮全停在静态 HTML 的状态，重跑即过。2026-12-25 接上诊断后抓到一次：入口脚本 200，但 3 个 `modulepreload` 依赖同时
-  `net::ERR_ABORTED`，整张模块图因此没有执行；事后重新 import 入口成功。**谁中止了请求还没查清**：专门复现时，经
-  Service Worker 的约 750 次访问里有 2 次脚本请求被中止（页面都自行恢复），绕过 Service Worker 的约 520 次里 0 次，样本不足以
-  归因。真实用户会不会遇到也未知。
-  现在两个校验器都接了 `tests/lib/page-boot.mjs`：用「启动代码写过 DOM」当就绪条件，代替 `domcontentloaded` + 固定 sleep；
+  `net::ERR_ABORTED`，整张模块图因此没有执行；事后重新 import 入口成功。取消发生在请求刚发出、
+  还没有响应的几十毫秒内，当时 Service Worker 一直是 running / activated。对构建产物重复访问：经 Service Worker 约 3,900 次里
+  10 次有脚本请求被取消，绕过它约 1,750 次里 0 次 —— 判断是 Chromium 在 Service Worker 控制页面上的内部竞争（没有查到浏览器源码层面）。
+  浏览器有时会自己重新请求，没有时页面就不启动（换成可靠的启动信号后，约 1,070 次访问里确认 1 次）。线上回访用户同样由
+  Service Worker 控制，所以也可能遇到。
+  **补救**：`public/theme-boot.js` 监听入口 `<script type="module">` 的 `error`，自动刷新一次，由 `tests/verify-module-recovery.mjs` 守住。
+  运行时动态 `import()`（math-rain 的启动链、首页中文翻译）失败不触发这个事件，不在补救范围内。
+  现在两个校验器都接了 `tests/lib/page-boot.mjs`：用「启动代码写过 DOM」当就绪条件（静音钮的 `aria-pressed`，不能用 `title`：多数页面的静态 HTML 就有），代替 `domcontentloaded` + 固定 sleep；
   断言失败时打印请求、脚本来源（是否经 Service Worker）、console 错误和重新 import 入口的结果。
   再遇到时先看这份记录，不要直接重跑了事；新的跨页校验器需要等启动时也用它。
 

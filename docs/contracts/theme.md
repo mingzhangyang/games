@@ -37,6 +37,8 @@
 
 - **同步经典脚本**，紧跟在 `theme-support` meta 之后、任何样式表之前加载，保证首帧就是正确主题，
   不闪屏。不能改成 `defer` / `type="module"`。
+- 同一文件还负责「入口模块没加载成功就自动刷新一次」：它是唯一每页都有、且早于模块脚本执行的同步脚本。与主题无关，
+  见 `docs/traps.md`「校验基础设施」与 `tests/verify-module-recovery.mjs`。
 - 它写 `<html data-theme="dark|light">`。支持浅色的页面还会写 `style.colorScheme`，并把
   `theme-color` meta 改成对应值（浅色值取 `data-light` 属性）；仅深色页面**不碰** `color-scheme`，
   原生控件与滚动条保持现状（P0 的「零变化」包括这一点）。
