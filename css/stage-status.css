@@ -7,8 +7,8 @@
 
    这里只放各页共用的状态行骨架（随流 / --float 悬浮 / --dock 停靠）；某一页专属的定位与底色
    写在该页自己的 css/<game>.css 末尾的 @layer contracts 块里，不要加到这份 23 页都下载的文件。
-   全部规则在 @layer contracts；只有要压过 unlayered 页面声明时才用
-   !important（分层 !important 与 <link> 顺序无关地胜出），新增属性用普通声明。
+   全部规则在 @layer contracts；普通声明就能压过 @layer pages 里的页面样式，
+   不需要 !important。
    断言见 tests/verify-stage-status.mjs。
    ───────────────────────────────────────────── */
 
@@ -37,11 +37,11 @@
 
     /* 舞台顶部的提示条原本贴着画布顶边，跟着状态行一起下移。
        :where() 把特异性压到 (0,1,0)：页面自己的分层改写（如 mobile-fit.css 里电路谜题
-       贴底的 .cc-shell .cc-toast { top: auto !important; bottom: 12px }）必须仍然胜出，
+       贴底的 .cc-shell .cc-toast { top: auto; bottom: 12px }）必须仍然胜出，
        否则 top 被改回、bottom 还在，提示条会被上下拉伸铺满棋盘。
-       页面原有的 top 是 unlayered 声明，分层 !important 不靠特异性也能压过。 */
+       页面原有的 top 在 @layer pages，不靠特异性也能压过。 */
     :where(.game-stage:has(> .game-stage-status:not(.game-stage-status--float))) > .game-toast {
-        top: 58px !important;
+        top: 58px;
     }
 
     @media (width <= 480px) {
@@ -51,7 +51,7 @@
         }
 
         :where(.game-stage:has(> .game-stage-status:not(.game-stage-status--float))) > .game-toast {
-            top: 50px !important;
+            top: 50px;
         }
     }
 

@@ -661,29 +661,29 @@
     }
 
     .ms-board-hud .ms-counter {
-        padding: 5px 8px !important;
+        padding: 5px 8px;
     }
 
     .ms-board-hud .ms-face {
         flex: 0 0 44px;
-        width: 44px !important;
-        height: 44px !important;
-        font-size: 22px !important;
+        width: 44px;
+        height: 44px;
+        font-size: 22px;
     }
 
     @media (width <= 360px) {
         .ms-board-hud .ms-counter {
-            padding: 4px 5px !important;
+            padding: 4px 5px;
         }
 
-        .ms-board-hud .ms-counter-value { font-size: 15px !important; }
+        .ms-board-hud .ms-counter-value { font-size: 15px; }
     }
 
     @media (width >= 1024px) {
         .ms-board-hud .ms-face {
             flex-basis: 48px;
-            width: 48px !important;
-            height: 48px !important;
+            width: 48px;
+            height: 48px;
         }
     }
 }

@@ -1052,7 +1052,7 @@
            require this stage cap because mobile-fit stops at 768px width. */
         .game-container.game-shell:has(#tetris) {
             --tt-board-fit: calc((100dvh - 120px - env(safe-area-inset-bottom, 0px)) / 2);
-            --frame-stage: min(340px, var(--tt-board-fit)) !important;
+            --frame-stage: min(340px, var(--tt-board-fit));
         }
     }
 }

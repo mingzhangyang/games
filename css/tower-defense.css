@@ -1583,10 +1583,10 @@
     /* 塔防（沉浸式战场）：生命 / 金币 / 波次三枚胶囊并进底部战术条（.td-bottom-controls），
        排在技能与发波钮左侧。战场铺满舞台、顶部第一排就是敌人入口路径，挪到舞台顶部会盖住它；
        战术条本来就浮在舞台下沿，即时战略式 HUD 集中在拇指区。战术条原本限宽 360px（只装技能 +
-       发波），这里按内容放宽、仍不超过舞台宽减边距。页面规则 unlayered，所以用分层 !important。 */
+       发波），这里按内容放宽、仍不超过舞台宽减边距。*/
     .td-shell.game-shell--immersive .td-bottom-controls:has(> .td-stage-status) {
         flex-wrap: wrap;
-        width: max-content !important;
+        width: max-content;
         max-width: calc(100% - 24px);
     }
 
@@ -1594,28 +1594,28 @@
        战术条因窄屏/数字变长折行时，面板随实测高度自然上移，无固定 bottom
        常数、无 ResizeObserver 同步负担。translate 与面板进场动画的 transform 独立。 */
     .td-shell.game-shell--immersive .td-bottom-controls > .td-panel {
-        left: 50% !important;
-        right: auto !important;
-        bottom: calc(100% + 8px) !important;
+        left: 50%;
+        right: auto;
+        bottom: calc(100% + 8px);
         width: min(776px, calc(100vw - 24px));
         translate: -50% 0;
     }
 
-    /* 窄横屏（568×320 等）：胶囊用旧版顶栏里的紧凑尺寸（页面尺寸是 unlayered 声明，故 !important），
+    /* 窄横屏（568×320 等）：胶囊用旧版顶栏里的紧凑尺寸，
        发波钮放宽下限；
        仍放不下（堆叠徽章亮出 + 大数字）时战术条折行，状态胶囊换到按钮上方一行 ——
        舞台是 overflow:hidden，任何一颗钮都不能被裁到舞台外。 */
     @media (width <= 700px) {
         .td-stage-status .td-stat {
-            gap: 4px !important;
-            padding: 4px 7px !important;
-            font-size: 11px !important;
-            border-radius: 6px !important;
+            gap: 4px;
+            padding: 4px 7px;
+            font-size: 11px;
+            border-radius: 6px;
         }
 
         .td-stage-status .td-stat b {
-            min-width: 1.8ch !important;
-            font-size: 12px !important;
+            min-width: 1.8ch;
+            font-size: 12px;
         }
 
         .td-stage-status ~ .td-wave-btn {
@@ -1624,7 +1624,7 @@
     }
 
     .td-stage-status .td-stack-badge {
-        margin-left: 0 !important;
+        margin-left: 0;
     }
 
     .td-stage-status ~ .td-wave-btn {
