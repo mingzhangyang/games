@@ -172,7 +172,9 @@ const blockBodyAt = (source, start) => {
 };
 const cssRuleBody = (selector, source = css) => blockBodyAt(source, source.indexOf(`${selector} {`));
 const landscapeMediaHeader = '@media (width < 1024px) and (orientation: landscape)';
-const landscapeMediaBody = blockBodyAt(css, css.indexOf(landscapeMediaHeader));
+// 全屏战场规则在 @layer contracts；@layer pages 里另有一个同条件的媒体块，只放页面样式。
+const contractsBody = blockBodyAt(css, css.indexOf('@layer contracts {'));
+const landscapeMediaBody = blockBodyAt(contractsBody, contractsBody.indexOf(landscapeMediaHeader));
 const mobileBattleSelector = '.td-shell.game-shell--immersive:has(> .td-main > .td-stage > .game-overlay--menu.hidden) .td-stage';
 const mobileBattleSelectorCount = css.split(`${mobileBattleSelector} {`).length - 1;
 const mobileBattleRule = cssRuleBody(mobileBattleSelector, landscapeMediaBody);
