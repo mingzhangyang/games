@@ -2,633 +2,638 @@
    Minesweeper 扫雷 — classic logic puzzle
    ───────────────────────────────────────────── */
 
-/* theme:begin vars — 由 tools/generators/theme-varize.mjs 生成：深色 = 原值；浅色在下一块，需人工校准 */
-:root {
-    --ms-body-bg: radial-gradient(ellipse 75% 45% at 50% -10%, rgb(64, 184, 255, 0.10), transparent),
-        linear-gradient(160deg, var(--tok-bg) 0%, var(--tok-bg-2) 55%, #101a2b 100%);
-    --ms-counter-bg: rgb(0, 0, 0, 0.35);
-    --ms-counter-border: 1px solid rgb(255, 255, 255, 0.09);
-    --ms-counter-value-glow: 0 0 12px rgb(255, 107, 122, 0.45);
-    --ms-counter-counter-value-glow: 0 0 12px rgb(64, 216, 255, 0.45);
-    --ms-counter-mines-color: var(--tok-danger);
-    --ms-counter-timer-color: var(--tok-cyan);
-    --ms-face-bg: rgb(255, 255, 255, 0.07);
-    --ms-face-border: 1px solid rgb(255, 255, 255, 0.14);
-    --ms-face-hover-bg: rgb(255, 255, 255, 0.13);
-    --ms-diff-bg: rgb(255, 255, 255, 0.05);
-    --ms-diff-border: 1px solid rgb(255, 255, 255, 0.1);
-    --ms-diff-hover-bg: rgb(255, 255, 255, 0.1);
-    --ms-diff-active-bg: linear-gradient(120deg, #40b8ff, #40e0ff);
-    --ms-diff-active-shadow: 0 4px 16px rgb(64, 184, 255, 0.35);
-    --ms-flagmode-active-bg: rgb(255, 107, 122, 0.16);
-    --ms-flagmode-active-border: rgb(255, 107, 122, 0.45);
-    --ms-board-wrap-bg: rgb(0, 0, 0, 0.28);
-    --ms-board-wrap-border: 1px solid rgb(255, 255, 255, 0.1);
-    --ms-board-wrap-shadow: 0 14px 40px rgb(0, 0, 0, 0.4), inset 0 0 30px rgb(0, 0, 0, 0.25);
-    --ms-pause-overlay-bg: rgb(5, 8, 20, 0.96);
-    --ms-pause-hint-text: rgb(232, 236, 255, 0.65);
-    --ms-cell-bg: linear-gradient(150deg, #2c3564, #232b52);
-    --ms-cell-shadow: inset 0 1px 0 rgb(255, 255, 255, 0.12), 0 2px 3px rgb(0, 0, 0, 0.3);
-    --ms-cell-revealed-bg: rgb(255, 255, 255, 0.055);
-    --ms-cell-revealed-shadow: inset 0 0 0 1px rgb(255, 255, 255, 0.04);
-    --ms-cell-n1-text: #58a6ff;
-    --ms-cell-n2-text: #3fd97c;
-    --ms-cell-n4-text: #b48cff;
-    --ms-cell-n5-text: #ffb454;
-    --ms-cell-n6-text: #2dd4d4;
-    --ms-cell-flagged-bg: linear-gradient(150deg, #3a3260, #2b2550);
-    --ms-cell-mine-shown-bg: rgb(255, 107, 122, 0.12);
-    --ms-cell-boom-bg: radial-gradient(circle at 50% 45%, #ff5a3c, #b91c2e);
-    --ms-cell-boom-shadow: 0 0 18px rgb(255, 90, 60, 0.75);
-    --ms-cell-wrong-flag-bg: rgb(255, 107, 122, 0.28);
-    --ms-hint-text: #7c88b8;
-    --ms-result-bg: rgb(5, 6, 15, 0.72);
-    --ms-result-card-bg: rgb(13, 17, 38, 0.96);
-    --ms-result-card-border: 1px solid rgb(255, 255, 255, 0.12);
-    --ms-result-card-shadow: 0 24px 70px rgb(0, 0, 0, 0.6);
-    --ms-result-title-win-bg: linear-gradient(120deg, #3fd97c, #40e0ff);
-    --ms-lb-bg: rgb(255, 255, 255, 0.045);
-    --ms-lb-border: 1px solid rgb(255, 255, 255, 0.1);
-    --ms-lb-row-lb-top1-bg: rgb(252, 211, 77, 0.14);
-    --ms-lb-row-lb-top2-bg: rgb(203, 213, 225, 0.10);
-    --ms-lb-row-lb-top3-bg: rgb(64, 184, 255, 0.12);
-    --ms-username-bg: rgb(255, 255, 255, 0.07);
-    --ms-username-border: 1px solid rgb(255, 255, 255, 0.14);
-    --ms-username-focus-border: rgb(64, 184, 255, 0.5);
-    --ms-btn-bg: rgb(255, 255, 255, 0.08);
-    --ms-btn-border: 1px solid rgb(255, 255, 255, 0.14);
-    --ms-btn-hover-bg: rgb(255, 255, 255, 0.14);
-    --ms-btn-primary-bg: linear-gradient(120deg, #40b8ff, #2dd4d4);
-    --ms-btn-primary-shadow: 0 8px 24px rgb(64, 184, 255, 0.35);
-    --ms-start-bg: radial-gradient(ellipse 75% 45% at 50% -10%, rgb(64, 184, 255, 0.12), transparent),
-        linear-gradient(160deg, var(--tok-bg) 0%, var(--tok-bg-2) 55%, #101a2b 100%);
-    --ms-title-bg: linear-gradient(120deg, #40b8ff, #2dd4d4 55%, #3fd97c);
-    --ms-best-chip-bg: rgb(255, 255, 255, 0.05);
-    --ms-best-chip-border: 1px solid rgb(255, 255, 255, 0.1);
-}
-/* theme:end vars */
-
-/* theme:begin light */
-:root[data-theme="light"] {
-    --ms-body-bg: radial-gradient(ellipse 75% 45% at 50% -10%, rgb(64, 184, 255, 0.1), transparent),
-        linear-gradient(160deg, var(--tok-bg) 0%, var(--tok-bg-2) 55%, #ebeef2 100%);
-    --ms-counter-bg: rgb(15, 23, 42, 0.087);
-    --ms-counter-border: 1px solid rgb(15, 23, 42, 0.099);
-    --ms-counter-value-glow: none;
-    --ms-counter-counter-value-glow: none;
-    /* 顶栏计数器在 16px 下须 ≥4.5:1；浅色 --tok-danger / --tok-cyan 在半透明计数框上只有 ~3–3.6:1 */
-    --ms-counter-mines-color: #a3283a;
-    --ms-counter-timer-color: #05607f;
-    --ms-face-bg: rgb(255, 255, 255, 0.76);
-    --ms-face-border: 1px solid rgb(15, 23, 42, 0.154);
-    --ms-face-hover-bg: rgb(255, 255, 255, 0.94);
-    --ms-diff-bg: rgb(255, 255, 255, 0.7);
-    --ms-diff-border: 1px solid rgb(15, 23, 42, 0.11);
-    --ms-diff-hover-bg: rgb(255, 255, 255, 0.85);
-    --ms-diff-active-shadow: 0 4px 16px rgb(15, 23, 42, 0.122);
-    --ms-board-wrap-bg: rgb(15, 23, 42, 0.07);
-    --ms-board-wrap-border: 1px solid rgb(15, 23, 42, 0.11);
-    --ms-board-wrap-shadow: 0 14px 40px rgb(15, 23, 42, 0.14), inset 0 0 30px rgb(15, 23, 42, 0.087);
-    --ms-pause-overlay-bg: rgb(228, 233, 243, 0.96);
-    --ms-pause-hint-text: rgb(15, 23, 42, 0.8);
-    --ms-cell-bg: linear-gradient(150deg, #d4d7e2, #d8dbe5);
-    --ms-cell-shadow: inset 0 1px 0 rgb(15, 23, 42, 0.042), 0 2px 3px rgb(15, 23, 42, 0.105);
-    --ms-cell-revealed-bg: rgb(255, 255, 255, 0.715);
-    --ms-cell-revealed-shadow: inset 0 0 0 1px rgb(15, 23, 42, 0.04);
-    --ms-cell-n1-text: #0f60bd;
-    --ms-cell-n2-text: #22aa58;
-    --ms-cell-n4-text: #4c0fbd;
-    --ms-cell-n5-text: #bd710f;
-    --ms-cell-n6-text: #23a9a9;
-    --ms-cell-flagged-bg: linear-gradient(150deg, #d8d6e1, #dbd9e5);
-    --ms-cell-boom-shadow: 0 0 18px rgb(15, 23, 42, 0.2);
-    --ms-hint-text: #485484;
-    --ms-result-bg: rgb(15, 23, 42, 0.32);
-    --ms-result-card-bg: rgb(255, 255, 255, 0.98);
-    --ms-result-card-border: 1px solid rgb(15, 23, 42, 0.132);
-    --ms-result-card-shadow: 0 24px 70px rgb(15, 23, 42, 0.2);
-    --ms-lb-bg: rgb(255, 255, 255, 0.685);
-    --ms-lb-border: 1px solid rgb(15, 23, 42, 0.11);
-    --ms-lb-row-lb-top2-bg: rgb(203, 213, 225, 0.1);
-    --ms-username-bg: rgb(255, 255, 255, 0.76);
-    --ms-username-border: 1px solid rgb(15, 23, 42, 0.154);
-    --ms-btn-bg: rgb(255, 255, 255, 0.79);
-    --ms-btn-border: 1px solid rgb(15, 23, 42, 0.154);
-    --ms-btn-hover-bg: rgb(255, 255, 255, 0.95);
-    --ms-btn-primary-shadow: 0 8px 24px rgb(15, 23, 42, 0.122);
-    --ms-start-bg: radial-gradient(ellipse 75% 45% at 50% -10%, rgb(64, 184, 255, 0.12), transparent),
-        linear-gradient(160deg, var(--tok-bg) 0%, var(--tok-bg-2) 55%, #ebeef2 100%);
-    --ms-best-chip-bg: rgb(255, 255, 255, 0.7);
-    --ms-best-chip-border: 1px solid rgb(15, 23, 42, 0.11);
-}
-/* theme:end light */
-
-body {
-    background:
-        var(--ms-body-bg);
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    color: var(--tok-text);
-}
-
-/* ── 顶栏 ── */
-
-.ms-counter {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--ms-counter-bg);
-    border: var(--ms-counter-border);
-    border-radius: 11px;
-    padding: 6px 12px;
-}
-
-.ms-counter-icon { font-size: 15px; }
-
-.ms-counter-value {
-    font-family: Consolas, Menlo, monospace;
-    font-size: 19px;
-    font-weight: 700;
-    color: var(--ms-counter-mines-color);
-    font-variant-numeric: tabular-nums;
-    min-width: 3ch;
-    text-align: center;
-    text-shadow: var(--ms-counter-value-glow);
-}
-
-.ms-counter:last-child .ms-counter-value { color: var(--ms-counter-timer-color); text-shadow: var(--ms-counter-counter-value-glow); }
-
-.ms-face {
-    width: 48px;
-    height: 48px;
-    flex-shrink: 0;
-    font-size: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--ms-face-bg);
-    border: var(--ms-face-border);
-    border-radius: 13px;
-    cursor: pointer;
-    transition: transform 0.1s, background 0.15s;
-    font-family: inherit;
-}
-
-@media (hover: hover) {
-    .ms-face:hover { background: var(--ms-face-hover-bg); }
-}
-.ms-face:active { transform: scale(0.9); }
-
-/* ── 难度行 ── */
-
-.ms-diff-row {
-    width: 100%;
-    display: flex;
-    gap: 6px;
-    align-items: center;
-    padding-bottom: 10px;
-}
-
-.ms-diff {
-    flex: 1;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--tok-text-dim);
-    background: var(--ms-diff-bg);
-    border: var(--ms-diff-border);
-    border-radius: 10px;
-    padding: 8px 6px;
-    cursor: pointer;
-    transition: background 0.15s, color 0.15s;
-}
-
-.ms-diff:hover { background: var(--ms-diff-hover-bg); color: var(--tok-text); }
-
-.ms-diff.active {
-    color: var(--tok-on-accent);
-    background: var(--ms-diff-active-bg);
-    border-color: transparent;
-    box-shadow: var(--ms-diff-active-shadow);
-}
-
-.ms-flagmode {
-    width: 40px;
-    height: 36px;
-    flex: 0 0 40px;
-    border-radius: 10px;
-    filter: grayscale(1) opacity(0.5);
-    font-size: 16px;
-}
-
-.ms-flagmode.active {
-    filter: none;
-    background: var(--ms-flagmode-active-bg);
-    border-color: var(--ms-flagmode-active-border);
-}
-
-/* ── 棋盘 ── */
-
-.ms-board-wrap {
-    position: relative;
-    width: fit-content;
-    max-width: 100%;
-    margin: 0 auto;
-    overflow: auto;
-    border-radius: 16px;
-    background: var(--ms-board-wrap-bg);
-    border: var(--ms-board-wrap-border);
-    box-shadow: var(--ms-board-wrap-shadow);
-    scrollbar-width: thin;
-    -webkit-overflow-scrolling: touch;
-}
-
-/* 暂停遮罩：覆盖棋盘，防偷看 + 防误触 */
-.ms-pause-overlay {
-    position: absolute;
-    inset: 0;
-    z-index: 30;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    background: var(--ms-pause-overlay-bg);
-    border-radius: 16px;
-    cursor: pointer;
-    text-align: center;
-    padding: 12px;
-}
-
-.ms-pause-title {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--tok-text);
-}
-
-.ms-pause-hint {
-    font-size: 13px;
-    color: var(--ms-pause-hint-text);
-}
-
-.ms-board {
-    display: grid;
-    gap: var(--ms-gap, 2px);
-    padding: var(--ms-gap, 2px);
-    margin: 0 auto;
-    width: max-content;
-    touch-action: manipulation;
-}
-
-.ms-cell {
-    width: var(--ms-cell, 30px);
-    height: var(--ms-cell, 30px);
-    border: none;
-    border-radius: 22%;
-    font-family: inherit;
-    font-size: calc(var(--ms-cell, 30px) * 0.52);
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    background: var(--ms-cell-bg);
-    box-shadow: var(--ms-cell-shadow);
-    color: transparent;
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-touch-callout: none;
-    padding: 0;
-    line-height: 1;
-    transition: filter 0.1s;
-}
-
-.ms-cell:not(.revealed, .boom):hover { filter: brightness(1.25); }
-.ms-cell:not(.revealed):active { filter: brightness(0.85); }
-
-/* 键盘焦点环画在格子内侧：格距只有 2px，外描边会被相邻格盖住 */
-.ms-cell:focus-visible {
-    outline: 2px solid var(--tok-focus);
-    outline-offset: -2px;
-}
-
-.ms-cell.flagged { color: initial; }
-
-.ms-cell.revealed {
-    background: var(--ms-cell-revealed-bg);
-    box-shadow: var(--ms-cell-revealed-shadow);
-    cursor: default;
-    animation: ms-reveal 0.14s ease-out;
-}
-
-@keyframes ms-reveal {
-    from { transform: scale(0.82); }
-    to { transform: scale(1); }
-}
-
-/* 数字配色（深色主题提亮版） */
-.ms-cell.n1 { color: var(--ms-cell-n1-text); }
-.ms-cell.n2 { color: var(--ms-cell-n2-text); }
-.ms-cell.n3 { color: var(--tok-danger); }
-.ms-cell.n4 { color: var(--ms-cell-n4-text); }
-.ms-cell.n5 { color: var(--ms-cell-n5-text); }
-.ms-cell.n6 { color: var(--ms-cell-n6-text); }
-.ms-cell.n7 { color: var(--tok-text); }
-.ms-cell.n8 { color: var(--tok-text-dim); }
-
-.ms-cell.flagged { background: var(--ms-cell-flagged-bg); }
-
-.ms-cell.mine-shown { color: initial; background: var(--ms-cell-mine-shown-bg); }
-
-.ms-cell.boom {
-    color: initial;
-    background: var(--ms-cell-boom-bg);
-    box-shadow: var(--ms-cell-boom-shadow);
-    animation: ms-boom 0.35s ease-out;
-}
-
-@keyframes ms-boom {
-    0% { transform: scale(0.5); }
-    60% { transform: scale(1.22); }
-    100% { transform: scale(1); }
-}
-
-.ms-cell.wrong-flag {
-    color: initial;
-    background: var(--ms-cell-wrong-flag-bg);
-    text-decoration: line-through;
-}
-
-.ms-hint {
-    min-height: 18px;
-    padding: 8px 0 4px;
-    font-size: 11.5px;
-    color: var(--ms-hint-text);
-    text-align: center;
-    letter-spacing: 0.04em;
-}
-
-/* ── 结算浮层 ── */
-
-.ms-result {
-    position: fixed;
-    inset: 0;
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--ms-result-bg);
-    backdrop-filter: blur(8px);
-    padding: 16px;
-}
-
-.ms-result-card {
-    width: 100%;
-    max-width: 360px;
-    max-height: calc(100vh - 32px);
-    overflow-y: auto;
-    scrollbar-width: none;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    background: var(--ms-result-card-bg);
-    border: var(--ms-result-card-border);
-    border-radius: 20px;
-    padding: 22px 18px 18px;
-    text-align: center;
-    box-shadow: var(--ms-result-card-shadow);
-    animation: ms-card-in 0.28s ease-out;
-}
-
-.ms-result-card::-webkit-scrollbar { display: none; }
-
-@keyframes ms-card-in {
-    from { transform: scale(0.9) translateY(14px); opacity: 0; }
-    to { transform: scale(1) translateY(0); opacity: 1; }
-}
-
-.ms-result-title { font-size: 26px; font-weight: 800; }
-
-.ms-result-title.win {
-    background: var(--ms-result-title-win-bg);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.ms-result-title.lose { color: var(--tok-danger); }
-
-.ms-result-time {
-    font-size: 44px;
-    font-weight: 800;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-}
-
-.ms-result-best { font-size: 13.5px; color: var(--tok-text-dim); font-variant-numeric: tabular-nums; min-height: 17px; }
-
-/* ── 排行榜 ── */
-
-.ms-lb {
-    background: var(--ms-lb-bg);
-    border: var(--ms-lb-border);
-}
-
-.ms-lb-row.ms-lb-top1 { background: var(--ms-lb-row-lb-top1-bg); }
-.ms-lb-row.ms-lb-top2 { background: var(--ms-lb-row-lb-top2-bg); }
-.ms-lb-row.ms-lb-top3 { background: var(--ms-lb-row-lb-top3-bg); }
-
-.ms-username {
-    background: var(--ms-username-bg);
-    border: var(--ms-username-border);
-}
-
-.ms-username:focus { border-color: var(--ms-username-focus-border); }
-
-.ms-btn-row {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-top: 2px;
-}
-
-.ms-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--tok-text);
-    background: var(--ms-btn-bg);
-    border: var(--ms-btn-border);
-    border-radius: 13px;
-    padding: 11px 18px;
-    cursor: pointer;
-    transition: transform 0.12s, background 0.15s;
-}
-
-.ms-btn:hover { background: var(--ms-btn-hover-bg); }
-.ms-btn:active { transform: scale(0.96); }
-
-.ms-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
-
-.ms-btn-primary {
-    background: var(--ms-btn-primary-bg);
-    border: none;
-    box-shadow: var(--ms-btn-primary-shadow);
-}
-
-.ms-btn-ghost { background: transparent; color: var(--tok-text-dim); }
-
-.ms-btn-big { font-size: 16px; padding: 14px 34px; }
-
-/* ── 开始界面 ── */
-
-/* 顶栏压在全屏开始层之上（仍低于结算浮层 z 20）：声音开关只在顶栏，开局前得点得到。
-   开始层内容从顶栏下沿（topbar-clearance.js 实测）排起，不被顶栏挡住。 */
-.ms-topbar {
-    position: relative;
-    z-index: 16;
-}
-
-/* 全屏开始层上方继续露出 Home / 本地化游戏名 / Sound，仅隐藏局内暂停钮。
-   状态与笑脸已移进棋盘舞台，不再遮挡游戏名；visibility 不改变顶栏高度。 */
-.ms-shell:has(#ms-start:not(.hidden)) #ms-btn-pause {
-    visibility: hidden;
-}
-
-.ms-start {
-    position: fixed;
-    inset: 0;
-    z-index: 15;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: safe center;
-    gap: 12px;
-    padding: calc(var(--game-topbar-bottom, 0px) + 16px) 20px 24px;
-    overflow-y: auto;
-    scrollbar-width: none;
-    text-align: center;
-    background:
-        var(--ms-start-bg);
-}
-
-.ms-start::-webkit-scrollbar { display: none; }
-
-.ms-title {
-    font-size: 38px;
-    font-weight: 800;
-    background: var(--ms-title-bg);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.ms-subtitle {
-    font-size: 13px;
-    color: var(--tok-text-mute);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    margin-top: -8px;
-    text-wrap: balance;
-}
-
-.ms-hero {
-    font-size: 54px;
-    line-height: 1;
-    margin-top: 8px; /* ms-bob 上浮 9px，不留余量火花会压到副标题 */
-    animation: ms-bob 1.8s ease-in-out infinite;
-}
-
-@keyframes ms-bob {
-    0%, 100% { transform: translateY(0) rotate(-6deg); }
-    50% { transform: translateY(-9px) rotate(6deg); }
-}
-
-.ms-howto {
-    font-size: 13.5px;
-    line-height: 1.65;
-    color: var(--tok-text-soft);
-    max-width: 340px;
-}
-
-.ms-best-grid {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
-.ms-best-chip {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--tok-text-dim);
-    background: var(--ms-best-chip-bg);
-    border: var(--ms-best-chip-border);
-    border-radius: 99px;
-    padding: 5px 12px;
-    font-variant-numeric: tabular-nums;
-}
-
-.ms-best-chip b { color: var(--tok-cyan); font-weight: 700; }
-
-/* ── 响应式 ── */
-
-@media (width <= 480px) {
-    .ms-face { width: 42px; height: 42px; font-size: 21px; }
-    .ms-counter { padding: 5px 9px; }
-    .ms-counter-value { font-size: 16px; }
-}
-
-/* 320px 级窄屏：顶栏（Home · 雷数 · 笑脸 · 计时 · 暂停 · 声音）差几 px 就折成两行 */
-@media (width <= 360px) {
-    .ms-topbar-center { gap: 4px; }
-    .ms-counter { gap: 3px; padding: 5px 6px; }
-    .ms-counter-icon { font-size: 13px; }
-    .ms-counter-value { font-size: 15px; }
-    .ms-face { width: 38px; height: 38px; font-size: 19px; }
-    .ms-diff { font-size: 12px; padding: 7px 4px; }
-    .ms-title { font-size: 30px; }
+@layer pages {
+    /* theme:begin vars — 由 tools/generators/theme-varize.mjs 生成：深色 = 原值；浅色在下一块，需人工校准 */
+    :root {
+        --ms-body-bg: radial-gradient(ellipse 75% 45% at 50% -10%, rgb(64, 184, 255, 0.10), transparent),
+            linear-gradient(160deg, var(--tok-bg) 0%, var(--tok-bg-2) 55%, #101a2b 100%);
+        --ms-counter-bg: rgb(0, 0, 0, 0.35);
+        --ms-counter-border: 1px solid rgb(255, 255, 255, 0.09);
+        --ms-counter-value-glow: 0 0 12px rgb(255, 107, 122, 0.45);
+        --ms-counter-counter-value-glow: 0 0 12px rgb(64, 216, 255, 0.45);
+        --ms-counter-mines-color: var(--tok-danger);
+        --ms-counter-timer-color: var(--tok-cyan);
+        --ms-face-bg: rgb(255, 255, 255, 0.07);
+        --ms-face-border: 1px solid rgb(255, 255, 255, 0.14);
+        --ms-face-hover-bg: rgb(255, 255, 255, 0.13);
+        --ms-diff-bg: rgb(255, 255, 255, 0.05);
+        --ms-diff-border: 1px solid rgb(255, 255, 255, 0.1);
+        --ms-diff-hover-bg: rgb(255, 255, 255, 0.1);
+        --ms-diff-active-bg: linear-gradient(120deg, #40b8ff, #40e0ff);
+        --ms-diff-active-shadow: 0 4px 16px rgb(64, 184, 255, 0.35);
+        --ms-flagmode-active-bg: rgb(255, 107, 122, 0.16);
+        --ms-flagmode-active-border: rgb(255, 107, 122, 0.45);
+        --ms-board-wrap-bg: rgb(0, 0, 0, 0.28);
+        --ms-board-wrap-border: 1px solid rgb(255, 255, 255, 0.1);
+        --ms-board-wrap-shadow: 0 14px 40px rgb(0, 0, 0, 0.4), inset 0 0 30px rgb(0, 0, 0, 0.25);
+        --ms-pause-overlay-bg: rgb(5, 8, 20, 0.96);
+        --ms-pause-hint-text: rgb(232, 236, 255, 0.65);
+        --ms-cell-bg: linear-gradient(150deg, #2c3564, #232b52);
+        --ms-cell-shadow: inset 0 1px 0 rgb(255, 255, 255, 0.12), 0 2px 3px rgb(0, 0, 0, 0.3);
+        --ms-cell-revealed-bg: rgb(255, 255, 255, 0.055);
+        --ms-cell-revealed-shadow: inset 0 0 0 1px rgb(255, 255, 255, 0.04);
+        --ms-cell-n1-text: #58a6ff;
+        --ms-cell-n2-text: #3fd97c;
+        --ms-cell-n4-text: #b48cff;
+        --ms-cell-n5-text: #ffb454;
+        --ms-cell-n6-text: #2dd4d4;
+        --ms-cell-flagged-bg: linear-gradient(150deg, #3a3260, #2b2550);
+        --ms-cell-mine-shown-bg: rgb(255, 107, 122, 0.12);
+        --ms-cell-boom-bg: radial-gradient(circle at 50% 45%, #ff5a3c, #b91c2e);
+        --ms-cell-boom-shadow: 0 0 18px rgb(255, 90, 60, 0.75);
+        --ms-cell-wrong-flag-bg: rgb(255, 107, 122, 0.28);
+        --ms-hint-text: #7c88b8;
+        --ms-result-bg: rgb(5, 6, 15, 0.72);
+        --ms-result-card-bg: rgb(13, 17, 38, 0.96);
+        --ms-result-card-border: 1px solid rgb(255, 255, 255, 0.12);
+        --ms-result-card-shadow: 0 24px 70px rgb(0, 0, 0, 0.6);
+        --ms-result-title-win-bg: linear-gradient(120deg, #3fd97c, #40e0ff);
+        --ms-lb-bg: rgb(255, 255, 255, 0.045);
+        --ms-lb-border: 1px solid rgb(255, 255, 255, 0.1);
+        --ms-lb-row-lb-top1-bg: rgb(252, 211, 77, 0.14);
+        --ms-lb-row-lb-top2-bg: rgb(203, 213, 225, 0.10);
+        --ms-lb-row-lb-top3-bg: rgb(64, 184, 255, 0.12);
+        --ms-username-bg: rgb(255, 255, 255, 0.07);
+        --ms-username-border: 1px solid rgb(255, 255, 255, 0.14);
+        --ms-username-focus-border: rgb(64, 184, 255, 0.5);
+        --ms-btn-bg: rgb(255, 255, 255, 0.08);
+        --ms-btn-border: 1px solid rgb(255, 255, 255, 0.14);
+        --ms-btn-hover-bg: rgb(255, 255, 255, 0.14);
+        --ms-btn-primary-bg: linear-gradient(120deg, #40b8ff, #2dd4d4);
+        --ms-btn-primary-shadow: 0 8px 24px rgb(64, 184, 255, 0.35);
+        --ms-start-bg: radial-gradient(ellipse 75% 45% at 50% -10%, rgb(64, 184, 255, 0.12), transparent),
+            linear-gradient(160deg, var(--tok-bg) 0%, var(--tok-bg-2) 55%, #101a2b 100%);
+        --ms-title-bg: linear-gradient(120deg, #40b8ff, #2dd4d4 55%, #3fd97c);
+        --ms-best-chip-bg: rgb(255, 255, 255, 0.05);
+        --ms-best-chip-border: 1px solid rgb(255, 255, 255, 0.1);
+    }
+    /* theme:end vars */
+
+    /* theme:begin light */
+    :root[data-theme="light"] {
+        --ms-body-bg: radial-gradient(ellipse 75% 45% at 50% -10%, rgb(64, 184, 255, 0.1), transparent),
+            linear-gradient(160deg, var(--tok-bg) 0%, var(--tok-bg-2) 55%, #ebeef2 100%);
+        --ms-counter-bg: rgb(15, 23, 42, 0.087);
+        --ms-counter-border: 1px solid rgb(15, 23, 42, 0.099);
+        --ms-counter-value-glow: none;
+        --ms-counter-counter-value-glow: none;
+        /* 顶栏计数器在 16px 下须 ≥4.5:1；浅色 --tok-danger / --tok-cyan 在半透明计数框上只有 ~3–3.6:1 */
+        --ms-counter-mines-color: #a3283a;
+        --ms-counter-timer-color: #05607f;
+        --ms-face-bg: rgb(255, 255, 255, 0.76);
+        --ms-face-border: 1px solid rgb(15, 23, 42, 0.154);
+        --ms-face-hover-bg: rgb(255, 255, 255, 0.94);
+        --ms-diff-bg: rgb(255, 255, 255, 0.7);
+        --ms-diff-border: 1px solid rgb(15, 23, 42, 0.11);
+        --ms-diff-hover-bg: rgb(255, 255, 255, 0.85);
+        --ms-diff-active-shadow: 0 4px 16px rgb(15, 23, 42, 0.122);
+        --ms-board-wrap-bg: rgb(15, 23, 42, 0.07);
+        --ms-board-wrap-border: 1px solid rgb(15, 23, 42, 0.11);
+        --ms-board-wrap-shadow: 0 14px 40px rgb(15, 23, 42, 0.14), inset 0 0 30px rgb(15, 23, 42, 0.087);
+        --ms-pause-overlay-bg: rgb(228, 233, 243, 0.96);
+        --ms-pause-hint-text: rgb(15, 23, 42, 0.8);
+        --ms-cell-bg: linear-gradient(150deg, #d4d7e2, #d8dbe5);
+        --ms-cell-shadow: inset 0 1px 0 rgb(15, 23, 42, 0.042), 0 2px 3px rgb(15, 23, 42, 0.105);
+        --ms-cell-revealed-bg: rgb(255, 255, 255, 0.715);
+        --ms-cell-revealed-shadow: inset 0 0 0 1px rgb(15, 23, 42, 0.04);
+        --ms-cell-n1-text: #0f60bd;
+        --ms-cell-n2-text: #22aa58;
+        --ms-cell-n4-text: #4c0fbd;
+        --ms-cell-n5-text: #bd710f;
+        --ms-cell-n6-text: #23a9a9;
+        --ms-cell-flagged-bg: linear-gradient(150deg, #d8d6e1, #dbd9e5);
+        --ms-cell-boom-shadow: 0 0 18px rgb(15, 23, 42, 0.2);
+        --ms-hint-text: #485484;
+        --ms-result-bg: rgb(15, 23, 42, 0.32);
+        --ms-result-card-bg: rgb(255, 255, 255, 0.98);
+        --ms-result-card-border: 1px solid rgb(15, 23, 42, 0.132);
+        --ms-result-card-shadow: 0 24px 70px rgb(15, 23, 42, 0.2);
+        --ms-lb-bg: rgb(255, 255, 255, 0.685);
+        --ms-lb-border: 1px solid rgb(15, 23, 42, 0.11);
+        --ms-lb-row-lb-top2-bg: rgb(203, 213, 225, 0.1);
+        --ms-username-bg: rgb(255, 255, 255, 0.76);
+        --ms-username-border: 1px solid rgb(15, 23, 42, 0.154);
+        --ms-btn-bg: rgb(255, 255, 255, 0.79);
+        --ms-btn-border: 1px solid rgb(15, 23, 42, 0.154);
+        --ms-btn-hover-bg: rgb(255, 255, 255, 0.95);
+        --ms-btn-primary-shadow: 0 8px 24px rgb(15, 23, 42, 0.122);
+        --ms-start-bg: radial-gradient(ellipse 75% 45% at 50% -10%, rgb(64, 184, 255, 0.12), transparent),
+            linear-gradient(160deg, var(--tok-bg) 0%, var(--tok-bg-2) 55%, #ebeef2 100%);
+        --ms-best-chip-bg: rgb(255, 255, 255, 0.7);
+        --ms-best-chip-border: 1px solid rgb(15, 23, 42, 0.11);
+    }
+    /* theme:end light */
+
+    body {
+        background:
+            var(--ms-body-bg);
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        color: var(--tok-text);
+    }
+
+    /* ── 顶栏 ── */
+
+    .ms-counter {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--ms-counter-bg);
+        border: var(--ms-counter-border);
+        border-radius: 11px;
+        padding: 6px 12px;
+    }
+
+    .ms-counter-icon { font-size: 15px; }
+
+    .ms-counter-value {
+        font-family: Consolas, Menlo, monospace;
+        font-size: 19px;
+        font-weight: 700;
+        color: var(--ms-counter-mines-color);
+        font-variant-numeric: tabular-nums;
+        min-width: 3ch;
+        text-align: center;
+        text-shadow: var(--ms-counter-value-glow);
+    }
+
+    .ms-counter:last-child .ms-counter-value { color: var(--ms-counter-timer-color); text-shadow: var(--ms-counter-counter-value-glow); }
+
+    .ms-face {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        font-size: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--ms-face-bg);
+        border: var(--ms-face-border);
+        border-radius: 13px;
+        cursor: pointer;
+        transition: transform 0.1s, background 0.15s;
+        font-family: inherit;
+    }
+
+    @media (hover: hover) {
+        .ms-face:hover { background: var(--ms-face-hover-bg); }
+    }
+    .ms-face:active { transform: scale(0.9); }
+
+    /* ── 难度行 ── */
+
+    .ms-diff-row {
+        width: 100%;
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        padding-bottom: 10px;
+    }
+
+    .ms-diff {
+        flex: 1;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--tok-text-dim);
+        background: var(--ms-diff-bg);
+        border: var(--ms-diff-border);
+        border-radius: 10px;
+        padding: 8px 6px;
+        cursor: pointer;
+        transition: background 0.15s, color 0.15s;
+    }
+
+    .ms-diff:hover { background: var(--ms-diff-hover-bg); color: var(--tok-text); }
+
+    .ms-diff.active {
+        color: var(--tok-on-accent);
+        background: var(--ms-diff-active-bg);
+        border-color: transparent;
+        box-shadow: var(--ms-diff-active-shadow);
+    }
+
+    .ms-flagmode {
+        width: 40px;
+        height: 36px;
+        flex: 0 0 40px;
+        border-radius: 10px;
+        filter: grayscale(1) opacity(0.5);
+        font-size: 16px;
+    }
+
+    .ms-flagmode.active {
+        filter: none;
+        background: var(--ms-flagmode-active-bg);
+        border-color: var(--ms-flagmode-active-border);
+    }
+
+    /* ── 棋盘 ── */
+
+    .ms-board-wrap {
+        position: relative;
+        width: fit-content;
+        max-width: 100%;
+        margin: 0 auto;
+        overflow: auto;
+        border-radius: 16px;
+        background: var(--ms-board-wrap-bg);
+        border: var(--ms-board-wrap-border);
+        box-shadow: var(--ms-board-wrap-shadow);
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* 暂停遮罩：覆盖棋盘，防偷看 + 防误触 */
+    .ms-pause-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 30;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--ms-pause-overlay-bg);
+        border-radius: 16px;
+        cursor: pointer;
+        text-align: center;
+        padding: 12px;
+    }
+
+    .ms-pause-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--tok-text);
+    }
+
+    .ms-pause-hint {
+        font-size: 13px;
+        color: var(--ms-pause-hint-text);
+    }
+
+    .ms-board {
+        display: grid;
+        gap: var(--ms-gap, 2px);
+        padding: var(--ms-gap, 2px);
+        margin: 0 auto;
+        width: max-content;
+        touch-action: manipulation;
+    }
+
+    .ms-cell {
+        width: var(--ms-cell, 30px);
+        height: var(--ms-cell, 30px);
+        border: none;
+        border-radius: 22%;
+        font-family: inherit;
+        font-size: calc(var(--ms-cell, 30px) * 0.52);
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        background: var(--ms-cell-bg);
+        box-shadow: var(--ms-cell-shadow);
+        color: transparent;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+        padding: 0;
+        line-height: 1;
+        transition: filter 0.1s;
+    }
+
+    .ms-cell:not(.revealed, .boom):hover { filter: brightness(1.25); }
+    .ms-cell:not(.revealed):active { filter: brightness(0.85); }
+
+    /* 键盘焦点环画在格子内侧：格距只有 2px，外描边会被相邻格盖住 */
+    .ms-cell:focus-visible {
+        outline: 2px solid var(--tok-focus);
+        outline-offset: -2px;
+    }
+
+    .ms-cell.flagged { color: initial; }
+
+    .ms-cell.revealed {
+        background: var(--ms-cell-revealed-bg);
+        box-shadow: var(--ms-cell-revealed-shadow);
+        cursor: default;
+        animation: ms-reveal 0.14s ease-out;
+    }
+
+    @keyframes ms-reveal {
+        from { transform: scale(0.82); }
+        to { transform: scale(1); }
+    }
+
+    /* 数字配色（深色主题提亮版） */
+    .ms-cell.n1 { color: var(--ms-cell-n1-text); }
+    .ms-cell.n2 { color: var(--ms-cell-n2-text); }
+    .ms-cell.n3 { color: var(--tok-danger); }
+    .ms-cell.n4 { color: var(--ms-cell-n4-text); }
+    .ms-cell.n5 { color: var(--ms-cell-n5-text); }
+    .ms-cell.n6 { color: var(--ms-cell-n6-text); }
+    .ms-cell.n7 { color: var(--tok-text); }
+    .ms-cell.n8 { color: var(--tok-text-dim); }
+
+    .ms-cell.flagged { background: var(--ms-cell-flagged-bg); }
+
+    .ms-cell.mine-shown { color: initial; background: var(--ms-cell-mine-shown-bg); }
+
+    .ms-cell.boom {
+        color: initial;
+        background: var(--ms-cell-boom-bg);
+        box-shadow: var(--ms-cell-boom-shadow);
+        animation: ms-boom 0.35s ease-out;
+    }
+
+    @keyframes ms-boom {
+        0% { transform: scale(0.5); }
+        60% { transform: scale(1.22); }
+        100% { transform: scale(1); }
+    }
+
+    .ms-cell.wrong-flag {
+        color: initial;
+        background: var(--ms-cell-wrong-flag-bg);
+        text-decoration: line-through;
+    }
+
+    .ms-hint {
+        min-height: 18px;
+        padding: 8px 0 4px;
+        font-size: 11.5px;
+        color: var(--ms-hint-text);
+        text-align: center;
+        letter-spacing: 0.04em;
+    }
+
+    /* ── 结算浮层 ── */
+
+    .ms-result {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--ms-result-bg);
+        backdrop-filter: blur(8px);
+        padding: 16px;
+    }
+
+    .ms-result-card {
+        width: 100%;
+        max-width: 360px;
+        max-height: calc(100vh - 32px);
+        overflow-y: auto;
+        scrollbar-width: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        background: var(--ms-result-card-bg);
+        border: var(--ms-result-card-border);
+        border-radius: 20px;
+        padding: 22px 18px 18px;
+        text-align: center;
+        box-shadow: var(--ms-result-card-shadow);
+        animation: ms-card-in 0.28s ease-out;
+    }
+
+    .ms-result-card::-webkit-scrollbar { display: none; }
+
+    @keyframes ms-card-in {
+        from { transform: scale(0.9) translateY(14px); opacity: 0; }
+        to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .ms-result-title { font-size: 26px; font-weight: 800; }
+
+    .ms-result-title.win {
+        background: var(--ms-result-title-win-bg);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .ms-result-title.lose { color: var(--tok-danger); }
+
+    .ms-result-time {
+        font-size: 44px;
+        font-weight: 800;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .ms-result-best { font-size: 13.5px; color: var(--tok-text-dim); font-variant-numeric: tabular-nums; min-height: 17px; }
+
+    /* ── 排行榜 ── */
+
+    .ms-lb {
+        background: var(--ms-lb-bg);
+        border: var(--ms-lb-border);
+    }
+
+    .ms-lb-row.ms-lb-top1 { background: var(--ms-lb-row-lb-top1-bg); }
+    .ms-lb-row.ms-lb-top2 { background: var(--ms-lb-row-lb-top2-bg); }
+    .ms-lb-row.ms-lb-top3 { background: var(--ms-lb-row-lb-top3-bg); }
+
+    .ms-username {
+        background: var(--ms-username-bg);
+        border: var(--ms-username-border);
+    }
+
+    .ms-username:focus { border-color: var(--ms-username-focus-border); }
+
+    .ms-btn-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 2px;
+    }
+
+    .ms-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--tok-text);
+        background: var(--ms-btn-bg);
+        border: var(--ms-btn-border);
+        border-radius: 13px;
+        padding: 11px 18px;
+        cursor: pointer;
+        transition: transform 0.12s, background 0.15s;
+    }
+
+    .ms-btn:hover { background: var(--ms-btn-hover-bg); }
+    .ms-btn:active { transform: scale(0.96); }
+
+    .ms-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    .ms-btn-primary {
+        background: var(--ms-btn-primary-bg);
+        border: none;
+        box-shadow: var(--ms-btn-primary-shadow);
+    }
+
+    .ms-btn-ghost { background: transparent; color: var(--tok-text-dim); }
+
+    .ms-btn-big { font-size: 16px; padding: 14px 34px; }
+
+    /* ── 开始界面 ── */
+
+    /* 顶栏压在全屏开始层之上（仍低于结算浮层 z 20）：声音开关只在顶栏，开局前得点得到。
+       开始层内容从顶栏下沿（topbar-clearance.js 实测）排起，不被顶栏挡住。 */
+    .ms-topbar {
+        position: relative;
+        z-index: 16;
+    }
+
+    /* 全屏开始层上方继续露出 Home / 本地化游戏名 / Sound，仅隐藏局内暂停钮。
+       状态与笑脸已移进棋盘舞台，不再遮挡游戏名；visibility 不改变顶栏高度。 */
+    .ms-shell:has(#ms-start:not(.hidden)) #ms-btn-pause {
+        visibility: hidden;
+    }
+
+    .ms-start {
+        position: fixed;
+        inset: 0;
+        z-index: 15;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: safe center;
+        gap: 12px;
+        padding: calc(var(--game-topbar-bottom, 0px) + 16px) 20px 24px;
+        overflow-y: auto;
+        scrollbar-width: none;
+        text-align: center;
+        background:
+            var(--ms-start-bg);
+    }
+
+    .ms-start::-webkit-scrollbar { display: none; }
+
+    .ms-title {
+        font-size: 38px;
+        font-weight: 800;
+        background: var(--ms-title-bg);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .ms-subtitle {
+        font-size: 13px;
+        color: var(--tok-text-mute);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        margin-top: -8px;
+        text-wrap: balance;
+    }
+
+    .ms-hero {
+        font-size: 54px;
+        line-height: 1;
+        margin-top: 8px; /* ms-bob 上浮 9px，不留余量火花会压到副标题 */
+        animation: ms-bob 1.8s ease-in-out infinite;
+    }
+
+    @keyframes ms-bob {
+        0%, 100% { transform: translateY(0) rotate(-6deg); }
+        50% { transform: translateY(-9px) rotate(6deg); }
+    }
+
+    .ms-howto {
+        font-size: 13.5px;
+        line-height: 1.65;
+        color: var(--tok-text-soft);
+        max-width: 340px;
+    }
+
+    .ms-best-grid {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .ms-best-chip {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--tok-text-dim);
+        background: var(--ms-best-chip-bg);
+        border: var(--ms-best-chip-border);
+        border-radius: 99px;
+        padding: 5px 12px;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .ms-best-chip b { color: var(--tok-cyan); font-weight: 700; }
+
+    /* ── 响应式 ── */
+
+    @media (width <= 480px) {
+        .ms-face { width: 42px; height: 42px; font-size: 21px; }
+        .ms-counter { padding: 5px 9px; }
+        .ms-counter-value { font-size: 16px; }
+    }
+
+    /* 320px 级窄屏：顶栏（Home · 雷数 · 笑脸 · 计时 · 暂停 · 声音）差几 px 就折成两行 */
+    @media (width <= 360px) {
+        .ms-topbar-center { gap: 4px; }
+        .ms-counter { gap: 3px; padding: 5px 6px; }
+        .ms-counter-icon { font-size: 13px; }
+        .ms-counter-value { font-size: 15px; }
+        .ms-face { width: 38px; height: 38px; font-size: 19px; }
+        .ms-diff { font-size: 12px; padding: 7px 4px; }
+        .ms-title { font-size: 30px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .ms-btn, .ms-icon-btn, .ms-face, .ms-diff { transition: none; }
+    }
+
+    /* ── 桌面大屏（≥1024px）：更大的格子与结算面板 ── */
+    @media (width >= 1024px) {
+        .ms-counter { padding: 8px 14px; }
+        .ms-counter-value { font-size: 22px; }
+        .ms-face { width: 54px; height: 54px; font-size: 27px; }
+        .ms-diff { font-size: 14px; padding: 10px 8px; }
+        .ms-result-card { max-width: 460px; }
+        .ms-result-time { font-size: 52px; }
+    }
+
+    /* Touch hit-area expansion: keep visual size, guarantee >=44px tap target */
+
+    /* ── 统一骨架参数（默认值与公共骨架见 css/layout.css） ── */
+    .ms-shell {
+        --frame-max: 640px;
+        --frame-max-wide: 780px;
+    }
+
+    /* Keep the no-sidebar board page stacked when the shared desktop shell uses rows. */
+    .ms-main {
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     @layer accessibility {
         .ms-hero, .ms-result-card, .ms-cell.revealed, .ms-cell.boom { animation: none !important; }
     }
-    .ms-btn, .ms-icon-btn, .ms-face, .ms-diff { transition: none; }
-}
-
-/* ── 桌面大屏（≥1024px）：更大的格子与结算面板 ── */
-@media (width >= 1024px) {
-    .ms-counter { padding: 8px 14px; }
-    .ms-counter-value { font-size: 22px; }
-    .ms-face { width: 54px; height: 54px; font-size: 27px; }
-    .ms-diff { font-size: 14px; padding: 10px 8px; }
-    .ms-result-card { max-width: 460px; }
-    .ms-result-time { font-size: 52px; }
-}
-
-/* Touch hit-area expansion: keep visual size, guarantee >=44px tap target */
-
-/* ── 统一骨架参数（默认值与公共骨架见 css/layout.css） ── */
-.ms-shell {
-    --frame-max: 640px;
-    --frame-max-wide: 780px;
-}
-
-/* Keep the no-sidebar board page stacked when the shared desktop shell uses rows. */
-.ms-main {
-    flex-direction: column;
-    align-items: center;
-    gap: 0;
 }
 
 /* 局内状态归舞台：本页对 stage-status.css 共享骨架的补充（docs/contracts/chrome.md §1.1）。
-   必须留在 @layer contracts：要压过本页未分层的声明，且让位给后加载的 mobile-fit.css。 */
+   必须留在 @layer contracts：要压过本页 @layer pages 的声明，且让位给后加载的 mobile-fit.css。 */
 @layer contracts {
     /* 扫雷：经典雷数 / 笑脸重开 / 计时位于棋盘上方，随流占高度；
        暂停遮罩定位在棋盘区域，不能挡住笑脸按钮。 */
@@ -656,7 +661,6 @@ body {
     }
 
     .ms-board-hud .ms-counter {
-        gap: 5px;
         padding: 5px 8px !important;
     }
 
@@ -669,7 +673,6 @@ body {
 
     @media (width <= 360px) {
         .ms-board-hud .ms-counter {
-            gap: 3px;
             padding: 4px 5px !important;
         }
 
