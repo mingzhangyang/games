@@ -112,6 +112,10 @@ export function pickAiMove(board, color, level) {
     if (moves.length === 0) return null;
     if (moves.length === 1) return moves[0];
 
+    // 模块级标志：上一次困难搜索超时会把它留在 true，中等档随后每个走法都拿 0 分、
+    // 永远下第一个合法格 —— 必须在这里归零，而不是只在困难分支里
+    searchAborted = false;
+
     // 简单：60% 随机，40% 最多翻转
     if (level === 'easy') {
         if (Math.random() < 0.6) {
@@ -148,7 +152,6 @@ export function pickAiMove(board, color, level) {
     const maxDepth = empties <= 12 ? empties : 10;
     let bestMove = moves[0];
 
-    searchAborted = false;
     for (let depth = 2; depth <= maxDepth; depth++) {
         let iterBest = null;
         let alpha = -Infinity;
