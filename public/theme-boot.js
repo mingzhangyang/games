@@ -9,6 +9,23 @@
  *      生效主题真的变了才派发 window 事件 'theme:changed'（detail.theme）
  * 保持 ES5 语法：public/ 下的文件不经 Vite / legacy 插件转译。
  */
+
+/* 入口模块没加载成功时自动刷新一次（docs/traps.md「校验基础设施」）。
+ * Chromium 在 Service Worker 控制的页面上偶尔会取消刚发出的模块请求，整张模块图随之不执行，
+ * 页面停在静态 HTML、按钮全部没反应。<script> 的 error 只在「没取到」时触发，代码抛错不会，因此不掩盖 bug。
+ * 本次已经是刷新进来的就不再刷新，不会循环；离线时也不刷新。放在这里是因为它必须早于模块脚本注册。
+ */
+(function () {
+    window.addEventListener('error', function (e) {
+        var el = e && e.target;
+        if (!el || el.tagName !== 'SCRIPT' || el.type !== 'module' || !el.src) return;
+        if (el.src.indexOf(window.location.origin + '/') !== 0 || window.navigator.onLine === false) return;
+        var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        if (!nav || nav.type === 'reload') return;
+        window.location.reload();
+    }, true);
+}());
+
 (function () {
     var root = document.documentElement;
     var supportMeta = document.querySelector('meta[name="theme-support"]');

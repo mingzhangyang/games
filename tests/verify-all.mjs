@@ -48,7 +48,7 @@ const DIST_SUITE = new Set([
     'verify-tetris-landscape-play',
     'verify-shadow-loom-small-touch',
     'verify-sidebar-family',
-    'verify-chrome', 'verify-theme', 'verify-desktop-frame', 'verify-stats-drawer', 'verify-immersive',
+    'verify-chrome', 'verify-theme', 'verify-desktop-frame', 'verify-stats-drawer', 'verify-immersive', 'verify-module-recovery',
     'verify-start-menus', 'smoke-index', 'smoke-carrot-pull', 'smoke-needle-awn', 'smoke-tower-defense',
     'smoke-sword-flight', 'smoke-reversi', 'verify-topbar-overflow', 'verify-contextual-restart', 'verify-scoreboard-results',
     'smoke-scoreboard-dialog', 'verify-scoreboard-embedded-batch', 'verify-scoreboard-daily-batch',

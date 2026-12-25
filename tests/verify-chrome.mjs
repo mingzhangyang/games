@@ -30,7 +30,7 @@ import puppeteer from 'puppeteer-core';
 import { CHROME_PATH, LAUNCH_ARGS } from './lib/browser.mjs';
 import { keepPage, exitIfNoPages } from './lib/page-filter.mjs';
 import { registry } from './lib/registry.mjs';
-import { watchBoot } from './lib/page-boot.mjs';
+import { watchBoot, chromeBooted } from './lib/page-boot.mjs';
 
 const CHROME = CHROME_PATH;
 const args = process.argv.slice(2);
@@ -92,9 +92,7 @@ for (const vp of [{ tag: 'M390', w: 390, h: 844 }, { tag: 'D1280', w: 1280, h: 9
                 await page.close();
                 continue;
             }
-            // 顶栏 title 只由 bindChrome 写入（静态 HTML 没有），有了它就说明启动代码跑过了
-            await boot.ready(() => !!document.querySelector('[data-chrome="sound"]')?.title
-                && !!document.querySelector('.game-footer-hint')?.textContent.trim());
+            await boot.ready(chromeBooted);
 
             if (errs.length) fail(name, vp.tag, lang, `pageerror: ${errs.join(' | ')}`);
 

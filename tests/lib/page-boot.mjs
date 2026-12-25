@@ -8,8 +8,11 @@
 //       await boot.ready(() => 就绪条件);      // 在页面里求值；到时返回 false，不抛错，由断言判失败
 //       if (有断言失败) console.log(await boot.report());
 //
-// 就绪条件只回答「启动代码跑过没有」（例如静态 HTML 里没有的 title 已写入），不要写成断言的期望值，
+// 就绪条件只回答「启动代码跑过没有」（用静态 HTML 里没有、只由启动代码写入的东西），不要写成断言的期望值，
 // 否则文案错误会被等成超时。
+/** 顶栏已由启动代码接管：aria-pressed 只由 bindChrome 写。title / aria-label 不能用，多数页面的静态 HTML 就有。 */
+export const chromeBooted = () => !!document.querySelector('[data-chrome="sound"]')?.hasAttribute('aria-pressed');
+
 const TIMEOUT = 5000;
 const MAX_FULL_WAITS = 5;   // 整站都起不来时不再逐页等满，避免撞上单步上限、丢掉失败清单
 let timeouts = 0;
