@@ -138,7 +138,7 @@
   的浅色画布底改回深色，截图版检查照样全绿（2026-09-25 实测）。改为直接读画布位图（`getImageData`）。
 - **很暗的高饱和色（夜蓝 `#080d24`）曾被 `theme-varize` 当成「强调色」原样保留**，circuit 的浅色页底因此
   四周发黑。启发式已改为亮度 < 0.2 一律调浅；未校准的文件可用 `--reset-light` 重出初稿。
-- **页面 CSS 里 `body { background: … !important }`**（science-showcase 就有）会盖掉令牌，
+- **页面 CSS 里 `body { background: … !important }`**会盖掉令牌（science-showcase 的背景在 `@layer showcase`，同样压过页面，已改用变量），
   迁移时必须改成变量。
 - **`theme-varize` 把变量定义在 `:root` 上**：若某个值里引用了会在更深元素上被覆盖的变量（tetris 的
   `body.rainbow-theme` 覆盖 `--primary-color`），收编后它会在 `:root` 就被求值、冻结成非彩虹色。

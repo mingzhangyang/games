@@ -682,7 +682,7 @@ html.game-reset * {
 /* ── W5a: result-overlay score and topbar action counter surfaces ──
    All geometry, glass opacity and glow strength have one owner.
    Only the color hue/stroke follows each game's tokens.
-   Five Science Showcase pages retain P0 !important materials. */
+   Five Science Showcase pages override the materials in @layer showcase. */
 @layer components {
     .game-over-score {
         font-size: 42px;

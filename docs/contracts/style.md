@@ -66,7 +66,7 @@ W5a 结算结果与 HUD 的视觉基线由 `game-over-score` /
 游戏只能通过 `--game-over-glow-hue`、`--game-cut-surface`、
 `--game-cut-stroke-color`、`--game-cut-value-color` 选择主题颜色或明暗面板。
 不再留下页面级 `text-shadow`、`background`、`border` 几何规则；
-Science Showcase P0 的特殊展示材质仍冻结。见 `layout.md` §1.1.4。
+Science Showcase 的特殊展示材质仍保留，声明在 `@layer showcase`。见 `layout.md` §1.1.4。
 
 W5b 侧栏与通关星级标题也采用单一 owner：`game-side-records` /
 `game-side-row`、`game-side-legend` / `game-legend-row` /
@@ -203,8 +203,9 @@ Ripple Duet 只用 `--game-legend-text-color` 按主题表达图例文字颜色�
 - ⚠️ `!important` 的层序是反的：越早声明的层越强。页面里的 `!important` 会压过 `contracts` 的 `!important`，
   所以给旧文件分层前要逐个核对。
 - 共享层（`@layer contracts`）用普通声明就能压过页面样式，不要加 `!important`。现存例外只有：控制显隐的规则
-  （`.hidden`、`[hidden]`、顶栏溢出菜单）、菜单期间的画布 `height: auto`（脚本写了行内高度），以及 Science Showcase
-  的材质（在更早的 `components` 层，见 `layout.md`）。
+  （`.hidden`、`[hidden]`、顶栏溢出菜单）和菜单期间的画布 `height: auto`（脚本写了行内高度）。
+- `science-showcase.css` 分两层：默认值在 `components`，必须盖过页面的材质在 `showcase`（排在 `pages` 之后、
+  `contracts` 之前），同样用普通声明。只有减弱动效的 4 处 `!important` 留在 `components`。
 - JS 运行时插入的 `<style>` 也要包同一层（见 `src/games/math-rain/install-style.js`），否则会无视选择器优先级压过页面样式。
 - 守卫：`tests/verify-module-budgets.mjs`（离线）。规则漏写 `@layer` 或嵌套 `@layer` 即失败，没有例外名单。`layout.css` 是共享骨架，不在检查范围内；运行时插入的样式也不检查。
 
