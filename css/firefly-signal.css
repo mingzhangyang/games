@@ -475,7 +475,7 @@
        用真实左圆环 / 右信号组的固有宽度分配中间剩余空间，避免依赖固定
        bottom / max-width 常数：第三关八颗信号点与英文关卡名也不会相压。 */
     .fs-stage .fs-hud:not(.hidden) {
-        display: grid !important;
+        display: grid;
         grid-template-columns: max-content minmax(0, 1fr) max-content;
         column-gap: 8px;
     }
@@ -497,8 +497,8 @@
 
     @media (width <= 420px) {
         .fs-hud > #fs-level-pill {
-            font-size: 11px !important;
-            letter-spacing: 0.02em !important;
+            font-size: 11px;
+            letter-spacing: 0.02em;
         }
     }
 }

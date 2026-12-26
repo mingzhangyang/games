@@ -525,7 +525,7 @@
     @media (width <= 480px) {
         .sl-topbar-center {
             flex-wrap: nowrap;
-            gap: 4px !important;
+            gap: 4px;
         }
 
         .sl-brand {
@@ -556,13 +556,13 @@
     }
 
     .sl-toast {
-        top: 36px !important;
+        top: 36px;
     }
 
     /* 影织：#sl-target-btn 是有点击行为的舞台控件。菜单态不可点；
        原按钮 40px 视觉面 + ::after 触控扩展仍然有效。 */
     .sl-stage > #sl-target-btn {
-        position: absolute !important;
+        position: absolute;
         top: 8px;
         right: 8px;
         z-index: 6;

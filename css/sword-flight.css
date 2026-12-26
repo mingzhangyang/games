@@ -991,19 +991,19 @@
     }
 
     .sf-stage-status .sf-mode-badge {
-        margin-top: 0 !important;
+        margin-top: 0;
         white-space: nowrap;
     }
 
     .sf-in-hud {
-        padding-top: 60px !important;
+        padding-top: 60px;
     }
 
     .sf-realm-chip {
-        top: 60px !important;
+        top: 60px;
     }
 
     .sf-progress-wrap {
-        top: 94px !important;
+        top: 94px;
     }
 }

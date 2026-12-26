@@ -6,9 +6,8 @@
    上方是渐进增强的 sticky 筛选条（src/home/filter.js 绑定后才去掉 hidden）。P3 加最近玩过 / 新上线
    横排 / Daily Hub「更多每日」/ 页脚一行 Perks（docs/proposal-home-layout.md §4.2 / §4.4 / §4.5）。
 
-   附加特性样式表：全部规则在 @layer contracts，链接在 index.css 之后。只有要压过
-   unlayered 的 index.css 声明时才用 !important（分层 !important 与 <link> 顺序无关地胜出），
-   新增属性用普通声明。断言见 tests/verify-index-cards.mjs / verify-index-layout.mjs /
+   附加特性样式表：全部规则在 @layer contracts，链接在 index.css 之后。普通声明就能压过
+   index.css 的 @layer pages，不需要 !important。断言见 tests/verify-index-cards.mjs / verify-index-layout.mjs /
    smoke-index.mjs。
    ───────────────────────────────────────────── */
 
@@ -198,8 +197,8 @@
     }
 
     /* 渐进增强前隐藏：本层 .games-filter 的 display:flex 会盖过 UA 的 [hidden]，同层更高特异性压回去。
-       .games-cat 没有任何 display 声明，UA [hidden] 足够；卡片不靠 hidden 隐藏（冻结的
-       .game-card { display:flex } 只能用 !important 压，而本表在 main 上已冻结 !important 数量），
+       .games-cat 没有任何 display 声明，UA [hidden] 足够；卡片不靠 hidden 隐藏（index.css 的
+       .game-card { display:flex } 会盖过 UA 的 [hidden]），
        「每日」筛选把卡片移进分区里 hidden 的暂存 div，见 src/home/filter.js applyFilter()。 */
     .games-filter[hidden] {
         display: none;
@@ -296,7 +295,7 @@
 
     /* 桌面 / 平板：图标 + 标题行 / 两行简介 / 标签 + 箭头 */
     .card-body {
-        display: grid !important;
+        display: grid;
         grid-template-columns: 40px minmax(0, 1fr) auto;
         grid-template-rows: auto 1fr auto;
         grid-template-areas:
@@ -304,7 +303,7 @@
             "desc desc desc"
             "foot foot go";
         align-items: center;
-        gap: 10px 12px !important;
+        gap: 10px 12px;
     }
 
     .card-icon {
@@ -319,17 +318,17 @@
     .card-header {
         grid-area: head;
         flex-wrap: wrap;
-        gap: 4px 8px !important;
+        gap: 4px 8px;
         min-width: 0;
     }
 
     /* 只在空格处换行：冻结的 overflow-wrap:anywhere 在 390px 两列时把 Minesweeper 拆成 Minesweep/er */
     .card-title {
-        overflow-wrap: normal !important;
+        overflow-wrap: normal;
     }
 
     .game-card:hover .card-title {
-        color: var(--color-accent) !important;
+        color: var(--color-accent);
     }
 
     /* Keep status pills outside the line-clamped text. Clamping the whole
@@ -337,13 +336,13 @@
     .card-desc {
         grid-area: desc;
         align-self: start;
-        margin: 0 !important;
-        display: flex !important;
+        margin: 0;
+        display: flex;
         align-items: flex-start;
         gap: 6px;
         min-width: 0;
-        -webkit-line-clamp: none !important;
-        line-clamp: none !important;
+        -webkit-line-clamp: none;
+        line-clamp: none;
     }
 
     .card-chips {
@@ -437,31 +436,31 @@
     /* 宽桌面四列：1000px 上限在 1440 屏只排得下三列，两侧大片留白 */
     @media (width >= 1280px) {
         .games-section {
-            max-width: 1200px !important;
+            max-width: 1200px;
         }
     }
 
     /* 手机：单列横条（图标 | 标题 + 一行简介 | 箭头），约 68px 高；页脚标签隐藏 */
     @media (width <= 600px) {
         .games-grid {
-            grid-template-columns: 1fr !important;
-            gap: 8px !important;
+            grid-template-columns: 1fr;
+            gap: 8px;
         }
 
         .card-body {
-            padding: 12px 14px !important;
+            padding: 12px 14px;
             grid-template-columns: 36px minmax(0, 1fr) auto;
             grid-template-rows: auto auto;
             grid-template-areas:
                 "icon head go"
                 "icon desc go";
-            gap: 2px 12px !important;
+            gap: 2px 12px;
         }
 
         .card-icon {
-            width: 36px !important;
-            height: 36px !important;
-            font-size: 1.35em !important;
+            width: 36px;
+            height: 36px;
+            font-size: 1.35em;
         }
 
         .card-header {
@@ -475,8 +474,8 @@
         }
 
         .card-desc {
-            font-size: 0.8em !important;
-            line-height: 1.5 !important;
+            font-size: 0.8em;
+            line-height: 1.5;
         }
 
         .card-desc-text {
@@ -485,7 +484,7 @@
         }
 
         .card-footer {
-            display: none !important;
+            display: none;
         }
 
         .card-go {
@@ -498,12 +497,12 @@
     /* 超窄屏（≤360px）再收一点内距，让「标题 + 胶囊」在 360 宽整行放得下 */
     @media (width <= 360px) {
         .card-body {
-            padding: 12px !important;
-            column-gap: 10px !important;
+            padding: 12px;
+            column-gap: 10px;
         }
 
         .card-header {
-            gap: 6px !important;
+            gap: 6px;
         }
     }
 

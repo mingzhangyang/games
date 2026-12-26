@@ -460,12 +460,12 @@
     }
 
     .md-stage > .md-scene {
-        top: 52px !important;
+        top: 52px;
     }
 
     @media (width <= 480px) {
         .md-stage > .md-scene {
-            top: 46px !important;
+            top: 46px;
         }
     }
 
@@ -485,7 +485,7 @@
         }
 
         .md-stage > .md-scene.is-side {
-            top: 0 !important;
+            top: 0;
         }
     }
 }

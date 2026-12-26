@@ -826,6 +826,6 @@
     }
 
     .na-in-hud {
-        top: 58px !important;
+        top: 58px;
     }
 }

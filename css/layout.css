@@ -171,56 +171,55 @@ html.game-reset * {
 }
 
 /* Step 3: one shared title type scale. Only game names may ellipsize.
-   The legacy pages still have unlayered title declarations; these focused
-   important rules are the cascade boundary, not per-game fixes. */
+   Being in @layer contracts is what beats the pages' own title declarations. */
 @layer contracts {
     .game-topbar {
-        display: grid !important;
-        grid-template-columns: auto minmax(0, 1fr) auto !important;
-        column-gap: 12px !important;
-        align-items: center !important;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        column-gap: 12px;
+        align-items: center;
     }
 
     .game-topbar .game-topbar-center {
         min-width: 0;
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        justify-content: flex-start !important;
-        align-items: center !important;
-        text-align: left !important;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: center;
+        text-align: left;
     }
 
     .game-topbar .game-topbar-name,
     .game-topbar .game-topbar-name :is(span, div) {
-        font-family: var(--game-title-font, system-ui, -apple-system, "Segoe UI", sans-serif) !important;
-        font-size: 17px !important;
-        font-weight: 700 !important;
-        letter-spacing: 0 !important;
-        color: var(--game-title-color, var(--tok-text)) !important;
-        text-shadow: none !important;
-        background: none !important;
-        -webkit-text-fill-color: currentcolor !important;
-        background-clip: border-box !important;
-        -webkit-background-clip: border-box !important;
+        font-family: var(--game-title-font, system-ui, -apple-system, "Segoe UI", sans-serif);
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: 0;
+        color: var(--game-title-color, var(--tok-text));
+        text-shadow: none;
+        background: none;
+        -webkit-text-fill-color: currentcolor;
+        background-clip: border-box;
+        -webkit-background-clip: border-box;
     }
 
     .game-topbar .game-topbar-name {
         /* Text-overflow needs a text block, not an anonymous centered flex item. */
-        display: block !important;
+        display: block;
         flex: 0 1 auto;
-        min-width: 0 !important;
-        max-width: 100% !important;
-        overflow: hidden !important;
-        text-overflow: ellipsis !important;
-        white-space: nowrap !important;
-        text-align: left !important;
-        line-height: 1.2 !important;
-        padding: 0 !important;
-        border: 0 !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-        -webkit-mask-image: none !important;
-        mask-image: none !important;
+        min-width: 0;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        text-align: left;
+        line-height: 1.2;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        -webkit-mask-image: none;
+        mask-image: none;
     }
 
     .game-topbar .game-topbar-name > :is(span, div) {
@@ -232,15 +231,21 @@ html.game-reset * {
         white-space: nowrap;
         text-align: left;
         line-height: inherit;
-        padding: 0 !important;
+        padding: 0;
     }
 
     .game-topbar .game-topbar-name::before,
-    .game-topbar .game-topbar-name::after { content: none !important; }
+    .game-topbar .game-topbar-name::after { content: none; }
+
+    /* 沉浸式顶栏的默认几何。放在这里而不是文末的 immersive 段，好让后面的手机 / 桌面断点按顺序覆盖它 */
+    .game-shell--immersive > .game-topbar {
+        max-width: var(--frame-immersive-max);
+        padding: 6px max(10px, env(safe-area-inset-right, 0px)) 6px max(10px, env(safe-area-inset-left, 0px));
+    }
 
     @media (width <= 480px) {
         .game-topbar .game-topbar-name,
-        .game-topbar .game-topbar-name :is(span, div) { font-size: 16px !important; }
+        .game-topbar .game-topbar-name :is(span, div) { font-size: 16px; }
     }
 }
 
@@ -1087,11 +1092,11 @@ html.game-reset * {
        Both therefore expose Home/Sound at 10px from the viewport edge. */
     @layer contracts {
         .game-shell:not(.game-shell--immersive) > .game-topbar {
-            padding-inline: 2px !important;
-            padding-top: 4px !important;
+            padding-inline: 2px;
+            padding-top: 4px;
         }
 
-        .game-shell--immersive > .game-topbar { padding-top: 10px !important; }
+        .game-shell--immersive > .game-topbar { padding-top: 10px; }
 
     }
 
@@ -1197,10 +1202,10 @@ html.game-reset * {
         }
 
         .game-shell > .game-topbar {
-            width: min(1200px, calc(100vw - 80px)) !important;
-            max-width: 1200px !important;
-            align-self: center !important;
-            padding-inline: 12px !important;
+            width: min(1200px, calc(100vw - 80px));
+            max-width: 1200px;
+            align-self: center;
+            padding-inline: 12px;
         }
     }
     /*
@@ -1341,11 +1346,6 @@ html.game-reset * {
         max-width: none;
         padding: env(safe-area-inset-top, 0) 0 0;
         min-height: 100dvh;
-    }
-
-    .game-shell--immersive > .game-topbar {
-        max-width: var(--frame-immersive-max);
-        padding: 6px max(10px, env(safe-area-inset-right, 0px)) 6px max(10px, env(safe-area-inset-left, 0px));
     }
 
     .game-shell--immersive > .game-main {

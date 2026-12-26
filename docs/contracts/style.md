@@ -202,6 +202,9 @@ Ripple Duet 只用 `--game-legend-text-color` 按主题表达图例文字颜色�
   那会变成 `pages.accessibility` 这样的子层，优先级随之改变。
 - ⚠️ `!important` 的层序是反的：越早声明的层越强。页面里的 `!important` 会压过 `contracts` 的 `!important`，
   所以给旧文件分层前要逐个核对。
+- 共享层（`@layer contracts`）用普通声明就能压过页面样式，不要加 `!important`。现存例外只有：控制显隐的规则
+  （`.hidden`、`[hidden]`、顶栏溢出菜单）、菜单期间的画布 `height: auto`（脚本写了行内高度），以及 Science Showcase
+  的材质（在更早的 `components` 层，见 `layout.md`）。
 - JS 运行时插入的 `<style>` 也要包同一层（见 `src/games/math-rain/install-style.js`），否则会无视选择器优先级压过页面样式。
 - 守卫：`tests/verify-module-budgets.mjs`（离线）。规则漏写 `@layer` 或嵌套 `@layer` 即失败，没有例外名单。`layout.css` 是共享骨架，不在检查范围内；运行时插入的样式也不检查。
 
