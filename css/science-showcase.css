@@ -25,7 +25,6 @@ body.science-showcase {
     --showcase-overlay: rgb(10, 18, 28, 0.94);
     --showcase-overlay-dim: rgb(10, 18, 28, 0.78);
 
-    background: var(--showcase-bg) !important;
     color: var(--showcase-text);
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -104,15 +103,6 @@ body.science-theme-ripple {
     --showcase-title: #a4432c;
 }
 
-.science-showcase .game-topbar,
-.science-showcase .game-footer,
-.science-showcase .game-side-card,
-.science-showcase .game-drawer-panel {
-    background: var(--showcase-panel) !important;
-    border-color: var(--showcase-border) !important;
-    box-shadow: none !important;
-}
-
 .science-showcase .game-topbar {
     border-bottom: 1px solid var(--showcase-border);
 }
@@ -124,43 +114,6 @@ body.science-theme-ripple {
 .science-showcase .game-side-card {
     border-radius: var(--showcase-radius);
 }
-
-.science-showcase .game-topbar-center,
-.science-showcase .game-side-title,
-.science-showcase .game-drawer-title {
-    color: var(--showcase-text) !important;
-}
-
-.science-showcase .game-footer-hint,
-.science-showcase .game-side-text,
-.science-showcase .game-side-row,
-.science-showcase .game-drawer-body {
-    color: var(--showcase-text-soft) !important;
-}
-
-/* Solid headings: the theme belongs to the specimen and canvas, not the UI. */
-.science-showcase .cb-title,
-.science-showcase .ec-title,
-.science-showcase .md-title,
-.science-showcase .fv-title,
-.science-showcase .rd-title,
-.science-showcase .cb-overlay-title,
-.science-showcase .ec-overlay-title,
-.science-showcase .md-overlay-title,
-.science-showcase .fv-overlay-title,
-.science-showcase .rd-overlay-title {
-    background: none !important;
-    -webkit-background-clip: initial !important;
-    background-clip: initial !important;
-    -webkit-text-fill-color: currentcolor !important;
-    color: var(--showcase-text) !important;
-}
-
-.science-showcase .cb-title { color: var(--showcase-title, #b7e5e2) !important; }
-.science-showcase .ec-title { color: var(--showcase-title, #9ed9d7) !important; }
-.science-showcase .md-title { color: var(--showcase-title, #b7d9d5) !important; }
-.science-showcase .fv-title { color: var(--showcase-title, #f2bd69) !important; }
-.science-showcase .rd-title { color: var(--showcase-title, #e9b19d) !important; }
 
 /* One control contract: 44px minimum targets, quiet fill, clear focus ring.
    Icon buttons are excluded from the min-height: they stay square, and their
@@ -191,73 +144,14 @@ body.science-theme-ripple {
 .science-showcase .md-chip,
 .science-showcase .fv-chip,
 .science-showcase .rd-chip {
-    border: 1px solid var(--showcase-border-strong) !important;
-    border-radius: 9px !important;
-    background: var(--showcase-panel-raised) !important;
-    color: var(--showcase-text) !important;
-    box-shadow: none !important;
     transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease;
 }
 
-@media (hover: hover) {
-    .science-showcase .game-icon-btn:hover,
-    .science-showcase .game-btn:not(.game-action-btn--primary):hover,
-    .science-showcase .cb-mode:hover,
-    .science-showcase .ec-mode:hover,
-    .science-showcase .md-mode:hover,
-    .science-showcase .fv-mode:hover,
-    .science-showcase .rd-mode:hover,
-    .science-showcase .cb-chip:hover,
-    .science-showcase .ec-chip:hover,
-    .science-showcase .md-chip:hover,
-    .science-showcase .fv-chip:hover,
-    .science-showcase .rd-chip:hover {
-        background: var(--showcase-hover) !important;
-        border-color: var(--showcase-accent) !important;
-    }
-}
-
-/* Topbar controls keep the site-wide --tok-focus ring (chrome.md §1.6). */
 .science-showcase .game-icon-btn:where(:not(.game-topbar *)):focus-visible,
 .science-showcase button:where(:not(.game-topbar *)):focus-visible,
 .science-showcase a:where(:not(.game-topbar *)):focus-visible,
 .science-showcase input:focus-visible {
-    outline: 2px solid var(--showcase-focus) !important;
     outline-offset: 2px;
-}
-
-.science-showcase .cb-mode-daily,
-.science-showcase .ec-mode-daily,
-.science-showcase .md-mode-daily,
-.science-showcase .fv-mode-daily,
-.science-showcase .rd-mode-daily,
-.science-showcase .cb-btn-primary,
-.science-showcase .ec-btn-primary,
-.science-showcase .md-btn-primary,
-.science-showcase .fv-btn-primary,
-.science-showcase .rd-btn-primary {
-    background: var(--showcase-accent) !important;
-    border-color: var(--showcase-accent) !important;
-    color: var(--showcase-on-accent) !important;
-}
-
-.science-showcase .cb-btn-ghost,
-.science-showcase .ec-btn-ghost,
-.science-showcase .md-btn-ghost,
-.science-showcase .fv-btn-ghost,
-.science-showcase .rd-btn-ghost {
-    background: transparent !important;
-    color: var(--showcase-text-soft) !important;
-}
-
-.science-showcase .cb-cut-box,
-.science-showcase .ec-cut-box,
-.science-showcase .md-cut-box,
-.science-showcase .fv-cut-box,
-.science-showcase .rd-cut-box {
-    background: var(--showcase-cut-bg) !important;
-    border-color: var(--showcase-border) !important;
-    border-radius: 8px !important;
 }
 
 .science-showcase .cb-cut-value,
@@ -269,51 +163,7 @@ body.science-theme-ripple {
 .science-showcase [class*="par"],
 .science-showcase [id*="budget"],
 .science-showcase [id*="score"] {
-    font-family: SFMono-Regular, Consolas, "Liberation Mono", monospace !important;
     font-variant-numeric: tabular-nums;
-}
-
-.science-showcase .ec-pulse-btn,
-.science-showcase .md-action-btn {
-    background: var(--showcase-panel-raised) !important;
-    border: 1px solid var(--showcase-border-strong) !important;
-    box-shadow: var(--showcase-shadow) !important;
-}
-
-.science-showcase .ec-pulse-btn:hover,
-.science-showcase .md-action-btn:hover {
-    border-color: var(--showcase-accent) !important;
-}
-
-/* The page CSS gives these icons a dark ink meant for a bright cyan/gold
-   fill, so the showcase must set ink and fill together.  Secondary actions
-   stay matte with an accent icon; the primary action keeps a solid fill so
-   the two buttons never read as the same control. */
-.science-showcase .cb-stir-btn,
-.science-showcase .md-scan-btn,
-.science-showcase .fv-clear-btn {
-    color: var(--showcase-accent) !important;
-}
-
-.science-showcase .cb-run-btn,
-.science-showcase .md-gate-btn,
-.science-showcase .fv-run-btn {
-    background: var(--showcase-accent-strong) !important;
-    border-color: var(--showcase-accent-strong) !important;
-    color: var(--showcase-on-accent) !important;
-}
-
-.science-showcase .ec-pulse-btn {
-    background: var(--showcase-accent) !important;
-    border-color: var(--showcase-accent) !important;
-    color: var(--showcase-on-accent) !important;
-}
-
-.science-showcase .cb-run-btn:hover,
-.science-showcase .md-gate-btn:hover,
-.science-showcase .fv-run-btn:hover,
-.science-showcase .ec-pulse-btn:hover {
-    border-color: var(--showcase-focus) !important;
 }
 
 /* Icon + verb: icon-only round buttons left first-time players guessing
@@ -344,51 +194,16 @@ body.science-theme-ripple {
 
 .science-showcase .sci-howto-science {
     margin-top: 8px;
-    color: var(--showcase-text-muted) !important;
 }
 
-.science-showcase .cb-overlay,
-.science-showcase .ec-overlay,
-.science-showcase .md-overlay,
-.science-showcase .fv-overlay,
-.science-showcase .rd-overlay {
-    background: var(--showcase-overlay) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-}
-
-.science-showcase .cb-overlay-dim,
-.science-showcase .ec-overlay-dim,
-.science-showcase .md-overlay-dim,
-.science-showcase .fv-overlay-dim,
-.science-showcase .rd-overlay-dim {
-    background: var(--showcase-overlay-dim) !important;
-}
-
-/* Shape/pattern cues supplement colour in the two most data-dense legends. */
 .science-showcase .ec-legend-wall,
 .science-showcase .md-legend-blind {
-    border-radius: 2px !important;
-    background: repeating-linear-gradient(135deg, #6e7e87 0 2px, transparent 2px 4px) !important;
     border: 1px solid #8497a0;
 }
 
 .science-showcase .ec-legend-law,
 .science-showcase .md-legend-band {
-    border-radius: 2px !important;
-    background: repeating-linear-gradient(90deg, transparent 0 3px, var(--showcase-accent) 3px 5px, transparent 5px 8px) !important;
     border: 1px solid var(--showcase-accent);
-    box-shadow: none !important;
-}
-
-/* Same line code as the Ripple Duet canvas contours: crest = solid, trough = dashed. */
-.science-showcase .rd-legend-crest {
-    background: linear-gradient(0deg, transparent 0 40%, var(--showcase-accent-strong) 40% 60%, transparent 60%) !important;
-}
-
-.science-showcase .rd-legend-trough {
-    background:
-        repeating-linear-gradient(90deg, var(--showcase-accent) 0 4px, transparent 4px 7px) center / 100% 20% no-repeat !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -415,6 +230,241 @@ body.science-theme-ripple {
         max-width: 34rem;
         line-height: 1.55;
     }
+}
+
+}
+
+/* 这一层排在 pages 之后、contracts 之前：展柜的材质（面板、按钮、标题、图例）用普通声明就能盖过
+   五个页面自己的配色，不需要 !important。只放必须赢过页面的声明；其余默认值留在上面的 components。 */
+@layer showcase {
+body.science-showcase {
+    background: var(--showcase-bg);
+}
+
+.science-showcase .game-topbar,
+.science-showcase .game-footer,
+.science-showcase .game-side-card,
+.science-showcase .game-drawer-panel {
+    background: var(--showcase-panel);
+    border-color: var(--showcase-border);
+    box-shadow: none;
+}
+
+.science-showcase .game-topbar-center,
+.science-showcase .game-side-title,
+.science-showcase .game-drawer-title {
+    color: var(--showcase-text);
+}
+
+.science-showcase .game-footer-hint,
+.science-showcase .game-side-text,
+.science-showcase .game-side-row,
+.science-showcase .game-drawer-body {
+    color: var(--showcase-text-soft);
+}
+
+/* Solid headings: the theme belongs to the specimen and canvas, not the UI. */
+.science-showcase .cb-title,
+.science-showcase .ec-title,
+.science-showcase .md-title,
+.science-showcase .fv-title,
+.science-showcase .rd-title,
+.science-showcase .cb-overlay-title,
+.science-showcase .ec-overlay-title,
+.science-showcase .md-overlay-title,
+.science-showcase .fv-overlay-title,
+.science-showcase .rd-overlay-title {
+    background: none;
+    -webkit-background-clip: initial;
+    background-clip: initial;
+    -webkit-text-fill-color: currentcolor;
+    color: var(--showcase-text);
+}
+
+.science-showcase .cb-title { color: var(--showcase-title, #b7e5e2); }
+.science-showcase .ec-title { color: var(--showcase-title, #9ed9d7); }
+.science-showcase .md-title { color: var(--showcase-title, #b7d9d5); }
+.science-showcase .fv-title { color: var(--showcase-title, #f2bd69); }
+.science-showcase .rd-title { color: var(--showcase-title, #e9b19d); }
+
+.science-showcase .game-icon-btn,
+.science-showcase .game-btn,
+.science-showcase .cb-mode,
+.science-showcase .ec-mode,
+.science-showcase .md-mode,
+.science-showcase .fv-mode,
+.science-showcase .rd-mode,
+.science-showcase .cb-chip,
+.science-showcase .ec-chip,
+.science-showcase .md-chip,
+.science-showcase .fv-chip,
+.science-showcase .rd-chip {
+    border: 1px solid var(--showcase-border-strong);
+    border-radius: 9px;
+    background: var(--showcase-panel-raised);
+    color: var(--showcase-text);
+    box-shadow: none;
+}
+
+@media (hover: hover) {
+    .science-showcase .game-icon-btn:hover,
+    .science-showcase .game-btn:not(.game-action-btn--primary):hover,
+    .science-showcase .cb-mode:hover,
+    .science-showcase .ec-mode:hover,
+    .science-showcase .md-mode:hover,
+    .science-showcase .fv-mode:hover,
+    .science-showcase .rd-mode:hover,
+    .science-showcase .cb-chip:hover,
+    .science-showcase .ec-chip:hover,
+    .science-showcase .md-chip:hover,
+    .science-showcase .fv-chip:hover,
+    .science-showcase .rd-chip:hover {
+        background: var(--showcase-hover);
+        border-color: var(--showcase-accent);
+    }
+}
+
+/* Topbar controls keep the site-wide --tok-focus ring (chrome.md §1.6). */
+.science-showcase .game-icon-btn:where(:not(.game-topbar *)):focus-visible,
+.science-showcase button:where(:not(.game-topbar *)):focus-visible,
+.science-showcase a:where(:not(.game-topbar *)):focus-visible,
+.science-showcase input:focus-visible {
+    outline: 2px solid var(--showcase-focus);
+}
+
+.science-showcase .cb-mode-daily,
+.science-showcase .ec-mode-daily,
+.science-showcase .md-mode-daily,
+.science-showcase .fv-mode-daily,
+.science-showcase .rd-mode-daily,
+.science-showcase .cb-btn-primary,
+.science-showcase .ec-btn-primary,
+.science-showcase .md-btn-primary,
+.science-showcase .fv-btn-primary,
+.science-showcase .rd-btn-primary {
+    background: var(--showcase-accent);
+    border-color: var(--showcase-accent);
+    color: var(--showcase-on-accent);
+}
+
+.science-showcase .cb-btn-ghost,
+.science-showcase .ec-btn-ghost,
+.science-showcase .md-btn-ghost,
+.science-showcase .fv-btn-ghost,
+.science-showcase .rd-btn-ghost {
+    background: transparent;
+    color: var(--showcase-text-soft);
+}
+
+.science-showcase .cb-cut-box,
+.science-showcase .ec-cut-box,
+.science-showcase .md-cut-box,
+.science-showcase .fv-cut-box,
+.science-showcase .rd-cut-box {
+    background: var(--showcase-cut-bg);
+    border-color: var(--showcase-border);
+    border-radius: 8px;
+}
+
+.science-showcase .cb-cut-value,
+.science-showcase .ec-cut-value,
+.science-showcase .md-cut-value,
+.science-showcase .fv-cut-value,
+.science-showcase .rd-cut-value,
+.science-showcase [class*="side-v"],
+.science-showcase [class*="par"],
+.science-showcase [id*="budget"],
+.science-showcase [id*="score"] {
+    font-family: SFMono-Regular, Consolas, "Liberation Mono", monospace;
+}
+
+.science-showcase .ec-pulse-btn,
+.science-showcase .md-action-btn {
+    background: var(--showcase-panel-raised);
+    border: 1px solid var(--showcase-border-strong);
+    box-shadow: var(--showcase-shadow);
+}
+
+.science-showcase .ec-pulse-btn:hover,
+.science-showcase .md-action-btn:hover {
+    border-color: var(--showcase-accent);
+}
+
+/* The page CSS gives these icons a dark ink meant for a bright cyan/gold
+   fill, so the showcase must set ink and fill together.  Secondary actions
+   stay matte with an accent icon; the primary action keeps a solid fill so
+   the two buttons never read as the same control. */
+.science-showcase .cb-stir-btn,
+.science-showcase .md-scan-btn,
+.science-showcase .fv-clear-btn {
+    color: var(--showcase-accent);
+}
+
+.science-showcase .cb-run-btn,
+.science-showcase .md-gate-btn,
+.science-showcase .fv-run-btn {
+    background: var(--showcase-accent-strong);
+    border-color: var(--showcase-accent-strong);
+    color: var(--showcase-on-accent);
+}
+
+.science-showcase .ec-pulse-btn {
+    background: var(--showcase-accent);
+    border-color: var(--showcase-accent);
+    color: var(--showcase-on-accent);
+}
+
+.science-showcase .cb-run-btn:hover,
+.science-showcase .md-gate-btn:hover,
+.science-showcase .fv-run-btn:hover,
+.science-showcase .ec-pulse-btn:hover {
+    border-color: var(--showcase-focus);
+}
+
+.science-showcase .sci-howto-science {
+    color: var(--showcase-text-muted);
+}
+
+.science-showcase .cb-overlay,
+.science-showcase .ec-overlay,
+.science-showcase .md-overlay,
+.science-showcase .fv-overlay,
+.science-showcase .rd-overlay {
+    background: var(--showcase-overlay);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.science-showcase .cb-overlay-dim,
+.science-showcase .ec-overlay-dim,
+.science-showcase .md-overlay-dim,
+.science-showcase .fv-overlay-dim,
+.science-showcase .rd-overlay-dim {
+    background: var(--showcase-overlay-dim);
+}
+
+/* Shape/pattern cues supplement colour in the two most data-dense legends. */
+.science-showcase .ec-legend-wall,
+.science-showcase .md-legend-blind {
+    border-radius: 2px;
+    background: repeating-linear-gradient(135deg, #6e7e87 0 2px, transparent 2px 4px);
+}
+
+.science-showcase .ec-legend-law,
+.science-showcase .md-legend-band {
+    border-radius: 2px;
+    background: repeating-linear-gradient(90deg, transparent 0 3px, var(--showcase-accent) 3px 5px, transparent 5px 8px);
+    box-shadow: none;
+}
+
+/* Same line code as the Ripple Duet canvas contours: crest = solid, trough = dashed. */
+.science-showcase .rd-legend-crest {
+    background: linear-gradient(0deg, transparent 0 40%, var(--showcase-accent-strong) 40% 60%, transparent 60%);
+}
+
+.science-showcase .rd-legend-trough {
+    background:
+        repeating-linear-gradient(90deg, var(--showcase-accent) 0 4px, transparent 4px 7px) center / 100% 20% no-repeat;
 }
 
 }

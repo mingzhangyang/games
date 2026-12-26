@@ -95,7 +95,7 @@ W4a 抽取精确重复的文本/网格默认值；W4b 将相同语义的九个�
 - `game-start-mode`：相同的 inline-flex 对齐、13px 圆角、11px×20px 内距、≥44px 高度和 hover/active；手机统一 13px、11px×15px。`game-start-mode--daily` 是语义修饰，负责去除边框，页面背景渐变/阴影仍可以主题化。
 - `game-start-level-chip`：六页 legacy `*-chip` 与三页 `*-level-chip` 采用相同的选关控件（10px 圆角、≥44px 高度、hover/active）；旧业务类与 `is-done` 语义必须保留，完成态只允许页面自有的 palette。
 - `game-start-daily-best`：12.5px/600、15px 最小高度、等宽数字；记录颜色属于页面主题。
-- 五个 Science Showcase 页 `science-showcase.css` 的 9px 圆角、统一强调面板与 44px 触控外观继续保留，不为了“统一”而去掉它的 `!important`。
+- 五个 Science Showcase 页 `science-showcase.css` 的 9px 圆角、统一强调面板与 44px 触控外观是有意保留的外观，不要为了“统一”改掉。盖过页面样式靠 `@layer showcase`（在 `pages` 之后），不用 `!important`。
 - 动态 runtime 节点必须使用真实页面类 + 通用类；不能通过重命名 JS 内部选择器假装采用。
 - Desktop/phone/tablet/landscape 的真实 computed-style/touch 校验由 `verify-start-menus.mjs` 持续执行。
 <1024px 菜单通过流式网格自然撑高页面，因此不得在 overlay 内部隐藏溢出；≥1024px 则保留原有固定舞台，
@@ -120,7 +120,7 @@ flex / baseline / 5px 间隔，统一 40% 黑色的深色玻璃背景（浅色�
 数字内容语义与脚本不变，不给 Circuit、Gravity Slingshot、Lumen 虚构 HUD。
 
 所有旧业务类与 DOM ID 保留。Science Showcase 五页仍使用自己的
-8px 计数盒圆角 / 不透明主题材质和 mono 字体，不削弱 `!important`。
+8px 计数盒圆角 / 不透明主题材质和 mono 字体（声明在 `@layer showcase`）。
 `verify-start-menus` 覆盖九页的四档视口及结果/HUD 的实际 computed style。
 
 ### 1.1.5 侧栏记录、科学图例与通关标题（W5b，2026-10-10）
@@ -303,7 +303,7 @@ P6 已在 #112 验收；当时的生产证据与回滚边界见[最终交接](..
 - `shared-css-first` 已删除，`CSS_LAYER_CANARY` 也已删除；
 - **物理 `<link>` 顺序不再是生产正确性的独立契约**，不得重新引入 post-build link sorting；
 - 源码/生成器仍按 `tokens → layout → [science-showcase] → 页面 → mobile-fit → more-games` 组织，便于审阅和静态分析；
-- 页面 CSS 写在 `@layer pages`（规则见 [style.md §4.4](style.md)）；尚未分层的 8 个文件是 tetris / firefly-signal / hoop-shot / chinese-checkers / minesweeper / word-daily / index / tower-defense；迁移期的 P0 快照 / ledger / frozen counts 已于 2026-10-18 退役（记录见 `docs/archive/`）；
+- 页面 CSS 写在 `@layer pages`（规则见 [style.md §4.4](style.md)），全部页面都已分层；迁移期的 P0 快照 / ledger / frozen counts 已于 2026-10-18 退役（记录见 `docs/archive/`）；
 - 任何 shared cascade 改动都必须通过源码态 + `dist/` 的行为门禁（`npm run verify` + `npm run build && npm run verify:dist`），而不是依赖人工猜测 link 顺序。
 
 修改布局后仍需在实际产物上复验，而不只是 dev server：
