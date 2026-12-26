@@ -374,7 +374,6 @@
     }
 
     /* 状态 / 外站胶囊：文字 + 颜色双编码，触屏也可读。胶囊本身不截断，只有后面的简介允许省略；
-       「仅深色」胶囊同时带 .tag--dark-only，显隐仍由 index.css 的冻结规则决定（隐藏时不占位）。
        字号用 rem：所在的简介本身是 0.84em，em 会把胶囊缩到 9px。 */
     .card-chip {
         display: inline-flex;
@@ -405,6 +404,15 @@
     .card-chip--external {
         background: var(--ix-tag-bg);
     }
+
+    /* 「仅深色」只在首页为浅色时显示（body.theme-light-active 由 src/home/chips.js 维护），隐藏时不占位 */
+    .card-chip.tag--dark-only {
+        display: none;
+        color: var(--ix-tag--dark-only-text);
+        background: var(--ix-tag--dark-only-bg);
+    }
+
+    .theme-light-active .card-chip.tag--dark-only { display: inline-block; }
 
     .card-go {
         grid-area: go;

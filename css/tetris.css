@@ -1,96 +1,3 @@
-/* theme:begin vars — 由 tools/generators/theme-varize.mjs 生成：深色 = 原值；浅色在下一块，需人工校准 */
-:root {
-    --tt-body-bg: #0a0a0a;
-    --tt-background-animation-bg: linear-gradient(45deg, #0a0a0a, #1a1a2e, #16213e);
-    --tt-info-box-bg: linear-gradient(135deg, rgb(45, 55, 72, 0.8), rgb(26, 32, 44, 0.8));
-    --tt-info-box-shadow: 0 4px 6px rgb(0, 0, 0, 0.1);
-    --tt-info-box-border: 1px solid rgb(102, 126, 234, 0.2);
-    --tt-info-box-hover-shadow: 0 0 20px rgb(102, 126, 234, 0.3);
-    --tt-info-box-glow: 0 0 10px rgb(102, 126, 234, 0.5);
-    --tt-info-label-glow: 0 0 10px rgb(102, 126, 234, 0.5);
-    --tt-score-display-glow: 0 0 12px rgb(255, 255, 255, 0.22);
-    --tt-usernameinput-bg: rgb(0, 0, 0, 0.35);
-    --tt-next-piece-bg: #0a0a0a;
-    --tt-next-piece-shadow: inset 0 0 10px rgb(102, 126, 234, 0.5),
-        0 0 15px rgb(102, 126, 234, 0.3);
-    --tt-mobile-controls-bg: linear-gradient(135deg, rgb(45, 55, 72, 0.95), rgb(26, 32, 44, 0.95));
-    --tt-mobile-controls-shadow: 0 -4px 20px rgb(0, 0, 0, 0.3);
-    --tt-btn-shadow: 0 4px 15px rgb(102, 126, 234, 0.3);
-    --tt-btn-bg: rgb(255, 255, 255, 0.3);
-    --tt-btn-hover-shadow: 0 6px 20px rgb(102, 126, 234, 0.6);
-    --tt-game-over-overlay-bg: rgb(0, 0, 0, 0.9);
-    --tt-game-over-content-bg: linear-gradient(135deg, rgb(45, 55, 72, 0.95), rgb(26, 32, 44, 0.95));
-    --tt-game-over-content-shadow: 0 0 30px rgb(245, 101, 101, 0.5);
-    --tt-game-over-content-border: 1px solid rgb(245, 101, 101, 0.3);
-    --tt-game-over-content-glow: 0 0 20px rgb(245, 101, 101, 0.8);
-    --tt-combo-display-glow: 0 0 30px rgb(237, 137, 54, 0.8);
-    --tt-level-up-effect-glow: 0 0 50px rgb(72, 187, 120, 0.8);
-    --tt-game-hud-box-bg: var(--tok-panel, rgb(255, 255, 255, 0.06));
-    --tt-game-hud-box-border: 1px solid var(--tok-border, rgb(255, 255, 255, 0.1));
-    --tt-global-scores-panel-bg: rgb(26, 32, 44, 0.95);
-    --tt-global-scores-panel-shadow: 0 8px 32px rgb(0, 0, 0, 0.3);
-    --tt-global-scores-header-glow: 0 1px 2px rgb(0, 0, 0, 0.5);
-    --tt-score-item-bg: rgb(45, 55, 72, 0.6);
-    --tt-score-item-hover-bg: rgb(45, 55, 72, 0.8);
-    --tt-focus-visible-focus-outline: 2px solid #667eea;
-}
-/* theme:end vars */
-
-/* theme:begin light */
-/* 浅色：冷白外壳与侧栏；棋盘与 Next 预览是「屏幕」，两套主题都保持深色（verify-theme 的 CANVAS_KEEP）。
-   页面语义色在浅色下加深，保证浅底上的小字 ≥ 4.5:1；彩虹主题（tetris_rainbow）与明暗正交，
-   浅色 × 彩虹在下方 body.rainbow-theme 块里另给一套加深值。 */
-:root[data-theme="light"] {
-    --primary-color: #4c5fd5;
-    --secondary-color: #6b3fa0;
-    --success-color: #2f855a;
-    --danger-color: #c53030;
-    --warning-color: #b45309;
-    --light-color: #1a202c;
-    --tt-body-bg: #eef1f8;
-    --tt-background-animation-bg: linear-gradient(45deg, #f4f6fb, #e7ebf7, #eef0fa);
-    --tt-info-box-bg: linear-gradient(135deg, rgb(255, 255, 255, 0.92), rgb(244, 246, 252, 0.92));
-    --tt-info-box-shadow: 0 4px 14px rgb(30, 41, 80, 0.08);
-    --tt-info-box-border: 1px solid rgb(76, 95, 213, 0.2);
-    --tt-info-box-hover-shadow: 0 6px 20px rgb(76, 95, 213, 0.16);
-    --tt-info-box-glow: none;
-    --tt-info-label-glow: none;
-    --tt-score-display-glow: none;
-    --tt-usernameinput-bg: rgb(255, 255, 255, 0.9);
-    --tt-next-piece-shadow: inset 0 0 10px rgb(102, 126, 234, 0.5),
-        0 4px 12px rgb(30, 41, 80, 0.16);
-    --tt-mobile-controls-bg: linear-gradient(135deg, rgb(255, 255, 255, 0.96), rgb(238, 241, 250, 0.96));
-    --tt-mobile-controls-shadow: 0 -4px 20px rgb(30, 41, 80, 0.12);
-    --tt-btn-shadow: 0 4px 12px rgb(76, 95, 213, 0.25);
-    --tt-btn-hover-shadow: 0 6px 18px rgb(76, 95, 213, 0.38);
-    --tt-game-over-overlay-bg: rgb(226, 231, 244, 0.86);
-    --tt-game-over-content-bg: linear-gradient(135deg, rgb(255, 255, 255, 0.98), rgb(246, 247, 252, 0.98));
-    --tt-game-over-content-shadow: 0 12px 36px rgb(197, 48, 48, 0.2);
-    --tt-game-over-content-border: 1px solid rgb(197, 48, 48, 0.28);
-    --tt-game-over-content-glow: none;
-    --tt-level-up-effect-glow: 0 2px 14px rgb(255, 255, 255, 0.9);
-    --tt-game-hud-box-bg: var(--tok-panel);
-    --tt-game-hud-box-border: 1px solid var(--tok-border);
-    --tt-global-scores-panel-bg: rgb(255, 255, 255, 0.96);
-    --tt-global-scores-panel-shadow: 0 8px 28px rgb(30, 41, 80, 0.12);
-    --tt-global-scores-header-glow: none;
-    --tt-score-item-bg: rgb(76, 95, 213, 0.06);
-    --tt-score-item-hover-bg: rgb(76, 95, 213, 0.12);
-    --tt-focus-visible-focus-outline: 2px solid #4c5fd5;
-}
-/* theme:end light */
-
-:root {
-    --primary-color: #667eea;
-    --secondary-color: #764ba2;
-    --success-color: #48bb78;
-    --danger-color: #f56565;
-    --warning-color: #ed8936;
-    --light-color: #f7fafc;
-    --border-radius: 12px;
-    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
 @layer reset {
 * {
     margin: 0;
@@ -105,31 +12,125 @@
 }
 }
 
-/* 触屏操作面禁止「双击放大」：手指在棋盘/操作钮周围快速连点会触发浏览器的双击
-   缩放，整页被放大后棋盘看起来就是"被缩放了"，而且放大态会一直留着。
-   只禁双击放大，**保留双指捏合**（可访问性上仍要能放大阅读）。
-   棋盘自身的 #tetris 用 touch-action: none 更严格，会覆盖这里。 */
-html,
-body {
-    touch-action: manipulation;
-}
-
-/* Allow text selection for input fields */
-input, textarea {
-    -webkit-user-select: text;
-    -moz-user-select: text;
-    -ms-user-select: text;
-    user-select: text;
-}
-
-/* ⚠️ 不要把 body 设成 position:fixed + height:100%（曾如此）。
-   body 带 overflow:auto 时，html 的 overflow 为 visible ⇒ 按 CSS Overflow 规范，
-   body 的 overflow 会被「传播给视口」，body 自身反而没有滚动盒；再叠加
-   position:fixed 把 body 挪出文档流，html 就没有任何在流内容 ⇒ 视口可滚高度 = 视口高度，
-   整页彻底滚不动（实测 body.scrollTop 赋值 / wheel / 真实触摸上滑全部纹丝不动）。
-   后果：移动端 SCORE 以下的 Level/Lines/Combo/Next Piece/More Games 永远不可达。
-   现在让 body 正常在流内，由视口自然滚动；游戏进行中需要锁滚动时用 .game-locked。 */
 @layer pages {
+    /* theme:begin vars — 由 tools/generators/theme-varize.mjs 生成：深色 = 原值；浅色在下一块，需人工校准 */
+    :root {
+        --tt-body-bg: #0a0a0a;
+        --tt-background-animation-bg: linear-gradient(45deg, #0a0a0a, #1a1a2e, #16213e);
+        --tt-info-box-bg: linear-gradient(135deg, rgb(45, 55, 72, 0.8), rgb(26, 32, 44, 0.8));
+        --tt-info-box-shadow: 0 4px 6px rgb(0, 0, 0, 0.1);
+        --tt-info-box-border: 1px solid rgb(102, 126, 234, 0.2);
+        --tt-info-box-hover-shadow: 0 0 20px rgb(102, 126, 234, 0.3);
+        --tt-info-box-glow: 0 0 10px rgb(102, 126, 234, 0.5);
+        --tt-info-label-glow: 0 0 10px rgb(102, 126, 234, 0.5);
+        --tt-score-display-glow: 0 0 12px rgb(255, 255, 255, 0.22);
+        --tt-usernameinput-bg: rgb(0, 0, 0, 0.35);
+        --tt-next-piece-bg: #0a0a0a;
+        --tt-next-piece-shadow: inset 0 0 10px rgb(102, 126, 234, 0.5),
+            0 0 15px rgb(102, 126, 234, 0.3);
+        --tt-mobile-controls-bg: linear-gradient(135deg, rgb(45, 55, 72, 0.95), rgb(26, 32, 44, 0.95));
+        --tt-mobile-controls-shadow: 0 -4px 20px rgb(0, 0, 0, 0.3);
+        --tt-btn-shadow: 0 4px 15px rgb(102, 126, 234, 0.3);
+        --tt-btn-bg: rgb(255, 255, 255, 0.3);
+        --tt-btn-hover-shadow: 0 6px 20px rgb(102, 126, 234, 0.6);
+        --tt-game-over-overlay-bg: rgb(0, 0, 0, 0.9);
+        --tt-game-over-content-bg: linear-gradient(135deg, rgb(45, 55, 72, 0.95), rgb(26, 32, 44, 0.95));
+        --tt-game-over-content-shadow: 0 0 30px rgb(245, 101, 101, 0.5);
+        --tt-game-over-content-border: 1px solid rgb(245, 101, 101, 0.3);
+        --tt-game-over-content-glow: 0 0 20px rgb(245, 101, 101, 0.8);
+        --tt-combo-display-glow: 0 0 30px rgb(237, 137, 54, 0.8);
+        --tt-level-up-effect-glow: 0 0 50px rgb(72, 187, 120, 0.8);
+        --tt-game-hud-box-bg: var(--tok-panel, rgb(255, 255, 255, 0.06));
+        --tt-game-hud-box-border: 1px solid var(--tok-border, rgb(255, 255, 255, 0.1));
+        --tt-global-scores-panel-bg: rgb(26, 32, 44, 0.95);
+        --tt-global-scores-panel-shadow: 0 8px 32px rgb(0, 0, 0, 0.3);
+        --tt-global-scores-header-glow: 0 1px 2px rgb(0, 0, 0, 0.5);
+        --tt-score-item-bg: rgb(45, 55, 72, 0.6);
+        --tt-score-item-hover-bg: rgb(45, 55, 72, 0.8);
+        --tt-focus-visible-focus-outline: 2px solid #667eea;
+    }
+    /* theme:end vars */
+
+    /* theme:begin light */
+    /* 浅色：冷白外壳与侧栏；棋盘与 Next 预览是「屏幕」，两套主题都保持深色（verify-theme 的 CANVAS_KEEP）。
+       页面语义色在浅色下加深，保证浅底上的小字 ≥ 4.5:1；彩虹主题（tetris_rainbow）与明暗正交，
+       浅色 × 彩虹在下方 body.rainbow-theme 块里另给一套加深值。 */
+    :root[data-theme="light"] {
+        --primary-color: #4c5fd5;
+        --secondary-color: #6b3fa0;
+        --success-color: #2f855a;
+        --danger-color: #c53030;
+        --warning-color: #b45309;
+        --light-color: #1a202c;
+        --tt-body-bg: #eef1f8;
+        --tt-background-animation-bg: linear-gradient(45deg, #f4f6fb, #e7ebf7, #eef0fa);
+        --tt-info-box-bg: linear-gradient(135deg, rgb(255, 255, 255, 0.92), rgb(244, 246, 252, 0.92));
+        --tt-info-box-shadow: 0 4px 14px rgb(30, 41, 80, 0.08);
+        --tt-info-box-border: 1px solid rgb(76, 95, 213, 0.2);
+        --tt-info-box-hover-shadow: 0 6px 20px rgb(76, 95, 213, 0.16);
+        --tt-info-box-glow: none;
+        --tt-info-label-glow: none;
+        --tt-score-display-glow: none;
+        --tt-usernameinput-bg: rgb(255, 255, 255, 0.9);
+        --tt-next-piece-shadow: inset 0 0 10px rgb(102, 126, 234, 0.5),
+            0 4px 12px rgb(30, 41, 80, 0.16);
+        --tt-mobile-controls-bg: linear-gradient(135deg, rgb(255, 255, 255, 0.96), rgb(238, 241, 250, 0.96));
+        --tt-mobile-controls-shadow: 0 -4px 20px rgb(30, 41, 80, 0.12);
+        --tt-btn-shadow: 0 4px 12px rgb(76, 95, 213, 0.25);
+        --tt-btn-hover-shadow: 0 6px 18px rgb(76, 95, 213, 0.38);
+        --tt-game-over-overlay-bg: rgb(226, 231, 244, 0.86);
+        --tt-game-over-content-bg: linear-gradient(135deg, rgb(255, 255, 255, 0.98), rgb(246, 247, 252, 0.98));
+        --tt-game-over-content-shadow: 0 12px 36px rgb(197, 48, 48, 0.2);
+        --tt-game-over-content-border: 1px solid rgb(197, 48, 48, 0.28);
+        --tt-game-over-content-glow: none;
+        --tt-level-up-effect-glow: 0 2px 14px rgb(255, 255, 255, 0.9);
+        --tt-game-hud-box-bg: var(--tok-panel);
+        --tt-game-hud-box-border: 1px solid var(--tok-border);
+        --tt-global-scores-panel-bg: rgb(255, 255, 255, 0.96);
+        --tt-global-scores-panel-shadow: 0 8px 28px rgb(30, 41, 80, 0.12);
+        --tt-global-scores-header-glow: none;
+        --tt-score-item-bg: rgb(76, 95, 213, 0.06);
+        --tt-score-item-hover-bg: rgb(76, 95, 213, 0.12);
+        --tt-focus-visible-focus-outline: 2px solid #4c5fd5;
+    }
+    /* theme:end light */
+
+    :root {
+        --primary-color: #667eea;
+        --secondary-color: #764ba2;
+        --success-color: #48bb78;
+        --danger-color: #f56565;
+        --warning-color: #ed8936;
+        --light-color: #f7fafc;
+        --border-radius: 12px;
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* 触屏操作面禁止「双击放大」：手指在棋盘/操作钮周围快速连点会触发浏览器的双击
+       缩放，整页被放大后棋盘看起来就是"被缩放了"，而且放大态会一直留着。
+       只禁双击放大，**保留双指捏合**（可访问性上仍要能放大阅读）。
+       棋盘自身的 #tetris 用 touch-action: none 更严格，会覆盖这里。 */
+    html,
+    body {
+        touch-action: manipulation;
+    }
+
+    /* Allow text selection for input fields */
+    input, textarea {
+        -webkit-user-select: text;
+        -moz-user-select: text;
+        -ms-user-select: text;
+        user-select: text;
+    }
+
+    /* ⚠️ 不要把 body 设成 position:fixed + height:100%（曾如此）。
+       body 带 overflow:auto 时，html 的 overflow 为 visible ⇒ 按 CSS Overflow 规范，
+       body 的 overflow 会被「传播给视口」，body 自身反而没有滚动盒；再叠加
+       position:fixed 把 body 挪出文档流，html 就没有任何在流内容 ⇒ 视口可滚高度 = 视口高度，
+       整页彻底滚不动（实测 body.scrollTop 赋值 / wheel / 真实触摸上滑全部纹丝不动）。
+       后果：移动端 SCORE 以下的 Level/Lines/Combo/Next Piece/More Games 永远不可达。
+       现在让 body 正常在流内，由视口自然滚动；游戏进行中需要锁滚动时用 .game-locked。 */
+
     body {
         font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         background: var(--tt-body-bg);
@@ -144,466 +145,464 @@ input, textarea {
         -webkit-overflow-scrolling: touch;
         width: 100%;
     }
-}
 
-.background-animation {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: var(--tt-background-animation-bg);
-    background-size: 400% 400%;
-    animation: gradientShift 15s ease infinite;
-    z-index: -2;
-}
-
-@keyframes gradientShift {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
-
-.stars {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-}
-
-.star {
-    position: absolute;
-    background: white;
-    border-radius: 50%;
-    animation: twinkle 3s infinite;
-}
-
-@keyframes twinkle {
-    0%, 100% { opacity: 0; }
-    50% { opacity: 1; }
-}
-
-/* ── 统一骨架参数（默认值与公共骨架见 css/layout.css） ── */
-.game-container {
-    --frame-stage: 400px;
-    --frame-side: 300px;
-    --frame-side-gap: 12px;
-    /* 桌面纵向预算（2026-09-19）：棋盘 400×800 → 0.5 画幅。
-       封顶 960px 高（= 480px 宽）；矮视口下棋盘缩小以换取「整页一屏」。 */
-    --frame-ratio: 0.5;
-    --frame-stage-h: 960px;
-    --frame-shell-max: calc(var(--stage-w) + var(--frame-main-gap) + var(--frame-side) + 24px);
-    --frame-stage-cap: min(var(--stage-w), calc(100% - var(--frame-main-gap) - var(--frame-side)));
-
-    position: relative;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
+    .background-animation {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--tt-background-animation-bg);
+        background-size: 400% 400%;
+        animation: gradientShift 15s ease infinite;
+        z-index: -2;
     }
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
+    @keyframes gradientShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
     }
-}
 
-.game-board {
-    position: relative;
-    flex-shrink: 0;
-}
+    .stars {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+    }
 
-#tetris {
-    width: 100%;
-    /* 不再写 max-width:400px —— 它是独立于 --frame-stage 的第二道上限，
-       桌面推导出的舞台宽度会被它钉死（hs/pm 踩过同一个坑）。宽度统一由
-       .game-stage 的 max-width 决定：移动端 --frame-stage，桌面 --frame-stage-cap。 */
-    height: auto;
-    aspect-ratio: 400 / 800;
-    background: #0a0a0a;
-    border-radius: var(--frame-radius);
-    /* 3px 描边用 box-shadow 绘制：不占布局尺寸，与叠加画布保持像素级对齐 */
-    box-shadow:
-        0 0 0 3px var(--primary-color),
-        inset 0 0 30px rgb(102, 126, 234, 0.3),
-        0 0 20px rgb(102, 126, 234, 0.5);
-    image-rendering: pixelated;
-    image-rendering: crisp-edges;
-    /* 棋盘是操作面，不是"被按一下"的按钮：不允许任何变换或过渡。
-       曾有 #tetris:active { transform: scale(0.99) }（2026-09-18 移除）——手指每次
-       触碰棋盘都会让它缩一下再弹回，看起来就是"棋盘被缩放了"；而且粒子层与消行层
-       是它的绝对定位兄弟节点、不会跟着缩放，动画那 0.1s 里棋盘与特效层还会错位。
-       这里显式 transition: none 兜底，防止以后共享层再加过渡时又把它带进来。 */
-    transition: none;
-    touch-action: none;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-    cursor: pointer;
-}
+    .star {
+        position: absolute;
+        background: white;
+        border-radius: 50%;
+        animation: twinkle 3s infinite;
+    }
 
-/* 叠加画布：与主画布同尺寸，锚定中轴，与舞台宽度解耦 */
-#particleCanvas, #lineClearCanvas {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    /* 与 #tetris 同样去掉 max-width：三张画布必须用完全一致的宽度来源，
-       否则棋盘长大后特效层会停在 400px，二者错位（CLAUDE.md 记过这个对齐不变量）。 */
-    height: auto;
-    aspect-ratio: 400 / 800;
-    pointer-events: none;
-    border-radius: var(--frame-radius);
-}
+    @keyframes twinkle {
+        0%, 100% { opacity: 0; }
+        50% { opacity: 1; }
+    }
 
-/* 这个元素同时是 .game-sidebar：宽度与收缩交给共享层（桌面 --frame-side + flex-shrink:0）。
-   此前这里的 width:100% 与 flex:0 1 auto 会压过共享层，侧栏在 1280 下被撑到 488px —— 比
-   400px 的棋盘还宽，正是「两列不平衡」最刺眼的一处。 */
-@layer pages {
+    /* ── 统一骨架参数（默认值与公共骨架见 css/layout.css） ── */
+    .game-container {
+        --frame-stage: 400px;
+        --frame-side: 300px;
+        --frame-side-gap: 12px;
+        /* 桌面纵向预算（2026-09-19）：棋盘 400×800 → 0.5 画幅。
+           封顶 960px 高（= 480px 宽）；矮视口下棋盘缩小以换取「整页一屏」。 */
+        --frame-ratio: 0.5;
+        --frame-stage-h: 960px;
+        --frame-shell-max: calc(var(--stage-w) + var(--frame-main-gap) + var(--frame-side) + 24px);
+        --frame-stage-cap: min(var(--stage-w), calc(100% - var(--frame-main-gap) - var(--frame-side)));
+
+        position: relative;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .game-board {
+        position: relative;
+        flex-shrink: 0;
+    }
+
+    #tetris {
+        width: 100%;
+        /* 不再写 max-width:400px —— 它是独立于 --frame-stage 的第二道上限，
+           桌面推导出的舞台宽度会被它钉死（hs/pm 踩过同一个坑）。宽度统一由
+           .game-stage 的 max-width 决定：移动端 --frame-stage，桌面 --frame-stage-cap。 */
+        height: auto;
+        aspect-ratio: 400 / 800;
+        background: #0a0a0a;
+        border-radius: var(--frame-radius);
+        /* 3px 描边用 box-shadow 绘制：不占布局尺寸，与叠加画布保持像素级对齐 */
+        box-shadow:
+            0 0 0 3px var(--primary-color),
+            inset 0 0 30px rgb(102, 126, 234, 0.3),
+            0 0 20px rgb(102, 126, 234, 0.5);
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+        /* 棋盘是操作面，不是"被按一下"的按钮：不允许任何变换或过渡。
+           曾有 #tetris:active { transform: scale(0.99) }（2026-09-18 移除）——手指每次
+           触碰棋盘都会让它缩一下再弹回，看起来就是"棋盘被缩放了"；而且粒子层与消行层
+           是它的绝对定位兄弟节点、不会跟着缩放，动画那 0.1s 里棋盘与特效层还会错位。
+           这里显式 transition: none 兜底，防止以后共享层再加过渡时又把它带进来。 */
+        transition: none;
+        touch-action: none;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        cursor: pointer;
+    }
+
+    /* 叠加画布：与主画布同尺寸，锚定中轴，与舞台宽度解耦 */
+    #particleCanvas, #lineClearCanvas {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        /* 与 #tetris 同样去掉 max-width：三张画布必须用完全一致的宽度来源，
+           否则棋盘长大后特效层会停在 400px，二者错位（CLAUDE.md 记过这个对齐不变量）。 */
+        height: auto;
+        aspect-ratio: 400 / 800;
+        pointer-events: none;
+        border-radius: var(--frame-radius);
+    }
+
+    /* 这个元素同时是 .game-sidebar：宽度与收缩交给共享层（桌面 --frame-side + flex-shrink:0）。
+       此前这里的 width:100% 与 flex:0 1 auto 会压过共享层，侧栏在 1280 下被撑到 488px —— 比
+       400px 的棋盘还宽，正是「两列不平衡」最刺眼的一处。 */
+
     .info-panel {
         display: flex;
         flex-direction: column;
         gap: var(--frame-side-gap);
         min-width: 200px;
     }
-}
 
-/* #statsPanels 是移动/桌面共用的同一个节点：桌面在侧栏内，移动端移动进抽屉。
-   自身不设几何，只透传 gap，避免两处容器各写一套间距。 */
-.info-panel > #statsPanels,
-.game-drawer-body > #statsPanels {
-    display: flex;
-    flex-direction: column;
-    gap: var(--frame-side-gap);
-}
-
-.info-box {
-    background: var(--tt-info-box-bg);
-    padding: 20px;
-    border-radius: var(--border-radius);
-    box-shadow: var(--tt-info-box-shadow);
-    transition: var(--transition);
-    border: var(--tt-info-box-border);
-    backdrop-filter: blur(5px);
-}
-
-.info-box:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--tt-info-box-hover-shadow);
-}
-
-.info-box h3 {
-    margin-bottom: 10px;
-    color: var(--primary-color);
-    font-size: 18px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    text-shadow: var(--tt-info-box-glow);
-}
-
-.info-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-}
-
-.info-label {
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--primary-color);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    text-shadow: var(--tt-info-label-glow);
-    white-space: nowrap;
-}
-
-.score-display {
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--light-color);
-    line-height: 1;
-    text-shadow: var(--tt-score-display-glow);
-    min-width: 60px;
-    text-align: right;
-}
-
-/* 用户名输入（原行内样式并入，深底引用 token 变量） */
-#usernameInput {
-    flex: 1;
-    padding: 6px 10px;
-    border-radius: 6px;
-    border: 1px solid var(--primary-color);
-    background: var(--tt-usernameinput-bg);
-    color: var(--tok-text, var(--tok-text));
-    font-size: 15px;
-    outline: none;
-}
-
-#usernameInput:focus { border-color: var(--tok-accent, #667eea); }
-
-#usernameTip {
-    font-size: 13px;
-    color: var(--tok-text-dim, var(--tok-text-dim));
-    margin-top: 4px;
-}
-
-.next-piece {
-    width: 100px;
-    height: 100px;
-    background: var(--tt-next-piece-bg);
-    border: 2px solid var(--primary-color);
-    border-radius: 8px;
-    margin: 10px auto;
-    position: relative;
-    box-shadow: 
-        var(--tt-next-piece-shadow);
-}
-
-.controls {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-/* Mobile bottom control bar */
-.mobile-controls {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: var(--tt-mobile-controls-bg);
-    backdrop-filter: blur(10px);
-    border-top: 2px solid var(--primary-color);
-    /* 底部内距带上安全区：内容高度必须与 body 的 padding-bottom 对得上（76px + 安全区） */
-    padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px));
-    display: none;
-    justify-content: space-around;
-    gap: 10px;
-    z-index: 1000;
-    box-shadow: var(--tt-mobile-controls-shadow);
-}
-
-.mobile-controls .btn {
-    flex: 1;
-    margin: 0;
-    min-height: 50px;
-    font-size: 14px;
-    font-weight: 600;
-    border-radius: 8px;
-    transition: all 0.2s ease;
-    /* A coarse touch tap should activate immediately, not be treated as a
-       candidate double-tap zoom or a hover-only activation. */
-    touch-action: manipulation;
-}
-
-.mobile-controls .btn:active {
-    transform: scale(0.95);
-}
-
-.btn {
-    padding: 14px 24px;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: var(--transition);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    position: relative;
-    overflow: hidden;
-    z-index: 1;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    color: white;
-    box-shadow: var(--tt-btn-shadow);
-}
-
-.btn::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0;
-    height: 0;
-    border-radius: 50%;
-    background: var(--tt-btn-bg);
-    transform: translate(-50%, -50%);
-    transition: width 0.6s, height 0.6s;
-    z-index: -1;
-}
-
-/* Moving hover artwork belongs to fine pointers. Coarse touch controls
-   remain visually stable while tapped; their touch activation is owned by
-   bindTetrisControls in the Tetris runtime. */
-@media (hover: hover) and (pointer: fine) {
-    .btn:hover::before {
-        width: 300px;
-        height: 300px;
+    /* #statsPanels 是移动/桌面共用的同一个节点：桌面在侧栏内，移动端移动进抽屉。
+       自身不设几何，只透传 gap，避免两处容器各写一套间距。 */
+    .info-panel > #statsPanels,
+    .game-drawer-body > #statsPanels {
+        display: flex;
+        flex-direction: column;
+        gap: var(--frame-side-gap);
     }
 
-    .btn:hover {
+    .info-box {
+        background: var(--tt-info-box-bg);
+        padding: 20px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--tt-info-box-shadow);
+        transition: var(--transition);
+        border: var(--tt-info-box-border);
+        backdrop-filter: blur(5px);
+    }
+
+    .info-box:hover {
         transform: translateY(-2px);
-        box-shadow: var(--tt-btn-hover-shadow);
+        box-shadow: var(--tt-info-box-hover-shadow);
     }
-}
 
-.btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    transform: none !important;
-}
+    .info-box h3 {
+        margin-bottom: 10px;
+        color: var(--primary-color);
+        font-size: 18px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        text-shadow: var(--tt-info-box-glow);
+    }
 
-.game-over-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: var(--tt-game-over-overlay-bg);
-    display: none;
-    justify-content: center;
-    align-items: center;
-    border-radius: var(--border-radius);
-    backdrop-filter: blur(5px);
-    animation: fadeIn 0.3s ease-out;
-}
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+    }
 
-.game-over-content {
-    background: var(--tt-game-over-content-bg);
-    padding: 40px 32px 32px 32px;
-    border-radius: var(--border-radius);
-    text-align: center;
-    box-shadow: var(--tt-game-over-content-shadow);
-    border: var(--tt-game-over-content-border);
-    animation: slideUp 0.4s ease-out;
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-}
+    .info-label {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--primary-color);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        text-shadow: var(--tt-info-label-glow);
+        white-space: nowrap;
+    }
 
-@keyframes slideUp {
-    from {
-        transform: translateY(30px);
+    .score-display {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--light-color);
+        line-height: 1;
+        text-shadow: var(--tt-score-display-glow);
+        min-width: 60px;
+        text-align: right;
+    }
+
+    /* 用户名输入（原行内样式并入，深底引用 token 变量） */
+    #usernameInput {
+        flex: 1;
+        padding: 6px 10px;
+        border-radius: 6px;
+        border: 1px solid var(--primary-color);
+        background: var(--tt-usernameinput-bg);
+        color: var(--tok-text, var(--tok-text));
+        font-size: 15px;
+        outline: none;
+    }
+
+    #usernameInput:focus { border-color: var(--tok-accent, #667eea); }
+
+    #usernameTip {
+        font-size: 13px;
+        color: var(--tok-text-dim, var(--tok-text-dim));
+        margin-top: 4px;
+    }
+
+    .next-piece {
+        width: 100px;
+        height: 100px;
+        background: var(--tt-next-piece-bg);
+        border: 2px solid var(--primary-color);
+        border-radius: 8px;
+        margin: 10px auto;
+        position: relative;
+        box-shadow: 
+            var(--tt-next-piece-shadow);
+    }
+
+    .controls {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    /* Mobile bottom control bar */
+    .mobile-controls {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--tt-mobile-controls-bg);
+        backdrop-filter: blur(10px);
+        border-top: 2px solid var(--primary-color);
+        /* 底部内距带上安全区：内容高度必须与 body 的 padding-bottom 对得上（76px + 安全区） */
+        padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+        display: none;
+        justify-content: space-around;
+        gap: 10px;
+        z-index: 1000;
+        box-shadow: var(--tt-mobile-controls-shadow);
+    }
+
+    .mobile-controls .btn {
+        flex: 1;
+        margin: 0;
+        min-height: 50px;
+        font-size: 14px;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+        /* A coarse touch tap should activate immediately, not be treated as a
+           candidate double-tap zoom or a hover-only activation. */
+        touch-action: manipulation;
+    }
+
+    .mobile-controls .btn:active {
+        transform: scale(0.95);
+    }
+
+    .btn {
+        padding: 14px 24px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        box-shadow: var(--tt-btn-shadow);
+    }
+
+    .btn::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: var(--tt-btn-bg);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+        z-index: -1;
+    }
+
+    /* Moving hover artwork belongs to fine pointers. Coarse touch controls
+       remain visually stable while tapped; their touch activation is owned by
+       bindTetrisControls in the Tetris runtime. */
+    @media (hover: hover) and (pointer: fine) {
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--tt-btn-hover-shadow);
+        }
+    }
+
+    .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none !important;
+    }
+
+    .game-over-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--tt-game-over-overlay-bg);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        border-radius: var(--border-radius);
+        backdrop-filter: blur(5px);
+        animation: fadeIn 0.3s ease-out;
+    }
+
+    .game-over-content {
+        background: var(--tt-game-over-content-bg);
+        padding: 40px 32px 32px 32px;
+        border-radius: var(--border-radius);
+        text-align: center;
+        box-shadow: var(--tt-game-over-content-shadow);
+        border: var(--tt-game-over-content-border);
+        animation: slideUp 0.4s ease-out;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    @keyframes slideUp {
+        from {
+            transform: translateY(30px);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .game-over-content h2 {
+        color: var(--danger-color);
+        margin: 8px 0 12px 0;
+        padding: 14px 32px;
+        font-size: 36px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-shadow: var(--tt-game-over-content-glow);
+        animation: pulse 1s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+    }
+
+    .combo-display {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 48px;
+        font-weight: bold;
+        color: var(--warning-color);
+        text-shadow: var(--tt-combo-display-glow);
+        pointer-events: none;
         opacity: 0;
+        animation: comboAnimation 1s ease-out;
     }
 
-    to {
-        transform: translateY(0);
-        opacity: 1;
+    @keyframes comboAnimation {
+        0% {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.5);
+        }
+
+        50% {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.2);
+        }
+
+        100% {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(1);
+        }
     }
-}
 
-.game-over-content h2 {
-    color: var(--danger-color);
-    margin: 8px 0 12px 0;
-    padding: 14px 32px;
-    font-size: 36px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-shadow: var(--tt-game-over-content-glow);
-    animation: pulse 1s ease-in-out infinite;
-}
-
-@keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.05); }
-}
-
-.combo-display {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 48px;
-    font-weight: bold;
-    color: var(--warning-color);
-    text-shadow: var(--tt-combo-display-glow);
-    pointer-events: none;
-    opacity: 0;
-    animation: comboAnimation 1s ease-out;
-}
-
-@keyframes comboAnimation {
-    0% {
+    .level-up-effect {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 72px;
+        font-weight: bold;
+        color: var(--success-color);
+        text-shadow: var(--tt-level-up-effect-glow);
+        pointer-events: none;
         opacity: 0;
-        transform: translate(-50%, -50%) scale(0.5);
+        z-index: 1000;
     }
 
-    50% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1.2);
+    .level-up-effect.show {
+        animation: levelUpAnimation 2s ease-out;
     }
 
-    100% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(1);
-    }
-}
+    @keyframes levelUpAnimation {
+        0% {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.5) rotate(-10deg);
+        }
 
-.level-up-effect {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 72px;
-    font-weight: bold;
-    color: var(--success-color);
-    text-shadow: var(--tt-level-up-effect-glow);
-    pointer-events: none;
-    opacity: 0;
-    z-index: 1000;
-}
+        50% {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.5) rotate(5deg);
+        }
 
-.level-up-effect.show {
-    animation: levelUpAnimation 2s ease-out;
-}
-
-@keyframes levelUpAnimation {
-    0% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(0.5) rotate(-10deg);
+        100% {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(2) rotate(0deg);
+        }
     }
 
-    50% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1.5) rotate(5deg);
+    /* 顶栏操作簇：由 css/layout.css 的 .game-topbar 统一承载
+       （左 Home / 中 分数 HUD / 右 Stats + Theme，全部图标钮）。
+       改成图标钮以前踩过两个坑，别踩回去：
+       ① emoji（🌈 / ✨）的字体度量远大于行盒，文字胶囊时代量得「上留 7px、下留 15px」，
+          文案看起来偏上 4px。→ 图标走 inline SVG（ICONS.theme，见 src/platform/icons.js），
+          居中由 flex（.game-icon-btn）决定，不受字形度量影响。
+       ② 热区外扩伪元素 ::after 是 position:absolute + inset:-6px —— 宿主若
+          position:static，包含块会解析成整个 .game-container，等于给整页铺一层
+          隐形命中层（实测 elementsFromPoint 在棋盘中心、SCORE 上都能看到 themeToggle）。
+          .game-icon-btn 自带 position:relative，故现在两个钮都不再有这个风险。 */
+
+    /* 尺寸由 .icon-btn（tokens）与 .game-icon-btn（layout）决定，此处只留皮肤 */
+    .home-toggle {
+        color: var(--light-color);
     }
 
-    100% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(2) rotate(0deg);
-    }
-}
+    /* ── 顶栏中部 HUD：移动端首屏必须能看到分数，不能等点开抽屉 ──
+       宽度用 max-content 而不是让 flex 自由收缩：分数是动作钮（tabular-nums）
+       会随位数变宽，若不锁住测量宽度，两位变五位时整条顶栏会抖动。 */
 
-/* 顶栏操作簇：由 css/layout.css 的 .game-topbar 统一承载
-   （左 Home / 中 分数 HUD / 右 Stats + Theme，全部图标钮）。
-   改成图标钮以前踩过两个坑，别踩回去：
-   ① emoji（🌈 / ✨）的字体度量远大于行盒，文字胶囊时代量得「上留 7px、下留 15px」，
-      文案看起来偏上 4px。→ 图标走 inline SVG（ICONS.theme，见 src/platform/icons.js），
-      居中由 flex（.game-icon-btn）决定，不受字形度量影响。
-   ② 热区外扩伪元素 ::after 是 position:absolute + inset:-6px —— 宿主若
-      position:static，包含块会解析成整个 .game-container，等于给整页铺一层
-      隐形命中层（实测 elementsFromPoint 在棋盘中心、SCORE 上都能看到 themeToggle）。
-      .game-icon-btn 自带 position:relative，故现在两个钮都不再有这个风险。 */
-
-/* 尺寸由 .icon-btn（tokens）与 .game-icon-btn（layout）决定，此处只留皮肤 */
-.home-toggle {
-    color: var(--light-color);
-}
-
-/* ── 顶栏中部 HUD：移动端首屏必须能看到分数，不能等点开抽屉 ──
-   宽度用 max-content 而不是让 flex 自由收缩：分数是动作钮（tabular-nums）
-   会随位数变宽，若不锁住测量宽度，两位变五位时整条顶栏会抖动。 */
-@layer pages {
     .game-hud-box {
         display: flex;
         flex-direction: row;
@@ -624,159 +623,157 @@ input, textarea {
         align-items: center;
         gap: 2px 8px;
     }
-}
 
-.hud-label {
-    /* The short Chinese label must not split into two lines beside a growing score. */
-    white-space: nowrap;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--tok-text-mute, #8b929e);
-}
+    .hud-label {
+        /* The short Chinese label must not split into two lines beside a growing score. */
+        white-space: nowrap;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--tok-text-mute, #8b929e);
+    }
 
-.hud-value {
-    font-size: 19px;
-    font-weight: 800;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-    color: var(--light-color);
-}
+    .hud-value {
+        font-size: 19px;
+        font-weight: 800;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+        color: var(--light-color);
+    }
 
-/* 副行（最高分 / 等级）：给足行高与字距，避免 M 前缀字母在小字号下贴着数字 */
-.hud-sub {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    margin-top: 4px;
-    font-size: 12px;
-    line-height: 1.4;
-    color: var(--tok-text-mute, #8b929e);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-}
+    /* 副行（最高分 / 等级）：给足行高与字距，避免 M 前缀字母在小字号下贴着数字 */
+    .hud-sub {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-top: 4px;
+        font-size: 12px;
+        line-height: 1.4;
+        color: var(--tok-text-mute, #8b929e);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
 
-.hud-sub b {
-    margin-right: 6px;
-    font-weight: 700;
-    color: var(--tok-text-dim, #c9ced6);
-}
+    .hud-sub b {
+        margin-right: 6px;
+        font-weight: 700;
+        color: var(--tok-text-dim, #c9ced6);
+    }
 
-/* 并排行内副文本不再需要堆叠时的上边距 */
-.game-title-pill .hud-sub {
-    margin-top: 0;
-}
+    /* 并排行内副文本不再需要堆叠时的上边距 */
+    .game-title-pill .hud-sub {
+        margin-top: 0;
+    }
 
-.hud-sub b:last-child { margin-right: 0; }
+    .hud-sub b:last-child { margin-right: 0; }
 
-.global-scores-panel {
-    background: var(--tt-global-scores-panel-bg);
-    border: 1px solid var(--primary-color);
-    border-radius: var(--frame-radius);
-    backdrop-filter: blur(10px);
-    box-shadow: var(--tt-global-scores-panel-shadow);
-    transition: var(--transition);
-    overflow: hidden;
-}
+    .global-scores-panel {
+        background: var(--tt-global-scores-panel-bg);
+        border: 1px solid var(--primary-color);
+        border-radius: var(--frame-radius);
+        backdrop-filter: blur(10px);
+        box-shadow: var(--tt-global-scores-panel-shadow);
+        transition: var(--transition);
+        overflow: hidden;
+    }
 
-.global-scores-header {
-    padding: 12px 16px;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-    color: white;
-    font-weight: bold;
-    font-size: 16px;
-    text-align: center;
-    border-radius: 12px 12px 0 0;
-    text-shadow: var(--tt-global-scores-header-glow);
-}
+    .global-scores-header {
+        padding: 12px 16px;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        font-weight: bold;
+        font-size: 16px;
+        text-align: center;
+        border-radius: 12px 12px 0 0;
+        text-shadow: var(--tt-global-scores-header-glow);
+    }
 
-.global-scores-list {
-    padding: 16px;
-    max-height: 300px;
-    overflow-y: auto;
-}
+    .global-scores-list {
+        padding: 16px;
+        max-height: 300px;
+        overflow-y: auto;
+    }
 
-.score-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 8px 12px;
-    margin-bottom: 8px;
-    background: var(--tt-score-item-bg);
-    border-radius: 8px;
-    border-left: 3px solid var(--primary-color);
-    transition: var(--transition);
-}
+    .score-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 12px;
+        margin-bottom: 8px;
+        background: var(--tt-score-item-bg);
+        border-radius: 8px;
+        border-left: 3px solid var(--primary-color);
+        transition: var(--transition);
+    }
 
-.score-item:hover {
-    background: var(--tt-score-item-hover-bg);
-    transform: translateX(4px);
-}
+    .score-item:hover {
+        background: var(--tt-score-item-hover-bg);
+        transform: translateX(4px);
+    }
 
-.score-item:last-child {
-    margin-bottom: 0;
-}
+    .score-item:last-child {
+        margin-bottom: 0;
+    }
 
-.score-rank {
-    font-weight: bold;
-    color: var(--warning-color);
-    min-width: 20px;
-}
+    .score-rank {
+        font-weight: bold;
+        color: var(--warning-color);
+        min-width: 20px;
+    }
 
-.score-name {
-    flex: 1;
-    margin: 0 12px;
-    color: var(--light-color);
-    font-size: 14px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
+    .score-name {
+        flex: 1;
+        margin: 0 12px;
+        color: var(--light-color);
+        font-size: 14px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
 
-.score-value {
-    font-weight: bold;
-    color: var(--success-color);
-    font-size: 14px;
-}
+    .score-value {
+        font-weight: bold;
+        color: var(--success-color);
+        font-size: 14px;
+    }
 
-.loading-scores {
-    text-align: center;
-    color: var(--light-color);
-    opacity: 0.7;
-    font-style: italic;
-}
+    .loading-scores {
+        text-align: center;
+        color: var(--light-color);
+        opacity: 0.7;
+        font-style: italic;
+    }
 
-.no-scores {
-    text-align: center;
-    color: var(--light-color);
-    opacity: 0.7;
-    font-style: italic;
-}
+    .no-scores {
+        text-align: center;
+        color: var(--light-color);
+        opacity: 0.7;
+        font-style: italic;
+    }
 
-body.rainbow-theme {
-    --primary-color: #ff0080;
-    --secondary-color: #00ff80;
-    --success-color: #8000ff;
-    --danger-color: #ff8000;
-    --warning-color: #0ff;
-}
+    body.rainbow-theme {
+        --primary-color: #ff0080;
+        --secondary-color: #00ff80;
+        --success-color: #8000ff;
+        --danger-color: #ff8000;
+        --warning-color: #0ff;
+    }
 
-/* 浅色 × 彩虹：同一色相加深到浅底可读（霓虹原色在白底上对比度只有 1.3–3.6） */
-:root[data-theme="light"] body.rainbow-theme {
-    --primary-color: #c2006b;
-    --secondary-color: #00864a;
-    --success-color: #6a00d6;
-    --danger-color: #b84a00;
-    --warning-color: #00788a;
-}
+    /* 浅色 × 彩虹：同一色相加深到浅底可读（霓虹原色在白底上对比度只有 1.3–3.6） */
+    :root[data-theme="light"] body.rainbow-theme {
+        --primary-color: #c2006b;
+        --secondary-color: #00864a;
+        --success-color: #6a00d6;
+        --danger-color: #b84a00;
+        --warning-color: #00788a;
+    }
 
-/* 白色星点在浅底上看不见，只剩噪点 */
-:root[data-theme="light"] .stars { display: none; }
+    /* 白色星点在浅底上看不见，只剩噪点 */
+    :root[data-theme="light"] .stars { display: none; }
 
-/* Responsive Design */
-@media (width <= 768px) {
-    @layer pages {
+    /* Responsive Design */
+    @media (width <= 768px) {
         body {
             overflow-y: auto;
             min-height: 100vh;
@@ -786,219 +783,254 @@ body.rainbow-theme {
                此前只留了 72px，且只在 ≤480px 生效，481–768px 之间完全没留。 */
             padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
         }
+
+        /* 容器/棋盘/侧栏几何由 css/layout.css 的 .game-shell/.game-stage/.game-sidebar 统一提供 */
+        .game-container {
+            --frame-stage: 340px;
+        }
+
+        /* 移动端侧栏让位给底部抽屉的规则已收敛到 css/layout.css 的
+           `body.has-stats-drawer .game-sidebar { display: none }`（由 src/games/tetris/runtime.js 打 body 类），
+           本页不再单独声明 —— 与其余 6 个页面走同一条路径，避免两处规则各自演化。 */
+
+        #tetris,
+        #particleCanvas,
+        #lineClearCanvas {
+            max-width: 340px;
+        }
+
+        .info-box {
+            padding: 12px;
+        }
+
+        .controls {
+            display: none;
+        }
+
+        .mobile-controls {
+            display: flex;
+        }
+
+        /* Hide desktop controls on mobile */
+        .info-box.controls {
+            display: none;
+        }
+
+        .btn {
+            padding: 12px 8px;
+            font-size: 14px;
+            min-height: 44px;
+        }
+
+        /* 排行榜：随侧栏卡片排列，不再走移动端特例（几何由 .game-side-card 决定） */
+
+        .global-scores-header {
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+
+        .score-item {
+            padding: 4px 8px;
+            margin-bottom: 4px;
+        }
+
+        .score-name {
+            font-size: 11px;
+        }
+
+        .score-value {
+            font-size: 11px;
+        }
+
+        .next-piece {
+            width: 70px;
+            height: 70px;
+        }
+
+        .info-row {
+            gap: 8px;
+        }
+
+        .info-label {
+            font-size: 12px;
+        }
+
+        .score-display {
+            font-size: 16px;
+        }
     }
 
-    /* 容器/棋盘/侧栏几何由 css/layout.css 的 .game-shell/.game-stage/.game-sidebar 统一提供 */
-    .game-container {
-        --frame-stage: 340px;
-    }
-
-    /* 移动端侧栏让位给底部抽屉的规则已收敛到 css/layout.css 的
-       `body.has-stats-drawer .game-sidebar { display: none }`（由 src/games/tetris/runtime.js 打 body 类），
-       本页不再单独声明 —— 与其余 6 个页面走同一条路径，避免两处规则各自演化。 */
-
-    #tetris,
-    #particleCanvas,
-    #lineClearCanvas {
-        max-width: 340px;
-    }
-
-    .info-box {
-        padding: 12px;
-    }
-
-    .controls {
-        display: none;
-    }
-
-    .mobile-controls {
-        display: flex;
-    }
-
-    /* Hide desktop controls on mobile */
-    .info-box.controls {
-        display: none;
-    }
-
-    .btn {
-        padding: 12px 8px;
-        font-size: 14px;
-        min-height: 44px;
-    }
-
-    /* 排行榜：随侧栏卡片排列，不再走移动端特例（几何由 .game-side-card 决定） */
-
-    .global-scores-header {
-        padding: 8px 12px;
-        font-size: 12px;
-    }
-
-    .score-item {
-        padding: 4px 8px;
-        margin-bottom: 4px;
-    }
-
-    .score-name {
-        font-size: 11px;
-    }
-
-    .score-value {
-        font-size: 11px;
-    }
-
-    .next-piece {
-        width: 70px;
-        height: 70px;
-    }
-
-    .info-row {
-        gap: 8px;
-    }
-
-    .info-label {
-        font-size: 12px;
-    }
-
-    .score-display {
-        font-size: 16px;
-    }
-}
-
-@media (width <= 480px) {
-    @layer pages {
+    @media (width <= 480px) {
         body {
             /* 底部留白（底栏高 + 安全区）由上面的 ≤768px 块统一给，这里不要再写死 72px */
             min-height: 100vh;
             overflow-y: auto;
             overflow-x: hidden;
         }
+
+        body.game-locked {
+            overflow: hidden;
+            position: fixed;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* 容器几何由 css/layout.css 的 .game-shell 统一，勿再覆盖 padding/max-width */
+        /* 舞台宽度跟随棋盘（保持 1:2 正方形格子，不拉伸） */
+        .game-container {
+            --frame-stage: 280px;
+        }
+
+        #tetris,
+        #particleCanvas,
+        #lineClearCanvas {
+            max-width: 280px;
+        }
+
+        .info-box {
+            padding: 8px;
+        }
+
+        .score-display {
+            font-size: 14px;
+        }
+
+        .info-label {
+            font-size: 11px;
+        }
+
+        .btn {
+            padding: 8px 6px;
+            font-size: 12px;
+            min-height: 40px;
+        }
+
+        /* 移动端顶栏由 css/layout.css 的 .game-topbar / .game-icon-btn 统一 */
+        .global-scores-panel {
+            /* 旧代码在这里写 width/top/right 是按「浮在棋盘右上角的浮层」写的，
+               但 .global-scores-panel 早已是抽屉/侧栏里的普通卡片，没有定位上下文，
+               top/right 完全无效。这里只收紧高度，不再假装它是浮层。 */
+            max-height: none;
+        }
+
+        .global-scores-header {
+            font-size: 10px;
+            padding: 6px 8px;
+        }
+
+        .score-item {
+            padding: 3px 6px;
+            margin-bottom: 2px;
+        }
+
+        .score-name {
+            font-size: 9px;
+        }
+
+        .score-value {
+            font-size: 9px;
+        }
+
+        .next-piece {
+            width: 50px;
+            height: 50px;
+        }
+
+        .info-row {
+            gap: 6px;
+        }
+
+        /* Improve touch targets */
+        .btn {
+            touch-action: manipulation;
+        }
+
+        /* Prevent zoom on input focus */
+        input {
+            font-size: 16px;
+        }
+
+        /* Better scrolling on mobile */
+        .global-scores-list {
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Better touch targets for mobile；顶栏图标钮的命中区由 .game-icon-btn::after 提供 */
+        .btn {
+            min-height: var(--tok-btn-size, 40px);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Prevent any scrolling on mobile */
+        html {
+            overscroll-behavior: none;
+        }
+
+        /* Optimize game over overlay for small screens */
+        .game-over-content {
+            padding: 20px 16px;
+            margin: 10px;
+            max-width: calc(100vw - 20px);
+        }
+
+        .game-over-content h2 {
+            font-size: 24px;
+        }
+
+        /* Better input styling */
+        #usernameInput {
+            padding: 8px;
+        }
     }
 
-    body.game-locked {
-        overflow: hidden;
-        position: fixed;
-        width: 100%;
-        height: 100%;
+    /* Touch hit-area expansion 由 .game-icon-btn::after 统一提供
+       （宿主自带 position:relative，不会解析到 .game-container 形成隐形全页命中层）。 */
+
+    /* ── Accessibility baseline: keyboard focus + reduced motion ──
+       顶栏控件除外：它们用共享层的 --tok-focus 焦点环（chrome.md §1.6）。
+       :where() 让这个排除不增加优先级。 */
+    :where(:not(.game-topbar *)):focus-visible {
+        outline: var(--tt-focus-visible-focus-outline);
+        outline-offset: 2px;
     }
 
-    /* 容器几何由 css/layout.css 的 .game-shell 统一，勿再覆盖 padding/max-width */
-    /* 舞台宽度跟随棋盘（保持 1:2 正方形格子，不拉伸） */
-    .game-container {
-        --frame-stage: 280px;
+    /*
+     * Q2-A / Q1-01: short touch-landscape Tetris is a height-constrained game,
+     * not a portrait page with a bottom bar. At 750x340 the old 140px minimum
+     * made a 280px board start at y=100, below the visible 340px screen; the
+     * full-width fixed buttons covered rows. At 839x360 both the 768px mobile
+     * control breakpoint and the mobile board height budget stopped applying.
+     *
+     * Keep the existing 10x20 canvas and touch gameplay; spend the short screen
+     * on its full-height board and move the three 50px buttons to an independent
+     * right-side touch rail. Do not change the shared Shell or other games.
+     * The 120px budget includes the 56px topbar, 44px score row and breathing
+     * room. The portrait rules above still own the normal bottom controls.
+     */
+    @media (width < 1024px) and (height <= 400px) and (orientation: landscape) {
+        .mobile-controls {
+            display: flex;
+            flex-direction: column;
+            top: 50%;
+            right: max(8px, env(safe-area-inset-right, 0px));
+            bottom: auto;
+            left: auto;
+            width: clamp(96px, 15vw, 116px);
+            padding: 8px;
+            gap: 8px;
+            border-top: 0;
+            border-left: 2px solid var(--primary-color);
+            border-radius: 12px 0 0 12px;
+            transform: translateY(-50%);
+        }
+
+        .mobile-controls .btn {
+            flex: none;
+            width: 100%;
+            min-height: 50px;
+            padding: 8px 4px;
+        }
     }
-
-    #tetris,
-    #particleCanvas,
-    #lineClearCanvas {
-        max-width: 280px;
-    }
-
-    .info-box {
-        padding: 8px;
-    }
-
-    .score-display {
-        font-size: 14px;
-    }
-
-    .info-label {
-        font-size: 11px;
-    }
-
-    .btn {
-        padding: 8px 6px;
-        font-size: 12px;
-        min-height: 40px;
-    }
-
-    /* 移动端顶栏由 css/layout.css 的 .game-topbar / .game-icon-btn 统一 */
-    .global-scores-panel {
-        /* 旧代码在这里写 width/top/right 是按「浮在棋盘右上角的浮层」写的，
-           但 .global-scores-panel 早已是抽屉/侧栏里的普通卡片，没有定位上下文，
-           top/right 完全无效。这里只收紧高度，不再假装它是浮层。 */
-        max-height: none;
-    }
-
-    .global-scores-header {
-        font-size: 10px;
-        padding: 6px 8px;
-    }
-
-    .score-item {
-        padding: 3px 6px;
-        margin-bottom: 2px;
-    }
-
-    .score-name {
-        font-size: 9px;
-    }
-
-    .score-value {
-        font-size: 9px;
-    }
-
-    .next-piece {
-        width: 50px;
-        height: 50px;
-    }
-
-    .info-row {
-        gap: 6px;
-    }
-
-    /* Improve touch targets */
-    .btn {
-        touch-action: manipulation;
-    }
-
-    /* Prevent zoom on input focus */
-    input {
-        font-size: 16px;
-    }
-
-    /* Better scrolling on mobile */
-    .global-scores-list {
-        -webkit-overflow-scrolling: touch;
-    }
-
-    /* Better touch targets for mobile；顶栏图标钮的命中区由 .game-icon-btn::after 提供 */
-    .btn {
-        min-height: var(--tok-btn-size, 40px);
-        -webkit-tap-highlight-color: transparent;
-    }
-
-    /* Prevent any scrolling on mobile */
-    html {
-        overscroll-behavior: none;
-    }
-
-    /* Optimize game over overlay for small screens */
-    .game-over-content {
-        padding: 20px 16px;
-        margin: 10px;
-        max-width: calc(100vw - 20px);
-    }
-
-    .game-over-content h2 {
-        font-size: 24px;
-    }
-
-    /* Better input styling */
-    #usernameInput {
-        font-size: 14px !important;
-        padding: 8px !important;
-    }
-}
-
-/* Touch hit-area expansion 由 .game-icon-btn::after 统一提供
-   （宿主自带 position:relative，不会解析到 .game-container 形成隐形全页命中层）。 */
-
-/* ── Accessibility baseline: keyboard focus + reduced motion ──
-   顶栏控件除外：它们用共享层的 --tok-focus 焦点环（chrome.md §1.6）。
-   :where() 让这个排除不增加优先级。 */
-:where(:not(.game-topbar *)):focus-visible {
-    outline: var(--tt-focus-visible-focus-outline);
-    outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1014,19 +1046,6 @@ body.rainbow-theme {
     }
 }
 
-/*
- * Q2-A / Q1-01: short touch-landscape Tetris is a height-constrained game,
- * not a portrait page with a bottom bar. At 750x340 the old 140px minimum
- * made a 280px board start at y=100, below the visible 340px screen; the
- * full-width fixed buttons covered rows. At 839x360 both the 768px mobile
- * control breakpoint and the mobile board height budget stopped applying.
- *
- * Keep the existing 10x20 canvas and touch gameplay; spend the short screen
- * on its full-height board and move the three 50px buttons to an independent
- * right-side touch rail. Do not change the shared Shell or other games.
- * The 120px budget includes the 56px topbar, 44px score row and breathing
- * room. The portrait rules above still own the normal bottom controls.
- */
 @media (width < 1024px) and (height <= 400px) and (orientation: landscape) {
     @layer contracts {
         /* Override mobile-fit's 140px floor; 839px-wide short screens also
@@ -1036,33 +1055,10 @@ body.rainbow-theme {
             --frame-stage: min(340px, var(--tt-board-fit)) !important;
         }
     }
-
-    .mobile-controls {
-        display: flex;
-        flex-direction: column;
-        top: 50%;
-        right: max(8px, env(safe-area-inset-right, 0px));
-        bottom: auto;
-        left: auto;
-        width: clamp(96px, 15vw, 116px);
-        padding: 8px;
-        gap: 8px;
-        border-top: 0;
-        border-left: 2px solid var(--primary-color);
-        border-radius: 12px 0 0 12px;
-        transform: translateY(-50%);
-    }
-
-    .mobile-controls .btn {
-        flex: none;
-        width: 100%;
-        min-height: 50px;
-        padding: 8px 4px;
-    }
 }
 
 /* 局内状态归舞台：本页对 stage-status.css 共享骨架的补充（docs/contracts/chrome.md §1.1）。
-   必须留在 @layer contracts：要压过本页未分层的声明，且让位给后加载的 mobile-fit.css。 */
+   必须留在 @layer contracts：要压过本页 @layer pages 的声明，且让位给后加载的 mobile-fit.css。 */
 @layer contracts {
     /* 俄罗斯方块：出块在棋盘最上两行，悬浮胶囊会盖住新块 —— 状态行随流排在棋盘上方（stage-status.css 的随流写法）。
        粒子 / 消行两层特效画布是 top:0 的绝对定位，必须与 #tetris 逐像素重合

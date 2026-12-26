@@ -203,8 +203,7 @@ Ripple Duet 只用 `--game-legend-text-color` 按主题表达图例文字颜色�
 - ⚠️ `!important` 的层序是反的：越早声明的层越强。页面里的 `!important` 会压过 `contracts` 的 `!important`，
   所以给旧文件分层前要逐个核对。
 - JS 运行时插入的 `<style>` 也要包同一层（见 `src/games/math-rain/install-style.js`），否则会无视选择器优先级压过页面样式。
-- 守卫：`tests/verify-module-budgets.mjs`（离线）。规则漏写 `@layer` 或嵌套 `@layer` 即失败；尚未分层的旧文件列在
-  `UNLAYERED_LEGACY` 名单里，只减不增，分完层就删掉对应条目。`layout.css` 是共享骨架，不在检查范围内；运行时插入的样式也不检查。
+- 守卫：`tests/verify-module-budgets.mjs`（离线）。规则漏写 `@layer` 或嵌套 `@layer` 即失败，没有例外名单。`layout.css` 是共享骨架，不在检查范围内；运行时插入的样式也不检查。
 
 ---
 

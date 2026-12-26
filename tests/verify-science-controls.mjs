@@ -26,6 +26,11 @@ async function open(id, viewport = { width: 390, height: 844, hasTouch: true }, 
     return page;
 }
 async function activate(page, selector, key = null) {
+    // 操控台在开局后的下一帧才解除 inert / disabled；在那之前 focus() 会落空，按键就全发给了 body
+    await page.waitForFunction(target => {
+        const node = document.querySelector(target);
+        return node && !node.disabled && !node.closest('[inert]');
+    }, {}, selector);
     if (key) {
         await page.focus(selector);
         await page.keyboard.press(key);

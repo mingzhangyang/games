@@ -960,6 +960,8 @@ export class SudokuMistGame {
         if (this.state !== 'playing' || this.isPaused) return;
         this.persist();
         this.elapsed = this.elapsedMs();
+        // 文字平时每 0.5s 刷新一次，停表时当场对齐，免得暂停后还跳一秒
+        this.el.time.textContent = fmtTime(this.elapsed);
         this.isPaused = true; this.contextualRestart?.sync();
         this.runStart = 0;
         this.stopLoop();
